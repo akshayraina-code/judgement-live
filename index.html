@@ -167,7 +167,7 @@ function view(G,seat){
   return {code:G.code,phase:G.phase,seat,players:G.players.map((p,i)=>({name:p.name,cid:p.cid,connected:p.connected!==false,bid:G.bids[i]??null,won:G.won[i]??0,total:G.totals[i]??0,count:(G.hands[i]||[]).length})),
     r:G.r,rounds:G.rounds,cards:G.rounds[G.r],dealer:G.dealer,trump:G.trump,turn:G.turn,leader:G.leader,trick:G.trick,lastTrick:G.lastTrick,
     hand:G.hands[seat]||[],legalCards:legalCards(G,seat),legalBids:legalBids(G,seat),blocked:G.phase==='bid'&&G.turn===G.dealer?blockedBid(G):-1,
-    history:G.history,removed:G.removed,seq:G.seq,n};
+    history:G.history,removed:G.removed,seq:G.seq,n,startedAt:G.startedAt||0};
 }
 root.JE={SUITS,maxCards,roundSeq,pts,removedCards,deck,newGame,startRound,legalBids,applyBid,legalCards,trickWinner,applyPlay,resolveTrick,nextRound,view,blockedBid,shuffle};
 })(typeof window!=='undefined'?window:globalThis);
@@ -187,7 +187,7 @@ const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return 
 const me=LS.get('jl-me')||{cid:'c'+Math.random().toString(36).slice(2,10),name:''};LS.set('jl-me',me);
 const newCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
 
-let cfg={peak:0,down:true},mode='home',err='',amHost=false,G=null,V=null,code='',sel=null,bidSel=null,showSheet=false,status='',confirmLeave=false,lobby=[],trickTimer=null,retry=null,firstDealer=0;
+let cfg={peak:0,down:true},confirmNew=false,startedAt=0,mode='home',err='',amHost=false,G=null,V=null,code='',sel=null,bidSel=null,showSheet=false,status='',confirmLeave=false,lobby=[],trickTimer=null,retry=null,firstDealer=0;
 const hashCode=(location.hash.match(/join=([A-Z0-9]{5})/i)||[])[1];
 
 /* ---------------- networking: encrypted messages through public MQTT relays ---------------- */
@@ -251,9 +251,14 @@ function afterMove(){
 function sendTo(seat){const p=G.players[seat];send(net.base+'/c/'+p.cid,{t:'state',v:JE.view(G,seat)},true)}
 function hostBroadcast(){
   if(!net)return;
-  if(!G){send(net.base+'/lobby',{t:'lobby',code,players:lobby.map(p=>({name:p.name,cid:p.cid,connected:p.cid===me.cid||p.connected!==false})),firstDealer,cfg},true);V=null;return}
-  send(net.base+'/lobby',{t:'started'},true);
+  if(!G){send(net.base+'/lobby',{t:'lobby',code,players:lobby.map(p=>({name:p.name,cid:p.cid,connected:p.cid===me.cid||p.connected!==false})),firstDealer,cfg,at:Date.now()},true);V=null;return}
+  send(net.base+'/lobby',{t:'started',at:G.startedAt||0},true);
   G.players.forEach((p,i)=>{if(i>0)sendTo(i)});V=JE.view(G,0);
+}
+function hostEndGame(){
+  clearTimeout(trickTimer);const players=G.players.map(p=>({cid:p.cid,name:p.name,connected:p.connected}));
+  players.forEach(p=>{if(p.cid!==me.cid)send(net.base+'/c/'+p.cid,{t:'reset'},true)});
+  lobby=players;G=null;V=null;sel=null;bidSel=null;showSheet=false;mode='lobby';hostSave();hostBroadcast();render();
 }
 function hostMove(t,v){if(!G)return;const ok=t==='bid'?JE.applyBid(G,0,v):JE.applyPlay(G,0,v);if(ok){sel=null;bidSel=null;afterMove()}}
 
@@ -267,9 +272,10 @@ async function joinGame(c){
     hostSeen=Date.now();
     if(m.t==='hb'){if(status&&/isn't responding/.test(status)){status='';render()}return}
     if(m.t==='reject'){err=m.msg;mode='home';LS.del('jl-join');netClose();render();return}
-    if(m.t==='lobby'){if(V)return;const inList=m.players.some(p=>p.cid===me.cid);if(inList)gotReply=true;mode='lobby';lobby=m.players;firstDealer=m.firstDealer;cfg=m.cfg||cfg;status=inList?'':'Joining…';render();return}
-    if(m.t==='started'){return}
-    if(m.t==='state'){if(V&&m.v.seq<V.seq&&m.v.code===V.code)return;gotReply=true;mode='game';V=m.v;status='';if(sel&&!V.hand.includes(sel))sel=null;if(V.phase!=='bid')bidSel=null;render()}
+    if(m.t==='lobby'){if(m.at&&m.at<startedAt)return;V=null;sel=null;bidSel=null;showSheet=false;const inList=m.players.some(p=>p.cid===me.cid);if(inList)gotReply=true;mode='lobby';lobby=m.players;firstDealer=m.firstDealer;cfg=m.cfg||cfg;status=inList?'':'Joining…';render();return}
+    if(m.t==='started'){startedAt=Math.max(startedAt,m.at||0);return}
+    if(m.t==='reset'){return}
+    if(m.t==='state'){if(V&&m.v.seq<V.seq&&m.v.code===V.code&&m.v.startedAt===V.startedAt)return;if((m.v.startedAt||0)<startedAt)return;startedAt=Math.max(startedAt,m.v.startedAt||0);gotReply=true;mode='game';V=m.v;status='';if(sel&&!V.hand.includes(sel))sel=null;if(V.phase!=='bid')bidSel=null;render()}
   },()=>{if(!gotReply){status='Looking for table '+code+'…';render()}hello()});
   helloTimer=setInterval(()=>{
     if(!netUp()){status='Can\'t reach the game server. Check your internet. Retrying…';render();return}
@@ -294,7 +300,7 @@ function render(){
   else if(mode==='connecting')h=`<div class="top"><p class="cap">Judgment Live</p><h1>Connecting</h1></div><div class="sheet"><p class="mute">${esc(status)}</p><button class="btn ghost" data-a="cancel">Cancel</button></div>`;
   else if(mode==='lobby')h=lobbyHTML();
   else if(mode==='game'&&V)h=gameHTML();
-  app.innerHTML=(mode==='connecting'?'':ban)+h+(showSheet&&V?sheetModal():'')+(confirmLeave?leaveModal():'');
+  app.innerHTML=(mode==='connecting'?'':ban)+h+(showSheet&&V?sheetModal():'')+(confirmLeave?leaveModal():'')+(confirmNew?newModal():'');
 }
 function homeHTML(){
   const saved=LS.get('jl-host'),join=LS.get('jl-join');
@@ -362,7 +368,7 @@ function gameHTML(){
   const handHint=V.phase==='play'&&myTurn?(sel?'Tap the raised card again to play it.':'Your turn. Tap a card.'):(V.phase==='bid'&&!myTurn?`${turnName} is bidding…`:V.phase==='play'?`${turnName} to play…`:'');
   return `<div class="bar"><div><p class="cap">Round ${V.r+1} of ${V.rounds.length} · ${V.cards} card${V.cards>1?'s':''}</p>
     <b style="font:700 20px Fraunces,serif">${myTurn&&V.phase!=='trickEnd'?'<span style="color:var(--gold)">Your turn</span>':V.phase==='bid'?'Bidding':'Playing'}</b></div>
-    <div class="row"><button class="btn ghost small" style="color:#fff;border-color:rgba(255,255,255,.4)" data-a="sheet">Scores</button>
+    <div class="row">${G?'<button class="btn ghost small" style="color:#fff;border-color:rgba(255,255,255,.4)" data-a="newgame">New game</button>':''}<button class="btn ghost small" style="color:#fff;border-color:rgba(255,255,255,.4)" data-a="sheet">Scores</button>
     <div class="trump" title="Trump"><b style="color:${RED[V.trump]?'#ff8a93':'#fff'}">${SYM[V.trump]}</b><span style="font-size:12px;color:#cfe6da">Trump</span></div></div></div>
   ${away}${chipsHTML()}
   <div class="table">${mid}</div>
@@ -388,7 +394,7 @@ function endHTML(){
   ${order.map(i=>`<tr><td><b>${esc(i===my?'You':P[i].name)}</b></td><td>${h.bids[i]} / ${h.won[i]}</td><td class="${h.pts[i]?'plus':'zero'}">${h.pts[i]?'+'+h.pts[i]:'0'}</td><td><b>${P[i].total}</b></td></tr>`).join('')}
   </tbody></table>
   <p class="mute" style="background:var(--soft);border-radius:12px;padding:10px 12px;margin:0">${next}</p>
-  ${host?'<button class="btn" data-a="next" style="margin-top:auto">Deal next round</button>':'<p class="mute" style="margin-top:auto;text-align:center">Waiting for the host to deal…</p>'}</div>`;
+  ${host?'<button class="btn" data-a="next" style="margin-top:auto">Deal next round</button><button class="btn ghost small" data-a="newgame" style="align-self:center">End game and start a new one</button>':'<p class="mute" style="margin-top:auto;text-align:center">Waiting for the host to deal…</p>'}</div>`;
 }
 function sheetModal(){
   const P=V.players;
@@ -397,13 +403,14 @@ function sheetModal(){
   ${V.history.map((h,r)=>`<tr><td>${r+1} · ${h.cards}${SYM[h.trump]}</td>${P.map((p,i)=>`<td>${h.bids[i]}/${h.won[i]} <b class="${h.pts[i]?'plus':'zero'}">${h.pts[i]}</b></td>`).join('')}</tr>`).join('')||`<tr><td colspan="${P.length+1}" class="mute">No rounds finished yet</td></tr>`}
   </tbody><tfoot><tr><td><b>Total</b></td>${P.map(p=>`<td><b>${p.total}</b></td>`).join('')}</tr></tfoot></table></div></div></div>`;
 }
+function newModal(){return `<div class="modal"><div class="sheet"><h2>Start a new game?</h2><p class="mute">This ends the current game for everyone and takes all players back to the lobby, where you can change seats and rounds. Scores from this game won't be kept.</p>${V&&V.history.length?'<button class="btn ghost" data-a="copy">Copy scores so far</button>':''}<div class="row"><button class="btn ghost" data-a="newno">Keep playing</button><button class="btn" style="background:var(--red)" data-a="newyes">End game</button></div></div></div>`}
 function leaveModal(){return `<div class="modal"><div class="sheet"><h2>Leave the table?</h2><p class="mute">${G?'You are the host. Leaving ends the game for everyone.':'You can rejoin with the same code while the game is running.'}</p><div class="row"><button class="btn ghost" data-a="stay">Stay</button><button class="btn" style="background:var(--red)" data-a="leaveok">Leave</button></div></div></div>`}
 
 /* ---------------- actions ---------------- */
 function needName(){const el=document.getElementById('nm');const v=(el?el.value:me.name).trim().slice(0,16);if(!v){err='Enter your name first.';render();setTimeout(()=>document.getElementById('nm')?.focus());return false}me.name=v;LS.set('jl-me',me);err='';return true}
 function resetNet(){netClose();clearTimeout(trickTimer);amHost=false}
 function startGameHost(){
-  G=JE.newGame(code,lobby,firstDealer,Math.random,cfg);G.players.forEach(p=>p.connected=p.cid===me.cid||Date.now()-(lastSeen[p.cid]||0)<25000);JE.startRound(G);mode='game';afterMove();
+  G=JE.newGame(code,lobby,firstDealer,Math.random,cfg);G.startedAt=Date.now();G.players.forEach(p=>p.connected=p.cid===me.cid||Date.now()-(lastSeen[p.cid]||0)<25000);JE.startRound(G);mode='game';afterMove();
 }
 app.addEventListener('input',e=>{if(e.target.id==='nm')me.name=e.target.value;if(e.target.id==='jc')e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
 app.addEventListener('change',e=>{if(e.target.id==='fd'){firstDealer=+e.target.value;hostSave();hostBroadcast()}if(e.target.id==='down'){cfg.down=e.target.checked;hostSave();hostBroadcast();render()}});
@@ -424,6 +431,9 @@ app.addEventListener('click',async e=>{
     try{if(navigator.share){await navigator.share({title:'Judgment Live',text,url:link});return}}catch(x){return}
     try{await navigator.clipboard.writeText(text);status='Invite copied. Paste it in your family chat.';render();setTimeout(()=>{status='';render()},2500)}catch(x){status='Code: '+code;render()}return}
   if(a==='pk-'||a==='pk+'){const m=JE.maxCards(lobby.length);const cur=Math.min(m,cfg.peak||m);cfg.peak=Math.max(1,Math.min(m,cur+(a==='pk+'?1:-1)));if(cfg.peak===m)cfg.peak=0;hostSave();hostBroadcast();render();return}
+  if(a==='newgame'){confirmNew=true;render();return}
+  if(a==='newno'){confirmNew=false;render();return}
+  if(a==='newyes'&&G){confirmNew=false;hostEndGame();return}
   if(a==='start'){startGameHost();return}
   if(a==='pickbid'){bidSel=+b.dataset.v;render();return}
   if(a==='bid'){if(bidSel!==null)move('bid',bidSel);return}
