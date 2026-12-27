@@ -193,7 +193,8 @@ const hashCode=(location.hash.match(/join=([A-Z0-9]{5})/i)||[])[1];
 /* ---------------- networking ---------------- */
 function makePeer(id,onOpen,onFail){
   if(typeof Peer==='undefined'){onFail('The game could not load its connection library. Check your internet and reload.');return null}
-  const p=id?new Peer(id,{debug:0}):new Peer({debug:0});
+  const opts={debug:1,config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]}};
+  const p=id?new Peer(id,opts):new Peer(opts);
   p.on('open',()=>onOpen(p));
   p.on('error',e=>onFail(e&&e.type?e.type:'error',e));
   return p;
@@ -203,7 +204,7 @@ function hostStart(resume){
   code=resume?resume.code:newCode();mode='connecting';status='Opening your table…';render();
   if(resume){G=resume.G;lobby=resume.lobby||[];firstDealer=resume.firstDealer||0}else{G=null;lobby=[{cid:me.cid,name:me.name}]}
   let tries=0;
-  const go=()=>{peer=makePeer(PREFIX+code,()=>{mode=G?'game':'lobby';status='';if(G){G.players.forEach((p,i)=>p.connected=i===0);if(G.phase==='trickEnd'){afterMove();return}}hostSave();hostBroadcast();render()},
+  const go=()=>{peer=makePeer(PREFIX+code,()=>{mode=G?'game':'lobby';status='';keepAwake();if(G){G.players.forEach((p,i)=>p.connected=i===0);if(G.phase==='trickEnd'){afterMove();return}}hostSave();hostBroadcast();render()},
     (type)=>{if(type==='unavailable-id'&&tries++<20){status='Reclaiming your table code…';render();try{peer.destroy()}catch(e){}setTimeout(go,3000);return}
       if(type==='unavailable-id'){code=newCode();tries=0;try{peer.destroy()}catch(e){}go();return}
       if(['network','server-error','socket-error','socket-closed'].includes(type)){status='Connection trouble. Retrying…';render();setTimeout(()=>{if(peer&&peer.disconnected)try{peer.reconnect()}catch(e){}},3000);return}
@@ -214,6 +215,11 @@ function hostStart(resume){
   };
   go();
 }
+let wake=null;
+async function keepAwake(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;
+  if(peer&&!peer.destroyed&&peer.disconnected){try{peer.reconnect()}catch(e){}}
+  if(peer&&peer.id===PREFIX+code)keepAwake()});
 function hostSave(){LS.set('jl-host',{code,G,lobby,firstDealer,at:Date.now()})}
 function hostOnData(c,d){
   if(!d||typeof d!=='object')return;
@@ -245,27 +251,37 @@ function hostBroadcast(){
 function hostMove(t,v){if(!G)return;const ok=t==='bid'?JE.applyBid(G,0,v):JE.applyPlay(G,0,v);if(ok){sel=null;bidSel=null;afterMove()}}
 /* CLIENT */
 function joinGame(c){
-  code=c.toUpperCase();mode='connecting';status='Finding table '+code+'…';err='';render();
+  code=c.toUpperCase();mode='connecting';status='Connecting to the matchmaker…';err='';render();
   LS.set('jl-join',{code,at:Date.now()});
+  let attempt=0,openTimer=null,notFound=0;
+  const fail=(msg)=>{status=msg;render()};
   const connect=()=>{
     if(!peer||peer.destroyed)return;
-    hostConn=peer.connect(PREFIX+code,{reliable:true});
-    hostConn.on('open',()=>{status='';hostConn.send({t:'hello',cid:me.cid,name:me.name});clearInterval(retry);retry=null});
-    hostConn.on('data',d=>{
-      if(!d)return;
+    clearTimeout(openTimer);attempt++;
+    if(hostConn&&!hostConn.open){try{hostConn.close()}catch(e){}}
+    const conn=peer.connect(PREFIX+code,{reliable:true});hostConn=conn;
+    if(!V&&!lobby.length)fail(attempt===1?'Looking for table '+code+'…':'Linking to table '+code+' (try '+attempt+')…');
+    openTimer=setTimeout(()=>{if(conn.open||hostConn!==conn)return;
+      fail(attempt>=2?'Found the table but the phones can\'t link on this network. Try switching Wi-Fi off or on, on your phone or the host\'s. Still trying…':'Still linking, this can take a few seconds…');
+      connect()},attempt>=3?20000:12000);
+    conn.on('open',()=>{if(hostConn!==conn)return;clearTimeout(openTimer);attempt=0;notFound=0;status='';conn.send({t:'hello',cid:me.cid,name:me.name});clearInterval(retry);retry=null;render()});
+    conn.on('data',d=>{
+      if(!d||hostConn!==conn)return;
       if(d.t==='reject'){err=d.msg;mode='home';LS.del('jl-join');try{peer.destroy()}catch(e){}render();return}
       if(d.t==='lobby'){mode='lobby';lobby=d.players;firstDealer=d.firstDealer;V=null;render();return}
       if(d.t==='state'){mode='game';V=d.v;if(sel&&!V.hand.includes(sel))sel=null;if(V.phase!=='bid')bidSel=null;render()}
     });
-    hostConn.on('close',()=>{if(mode==='home')return;status='Lost the table. Reconnecting…';render();scheduleRetry()});
-    hostConn.on('error',()=>scheduleRetry());
+    conn.on('close',()=>{if(mode==='home'||hostConn!==conn)return;fail('Lost the table. Reconnecting…');scheduleRetry()});
+    conn.on('error',()=>{if(hostConn===conn)scheduleRetry()});
   };
-  const scheduleRetry=()=>{if(retry)return;retry=setInterval(()=>{if(hostConn&&hostConn.open){clearInterval(retry);retry=null;return}connect()},4000)};
+  const scheduleRetry=()=>{if(retry)return;retry=setInterval(()=>{if(hostConn&&hostConn.open){clearInterval(retry);retry=null;return}connect()},5000)};
   peer=makePeer(null,()=>connect(),(type)=>{
-    if(type==='peer-unavailable'){if(mode==='connecting'&&!V&&!lobby.length){status='Table '+code+' not found yet. Is the host\'s game open? Retrying…';render()}scheduleRetry();return}
-    if(['network','server-error','socket-error','socket-closed'].includes(type)){status='Connection trouble. Retrying…';render();setTimeout(()=>{if(peer&&peer.disconnected)try{peer.reconnect()}catch(e){}},3000);return}
-    status='Connection problem ('+type+').';render()});
-  if(peer)peer.on('disconnected',()=>setTimeout(()=>{try{peer.reconnect()}catch(e){}},2000));
+    if(type==='peer-unavailable'){clearTimeout(openTimer);notFound++;
+      fail(notFound>=2?'Table '+code+' isn\'t open right now. Check the code, and ask the host to keep the game on screen (not switched to another app). Retrying…':'Looking for table '+code+'…');
+      clearInterval(retry);retry=null;setTimeout(connect,4000);return}
+    if(['network','server-error','socket-error','socket-closed'].includes(type)){fail('Can\'t reach the matchmaker. Check your internet. Retrying…');setTimeout(()=>{if(peer&&peer.disconnected)try{peer.reconnect()}catch(e){}},3000);return}
+    fail('Connection problem ('+type+'). Reload the page and try again.')});
+  if(peer)peer.on('disconnected',()=>setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},2000));
 }
 function clientMove(t,v){if(hostConn&&hostConn.open){hostConn.send(t==='bid'?{t:'bid',v}:{t:'play',card:v});sel=null;bidSel=null;status='';render()}else{status='Not connected. Your move wasn\'t sent.';render()}}
 const isHost=()=>!!G||mode==='lobby'&&lobby[0]&&lobby[0].cid===me.cid&&!hostConn;
@@ -302,7 +318,7 @@ function lobbyHTML(){
   const host=!!(G===null&&peer&&peer.id===PREFIX+code);
   const n=lobby.length,m=n>=2?JE.maxCards(n):0,rem=n>=2?JE.removedCards(n):[];
   const link=location.origin+location.pathname+'#join='+code;
-  return `<div class="top"><p class="cap">Table code</p><div class="codebig">${esc(code)}</div><p class="cap" style="margin-top:6px">${host?'Share the code or link. Seats go clockwise in this order.':'Waiting for the host to start'}</p></div>
+  return `<div class="top"><p class="cap">Table code</p><div class="codebig">${esc(code)}</div><p class="cap" style="margin-top:6px">${host?(peer&&!peer.disconnected?'● Table open. Keep this screen on: if you switch apps, friends can\'t join.':'Reconnecting your table…'):'Waiting for the host to start'}</p></div>
   <div class="sheet">
   <label>Players (${n})</label>
   ${lobby.map((p,i)=>`<div class="seat"><span class="num">${i+1}</span><b style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</b>
