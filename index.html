@@ -173,7 +173,7 @@ root.JE={SUITS,maxCards,roundSeq,pts,removedCards,deck,newGame,startRound,legalB
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
 
 <script>
 {
@@ -183,109 +183,108 @@ const SYM={S:'♠',H:'♥',C:'♣',D:'♦'},SNAME={S:'Spades',H:'Hearts',C:'Club
 const RN=r=>({11:'J',12:'Q',13:'K',14:'A'}[r]||String(r));
 const cardHTML=(c,extra='',attrs='')=>{const s=c[0],r=+c.slice(1);return `<${attrs?'button':'div'} class="card ${RED[s]?'r':''} ${extra}" ${attrs} aria-label="${RN(r)} of ${SNAME[s]}"><span>${RN(r)}</span><span class="s">${SYM[s]}</span></${attrs?'button':'div'}>`};
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const PREFIX='judgment-live-v1-';
+
 const me=LS.get('jl-me')||{cid:'c'+Math.random().toString(36).slice(2,10),name:''};LS.set('jl-me',me);
 const newCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
 
-let mode='home',err='',peer=null,G=null,V=null,conns={},hostConn=null,code='',sel=null,bidSel=null,showSheet=false,status='',confirmLeave=false,lobby=[],trickTimer=null,retry=null,firstDealer=0;
+let mode='home',err='',amHost=false,G=null,V=null,code='',sel=null,bidSel=null,showSheet=false,status='',confirmLeave=false,lobby=[],trickTimer=null,retry=null,firstDealer=0;
 const hashCode=(location.hash.match(/join=([A-Z0-9]{5})/i)||[])[1];
 
-/* ---------------- networking ---------------- */
-function makePeer(id,onOpen,onFail){
-  if(typeof Peer==='undefined'){onFail('The game could not load its connection library. Check your internet and reload.');return null}
-  const opts={debug:1,config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]}};
-  const p=id?new Peer(id,opts):new Peer(opts);
-  p.on('open',()=>onOpen(p));
-  p.on('error',e=>onFail(e&&e.type?e.type:'error',e));
-  return p;
+/* ---------------- networking: encrypted messages through public MQTT relays ---------------- */
+const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+let net=null,seen=new Set(),seenQ=[],lastSeen={},hostSeen=0,presTimer=null,pingTimer=null,helloTimer=null,joinedAt=0;
+const enc=new TextEncoder(),dec=new TextDecoder();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function deriveNet(c){const t=await crypto.subtle.digest('SHA-256',enc.encode('jl-topic:'+c));const k=await crypto.subtle.digest('SHA-256',enc.encode('jl-key:'+c));
+  return {base:'jdglive/v1/'+hex(t).slice(0,20),key:await crypto.subtle.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt'])}}
+async function seal(obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},net.key,enc.encode(JSON.stringify(obj))));const out=new Uint8Array(12+ct.length);out.set(iv);out.set(ct,12);return out}
+async function open_(buf){try{const u=new Uint8Array(buf);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},net.key,u.slice(12));return JSON.parse(dec.decode(pt))}catch(e){return null}}
+const netUp=()=>!!net&&net.clients.some(c=>c.connected);
+function netConnect(subs,onMsg,onUp){
+  if(typeof mqtt==='undefined'){err='The game could not load its connection library. Check your internet and reload.';mode='home';render();return}
+  net.clients=BROKERS.map(url=>{
+    const c=mqtt.connect(url,{clientId:'jl_'+Math.random().toString(36).slice(2,12),keepalive:20,reconnectPeriod:2500,connectTimeout:9000,clean:true});
+    c.on('connect',()=>{c.subscribe(subs,{qos:0});onUp()});
+    c.on('message',async(topic,payload)=>{if(!net)return;const m=await open_(payload);if(!m||!m.id)return;if(seen.has(m.id))return;seen.add(m.id);seenQ.push(m.id);if(seenQ.length>800)seen.delete(seenQ.shift());onMsg(topic,m)});
+    c.on('close',()=>{render()});c.on('error',()=>{});
+    return c});
 }
+async function send(topic,obj,retain=false){if(!net)return;obj.id=obj.id||Math.random().toString(36).slice(2,12)+Date.now().toString(36);const data=await seal(obj);
+  net.clients.forEach(c=>{if(c.connected)try{c.publish(topic,data,{qos:0,retain})}catch(e){}})}
+function netClose(){clearInterval(presTimer);clearInterval(pingTimer);clearInterval(helloTimer);presTimer=pingTimer=helloTimer=null;if(net&&net.clients)net.clients.forEach(c=>{try{c.end(true)}catch(e){}});net=null}
+
 /* HOST */
-function hostStart(resume){
-  code=resume?resume.code:newCode();mode='connecting';status='Opening your table…';render();
+async function hostStart(resume){
+  code=resume?resume.code:newCode();mode='connecting';status='Opening your table…';amHost=true;render();
   if(resume){G=resume.G;lobby=resume.lobby||[];firstDealer=resume.firstDealer||0}else{G=null;lobby=[{cid:me.cid,name:me.name}]}
-  let tries=0;
-  const go=()=>{peer=makePeer(PREFIX+code,()=>{mode=G?'game':'lobby';status='';keepAwake();if(G){G.players.forEach((p,i)=>p.connected=i===0);if(G.phase==='trickEnd'){afterMove();return}}hostSave();hostBroadcast();render()},
-    (type)=>{if(type==='unavailable-id'&&tries++<20){status='Reclaiming your table code…';render();try{peer.destroy()}catch(e){}setTimeout(go,3000);return}
-      if(type==='unavailable-id'){code=newCode();tries=0;try{peer.destroy()}catch(e){}go();return}
-      if(['network','server-error','socket-error','socket-closed'].includes(type)){status='Connection trouble. Retrying…';render();setTimeout(()=>{if(peer&&peer.disconnected)try{peer.reconnect()}catch(e){}},3000);return}
-      if(type!=='peer-unavailable'){status='Connection problem ('+type+').';render()}});
-    if(!peer)return;
-    peer.on('connection',c=>{c.on('data',d=>hostOnData(c,d));c.on('close',()=>hostOnClose(c));c.on('error',()=>hostOnClose(c))});
-    peer.on('disconnected',()=>{status='Reconnecting…';render();setTimeout(()=>{try{peer.reconnect()}catch(e){}},2000)});
-  };
-  go();
+  net=await deriveNet(code);lastSeen={};
+  let first=true;
+  netConnect([net.base+'/h'],(t,m)=>hostOnData(m),()=>{
+    if(first){first=false;mode=G?'game':'lobby';status='';keepAwake();if(G){G.players.forEach((p,i)=>p.connected=i===0);if(G.phase==='trickEnd'){afterMove();return}}}
+    hostSave();hostBroadcast();render()});
+  presTimer=setInterval(()=>{send(net.base+'/hb',{t:'hb'});let ch=false;const now=Date.now();
+    const list=G?G.players:lobby;list.forEach(p=>{if(p.cid===me.cid)return;const on=now-(lastSeen[p.cid]||0)<25000;if(G){if(p.connected!==on){p.connected=on;ch=true}}else if(p.connected!==on){p.connected=on;ch=true}});
+    if(!G){const before=lobby.length;lobby=lobby.filter(p=>p.cid===me.cid||now-(lastSeen[p.cid]||0)<45000);if(lobby.length!==before)ch=true}
+    if(ch){hostSave();hostBroadcast();render()}},6000);
 }
-let wake=null;
-async function keepAwake(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;
-  if(peer&&!peer.destroyed&&peer.disconnected){try{peer.reconnect()}catch(e){}}
-  if(peer&&peer.id===PREFIX+code)keepAwake()});
 function hostSave(){LS.set('jl-host',{code,G,lobby,firstDealer,at:Date.now()})}
-function hostOnData(c,d){
-  if(!d||typeof d!=='object')return;
+function hostOnData(d){
+  if(!d||typeof d!=='object')return;const cid=String(d.cid||'').slice(0,20);if(!cid)return;
+  const was=lastSeen[cid];lastSeen[cid]=Date.now();
+  if(d.t==='ping'){const p=(G?G.players:lobby).find(p=>p.cid===cid);if(p&&p.connected===false){p.connected=true;hostBroadcast();render()}return}
   if(d.t==='hello'){
-    const cid=String(d.cid||'').slice(0,20),name=String(d.name||'Player').trim().slice(0,16)||'Player';
-    if(G){const i=G.players.findIndex(p=>p.cid===cid);if(i<0){c.send({t:'reject',msg:'This game has already started.'});return}
-      conns[cid]=c;c._cid=cid;G.players[i].connected=true;hostBroadcast();render();return}
-    let p=lobby.find(x=>x.cid===cid);if(!p){if(lobby.length>=13){c.send({t:'reject',msg:'The table is full.'});return}p={cid,name};lobby.push(p)}else p.name=name;
-    conns[cid]=c;c._cid=cid;hostSave();hostBroadcast();render();return;
+    const name=String(d.name||'Player').trim().slice(0,16)||'Player';
+    if(G){const i=G.players.findIndex(p=>p.cid===cid);if(i<0){send(net.base+'/c/'+cid,{t:'reject',msg:'This game has already started.'});return}
+      G.players[i].connected=true;sendTo(i);hostBroadcast();render();return}
+    let p=lobby.find(x=>x.cid===cid);if(!p){if(lobby.length>=13){send(net.base+'/c/'+cid,{t:'reject',msg:'The table is full.'});return}p={cid,name,connected:true};lobby.push(p)}else{p.name=name;p.connected=true}
+    hostSave();hostBroadcast();render();return;
   }
-  const cid=c._cid;if(!cid||!G)return;const seat=G.players.findIndex(p=>p.cid===cid);if(seat<0)return;
+  if(!G)return;const seat=G.players.findIndex(p=>p.cid===cid);if(seat<0)return;
   if(d.t==='bid'&&JE.applyBid(G,seat,+d.v))afterMove();
   else if(d.t==='play'&&JE.applyPlay(G,seat,String(d.card)))afterMove();
   else sendTo(seat);
 }
-function hostOnClose(c){const cid=c._cid;if(!cid||conns[cid]!==c)return;delete conns[cid];
-  if(G){const p=G.players.find(p=>p.cid===cid);if(p)p.connected=false}else{lobby=lobby.filter(p=>p.cid!==cid)}
-  hostSave();hostBroadcast();render()}
 function afterMove(){
   if(G.phase==='trickEnd'){clearTimeout(trickTimer);trickTimer=setTimeout(()=>{JE.resolveTrick(G);hostSave();hostBroadcast();render()},1800)}
   hostSave();hostBroadcast();render();
 }
-function sendTo(seat){const p=G.players[seat];const c=conns[p.cid];if(c&&c.open)try{c.send({t:'state',v:JE.view(G,seat)})}catch(e){}}
+function sendTo(seat){const p=G.players[seat];send(net.base+'/c/'+p.cid,{t:'state',v:JE.view(G,seat)},true)}
 function hostBroadcast(){
-  if(!G){const msg={t:'lobby',code,players:lobby.map(p=>({name:p.name,cid:p.cid,connected:p.cid===me.cid||!!conns[p.cid]})),firstDealer};
-    Object.values(conns).forEach(c=>{if(c.open)try{c.send(msg)}catch(e){}});V=null;return}
+  if(!net)return;
+  if(!G){send(net.base+'/lobby',{t:'lobby',code,players:lobby.map(p=>({name:p.name,cid:p.cid,connected:p.cid===me.cid||p.connected!==false})),firstDealer},true);V=null;return}
+  send(net.base+'/lobby',{t:'started'},true);
   G.players.forEach((p,i)=>{if(i>0)sendTo(i)});V=JE.view(G,0);
 }
 function hostMove(t,v){if(!G)return;const ok=t==='bid'?JE.applyBid(G,0,v):JE.applyPlay(G,0,v);if(ok){sel=null;bidSel=null;afterMove()}}
+
 /* CLIENT */
-function joinGame(c){
-  code=c.toUpperCase();mode='connecting';status='Connecting to the matchmaker…';err='';render();
+async function joinGame(c){
+  code=c.toUpperCase();mode='connecting';status='Connecting…';err='';amHost=false;render();
   LS.set('jl-join',{code,at:Date.now()});
-  let attempt=0,openTimer=null,notFound=0;
-  const fail=(msg)=>{status=msg;render()};
-  const connect=()=>{
-    if(!peer||peer.destroyed)return;
-    clearTimeout(openTimer);attempt++;
-    if(hostConn&&!hostConn.open){try{hostConn.close()}catch(e){}}
-    const conn=peer.connect(PREFIX+code,{reliable:true});hostConn=conn;
-    if(!V&&!lobby.length)fail(attempt===1?'Looking for table '+code+'…':'Linking to table '+code+' (try '+attempt+')…');
-    openTimer=setTimeout(()=>{if(conn.open||hostConn!==conn)return;
-      fail(attempt>=2?'Found the table but the phones can\'t link on this network. Try switching Wi-Fi off or on, on your phone or the host\'s. Still trying…':'Still linking, this can take a few seconds…');
-      connect()},attempt>=3?20000:12000);
-    conn.on('open',()=>{if(hostConn!==conn)return;clearTimeout(openTimer);attempt=0;notFound=0;status='';conn.send({t:'hello',cid:me.cid,name:me.name});clearInterval(retry);retry=null;render()});
-    conn.on('data',d=>{
-      if(!d||hostConn!==conn)return;
-      if(d.t==='reject'){err=d.msg;mode='home';LS.del('jl-join');try{peer.destroy()}catch(e){}render();return}
-      if(d.t==='lobby'){mode='lobby';lobby=d.players;firstDealer=d.firstDealer;V=null;render();return}
-      if(d.t==='state'){mode='game';V=d.v;if(sel&&!V.hand.includes(sel))sel=null;if(V.phase!=='bid')bidSel=null;render()}
-    });
-    conn.on('close',()=>{if(mode==='home'||hostConn!==conn)return;fail('Lost the table. Reconnecting…');scheduleRetry()});
-    conn.on('error',()=>{if(hostConn===conn)scheduleRetry()});
-  };
-  const scheduleRetry=()=>{if(retry)return;retry=setInterval(()=>{if(hostConn&&hostConn.open){clearInterval(retry);retry=null;return}connect()},5000)};
-  peer=makePeer(null,()=>connect(),(type)=>{
-    if(type==='peer-unavailable'){clearTimeout(openTimer);notFound++;
-      fail(notFound>=2?'Table '+code+' isn\'t open right now. Check the code, and ask the host to keep the game on screen (not switched to another app). Retrying…':'Looking for table '+code+'…');
-      clearInterval(retry);retry=null;setTimeout(connect,4000);return}
-    if(['network','server-error','socket-error','socket-closed'].includes(type)){fail('Can\'t reach the matchmaker. Check your internet. Retrying…');setTimeout(()=>{if(peer&&peer.disconnected)try{peer.reconnect()}catch(e){}},3000);return}
-    fail('Connection problem ('+type+'). Reload the page and try again.')});
-  if(peer)peer.on('disconnected',()=>setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},2000));
+  net=await deriveNet(code);hostSeen=0;joinedAt=Date.now();let gotReply=false;
+  const hello=()=>send(net.base+'/h',{t:'hello',cid:me.cid,name:me.name});
+  netConnect([net.base+'/lobby',net.base+'/c/'+me.cid,net.base+'/hb'],(t,m)=>{
+    hostSeen=Date.now();
+    if(m.t==='hb'){if(status&&/isn't responding/.test(status)){status='';render()}return}
+    if(m.t==='reject'){err=m.msg;mode='home';LS.del('jl-join');netClose();render();return}
+    if(m.t==='lobby'){if(V)return;const inList=m.players.some(p=>p.cid===me.cid);if(inList)gotReply=true;mode='lobby';lobby=m.players;firstDealer=m.firstDealer;status=inList?'':'Joining…';render();return}
+    if(m.t==='started'){return}
+    if(m.t==='state'){if(V&&m.v.seq<V.seq&&m.v.code===V.code)return;gotReply=true;mode='game';V=m.v;status='';if(sel&&!V.hand.includes(sel))sel=null;if(V.phase!=='bid')bidSel=null;render()}
+  },()=>{if(!gotReply){status='Looking for table '+code+'…';render()}hello()});
+  helloTimer=setInterval(()=>{
+    if(!netUp()){status='Can\'t reach the game server. Check your internet. Retrying…';render();return}
+    if(!gotReply){hello();if(Date.now()-joinedAt>15000){status='Table '+code+' isn\'t answering. Check the code, and make sure the host has the game open on screen. Still trying…';render()}}
+  },4000);
+  pingTimer=setInterval(()=>{if(!netUp())return;if(gotReply)send(net.base+'/h',{t:'ping',cid:me.cid});
+    if(gotReply&&hostSeen&&Date.now()-hostSeen>25000){status='The host\'s game isn\'t responding (their screen may be locked). Waiting…';render()}},8000);
 }
-function clientMove(t,v){if(hostConn&&hostConn.open){hostConn.send(t==='bid'?{t:'bid',v}:{t:'play',card:v});sel=null;bidSel=null;status='';render()}else{status='Not connected. Your move wasn\'t sent.';render()}}
-const isHost=()=>!!G||mode==='lobby'&&lobby[0]&&lobby[0].cid===me.cid&&!hostConn;
+function clientMove(t,v){if(netUp()){send(net.base+'/h',t==='bid'?{t:'bid',v,cid:me.cid}:{t:'play',card:v,cid:me.cid});sel=null;bidSel=null;render()}else{status='Not connected. Your move wasn\'t sent. Retrying connection…';render()}}
 const move=(t,v)=>G?hostMove(t,v):clientMove(t,v);
+let wake=null;
+async function keepAwake(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;
+  if(net)net.clients.forEach(c=>{if(!c.connected)try{c.reconnect()}catch(e){}});
+  if(amHost){keepAwake();if(G||lobby.length)hostBroadcast()}});
 
 /* ---------------- screens ---------------- */
 function render(){
@@ -315,10 +314,10 @@ function homeHTML(){
   </div>`;
 }
 function lobbyHTML(){
-  const host=!!(G===null&&peer&&peer.id===PREFIX+code);
+  const host=amHost&&!G;
   const n=lobby.length,m=n>=2?JE.maxCards(n):0,rem=n>=2?JE.removedCards(n):[];
   const link=location.origin+location.pathname+'#join='+code;
-  return `<div class="top"><p class="cap">Table code</p><div class="codebig">${esc(code)}</div><p class="cap" style="margin-top:6px">${host?(peer&&!peer.disconnected?'● Table open. Keep this screen on: if you switch apps, friends can\'t join.':'Reconnecting your table…'):'Waiting for the host to start'}</p></div>
+  return `<div class="top"><p class="cap">Table code</p><div class="codebig">${esc(code)}</div><p class="cap" style="margin-top:6px">${host?(netUp()?'● Table open. Keep this screen on: if you switch apps, friends can\'t join.':'Reconnecting your table…'):'Waiting for the host to start'}</p></div>
   <div class="sheet">
   <label>Players (${n})</label>
   ${lobby.map((p,i)=>`<div class="seat"><span class="num">${i+1}</span><b style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</b>
@@ -400,9 +399,9 @@ function leaveModal(){return `<div class="modal"><div class="sheet"><h2>Leave th
 
 /* ---------------- actions ---------------- */
 function needName(){const el=document.getElementById('nm');const v=(el?el.value:me.name).trim().slice(0,16);if(!v){err='Enter your name first.';render();setTimeout(()=>document.getElementById('nm')?.focus());return false}me.name=v;LS.set('jl-me',me);err='';return true}
-function resetNet(){try{peer&&peer.destroy()}catch(e){}peer=null;conns={};hostConn=null;clearInterval(retry);retry=null;clearTimeout(trickTimer)}
+function resetNet(){netClose();clearTimeout(trickTimer);amHost=false}
 function startGameHost(){
-  G=JE.newGame(code,lobby,firstDealer);G.players.forEach(p=>p.connected=p.cid===me.cid||!!conns[p.cid]);JE.startRound(G);mode='game';afterMove();
+  G=JE.newGame(code,lobby,firstDealer);G.players.forEach(p=>p.connected=p.cid===me.cid||Date.now()-(lastSeen[p.cid]||0)<25000);JE.startRound(G);mode='game';afterMove();
 }
 app.addEventListener('input',e=>{if(e.target.id==='nm')me.name=e.target.value;if(e.target.id==='jc')e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
 app.addEventListener('change',e=>{if(e.target.id==='fd'){firstDealer=+e.target.value;hostSave();hostBroadcast()}});
@@ -436,7 +435,7 @@ app.addEventListener('click',async e=>{
 });
 window.addEventListener('beforeunload',e=>{if(G&&G.phase!=='over'){e.preventDefault();e.returnValue=''}});
 render();
-window.__JL={get G(){return G},get V(){return V},get mode(){return mode},get status(){return status},get lobby(){return lobby},get conns(){return conns}};
+window.__JL={get G(){return G},get V(){return V},get mode(){return mode},get status(){return status},get lobby(){return lobby}};
 }
 </script>
 </body>
