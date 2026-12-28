@@ -233,6 +233,7 @@ async function deriveNet(c){const t=await crypto.subtle.digest('SHA-256',enc.enc
   return {base:'jdglive/v1/'+hex(t).slice(0,20),key:await crypto.subtle.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt'])}}
 async function seal(obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},net.key,enc.encode(JSON.stringify(obj))));const out=new Uint8Array(12+ct.length);out.set(iv);out.set(ct,12);return out}
 async function open_(buf){try{const u=new Uint8Array(buf);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},net.key,u.slice(12));return JSON.parse(dec.decode(pt))}catch(e){return null}}
+const NB=()=>net?net.base:'';
 const netUp=()=>!!net&&!!net.clients&&net.clients.some(c=>c.connected);
 function netConnect(subs,onMsg,onUp){
   if(typeof mqtt==='undefined'){err='The game could not load its connection library. Check your internet and reload.';mode='home';render();return}
@@ -257,7 +258,7 @@ async function hostStart(resume){
   netConnect([net.base+'/h'],(t,m)=>hostOnData(m),()=>{
     if(first){first=false;mode=G?'game':'lobby';status='';keepAwake();if(G){G.players.forEach((p,i)=>p.connected=i===0);if(G.phase==='trickEnd'||G.phase==='roundEnd'){afterMove();return}}}
     hostSave();hostBroadcast();render()});
-  presTimer=setInterval(()=>{send(net.base+'/hb',{t:'hb'});let ch=false;const now=Date.now();
+  presTimer=setInterval(()=>{send(NB()+'/hb',{t:'hb'});let ch=false;const now=Date.now();
     const list=G?G.players:lobby;list.forEach(p=>{if(p.cid===me.cid)return;const on=now-(lastSeen[p.cid]||0)<25000;if(p.connected!==on){p.connected=on;ch=true}});
     if(!G){const before=lobby.length;lobby=lobby.filter(p=>p.cid===me.cid||now-(lastSeen[p.cid]||0)<45000);if(lobby.length!==before)ch=true}
     if(ch){hostSave();hostBroadcast();render()}},6000);
@@ -269,9 +270,9 @@ function hostOnData(d){
   if(d.t==='ping'){const p=(G?G.players:lobby).find(p=>p.cid===cid);if(p&&p.connected===false){p.connected=true;hostBroadcast();render()}return}
   if(d.t==='hello'){
     const name=String(d.name||'Player').trim().slice(0,16)||'Player';
-    if(G){const i=G.players.findIndex(p=>p.cid===cid);if(i<0){send(net.base+'/c/'+cid,{t:'reject',msg:'This game has already started.'});return}
+    if(G){const i=G.players.findIndex(p=>p.cid===cid);if(i<0){send(NB()+'/c/'+cid,{t:'reject',msg:'This game has already started.'});return}
       G.players[i].connected=true;sendTo(i);hostBroadcast();render();return}
-    let p=lobby.find(x=>x.cid===cid);if(!p){if(lobby.length>=13){send(net.base+'/c/'+cid,{t:'reject',msg:'The table is full.'});return}p={cid,name,connected:true};lobby.push(p)}else{p.name=name;p.connected=true}
+    let p=lobby.find(x=>x.cid===cid);if(!p){if(lobby.length>=13){send(NB()+'/c/'+cid,{t:'reject',msg:'The table is full.'});return}p={cid,name,connected:true};lobby.push(p)}else{p.name=name;p.connected=true}
     hostSave();hostBroadcast();render();return;
   }
   if(!G)return;const seat=G.players.findIndex(p=>p.cid===cid);if(seat<0)return;
@@ -283,10 +284,10 @@ function hostOnData(d){
 }
 const reactLimit={};
 function relayReact(seat,e){if(!REACTS.includes(e))return;const now=Date.now();if(now-(reactLimit[seat]||0)<1200)return;reactLimit[seat]=now;
-  const msg={t:'react',seat,e};send(net.base+'/r',msg);showReact(seat,e)}
+  const msg={t:'react',seat,e};send(NB()+'/r',msg);showReact(seat,e)}
 const nudgeLimit={};
 function relayNudge(fromSeat){if(!G||G.turn<0||demo)return;const target=G.turn;if(target===fromSeat)return;const now=Date.now();if(now-(nudgeLimit[target]||0)<20000)return;nudgeLimit[target]=now;
-  const from=G.players[fromSeat].name;if(target===0)gotNudge(from);else send(net.base+'/c/'+G.players[target].cid,{t:'nudge',from})}
+  const from=G.players[fromSeat].name;if(target===0)gotNudge(from);else send(NB()+'/c/'+G.players[target].cid,{t:'nudge',from})}
 function afterMove(){
   G.turnAt=Date.now();
   if(G.phase==='trickEnd'){clearTimeout(trickTimer);trickTimer=setTimeout(()=>{JE.resolveTrick(G);afterMove()},1900)}
@@ -294,17 +295,17 @@ function afterMove(){
   hostSave();hostBroadcast();render();
 }
 function viewFor(seat){const v=JE.view(G,seat);v.theme=cfg.theme;v.turnAt=G.turnAt||0;v.dealIn=G.dealAt?Math.max(0,G.dealAt-Date.now()):0;return v}
-function sendTo(seat){const p=G.players[seat];send(net.base+'/c/'+p.cid,{t:'state',v:viewFor(seat)},true)}
+function sendTo(seat){const p=G.players[seat];send(NB()+'/c/'+p.cid,{t:'state',v:viewFor(seat)},true)}
 function hostBroadcast(){
   if(!net&&!demo)return;
-  if(!G){send(net.base+'/lobby',{t:'lobby',code,players:lobby.map(p=>({name:p.name,cid:p.cid,connected:p.cid===me.cid||p.connected!==false})),firstDealer,cfg,at:Date.now()},true);setV(null);return}
+  if(!G){send(NB()+'/lobby',{t:'lobby',code,players:lobby.map(p=>({name:p.name,cid:p.cid,connected:p.cid===me.cid||p.connected!==false})),firstDealer,cfg,at:Date.now()},true);setV(null);return}
   if(demo){if(G.turn>=0&&(G.phase==='bid'||G.phase==='play'))demoSeat=G.turn;setV(viewFor(demoSeat));return}
-  send(net.base+'/lobby',{t:'started',at:G.startedAt||0},true);
+  send(NB()+'/lobby',{t:'started',at:G.startedAt||0},true);
   G.players.forEach((p,i)=>{if(i>0)sendTo(i)});setV(viewFor(0));
 }
 function hostEndGame(){
   clearTimeout(trickTimer);clearTimeout(dealTimer);const players=G.players.map(p=>({cid:p.cid,name:p.name,connected:p.connected}));
-  players.forEach(p=>{if(p.cid!==me.cid)send(net.base+'/c/'+p.cid,{t:'reset'},true)});
+  players.forEach(p=>{if(p.cid!==me.cid)send(NB()+'/c/'+p.cid,{t:'reset'},true)});
   lobby=players;G=null;setV(null);sel=null;bidSel=null;showSheet=false;showMenu=false;mode='lobby';hostSave();hostBroadcast();render();
 }
 function hostMove(t,v){if(!G)return;const ms=demo?demoSeat:0;const ok=t==='bid'?JE.applyBid(G,ms,v):JE.applyPlay(G,ms,v);if(ok){sel=null;bidSel=null;afterMove()}}
@@ -317,7 +318,7 @@ async function joinGame(c){
   code=c.toUpperCase();mode='connecting';status='Connecting…';err='';amHost=false;render();
   LS.set('jl-join',{code,at:Date.now()});
   net=await deriveNet(code);hostSeen=0;joinedAt=Date.now();let gotReply=false;
-  const hello=()=>send(net.base+'/h',{t:'hello',cid:me.cid,name:me.name});
+  const hello=()=>send(NB()+'/h',{t:'hello',cid:me.cid,name:me.name});
   netConnect([net.base+'/lobby',net.base+'/c/'+me.cid,net.base+'/hb',net.base+'/r'],(t,m)=>{
     if(t.endsWith('/r')){if(m.t==='react'&&V)showReact(m.seat,m.e);return}
     hostSeen=Date.now();
@@ -333,13 +334,13 @@ async function joinGame(c){
     if(!netUp()){status='Can\'t reach the game server. Check your internet. Retrying…';render();return}
     if(!gotReply){hello();if(Date.now()-joinedAt>15000){status='Table '+code+' isn\'t answering. Check the code, and make sure the host has the game open on screen. Still trying…';render()}}
   },4000);
-  pingTimer=setInterval(()=>{if(!netUp())return;if(gotReply)send(net.base+'/h',{t:'ping',cid:me.cid});
+  pingTimer=setInterval(()=>{if(!netUp())return;if(gotReply)send(NB()+'/h',{t:'ping',cid:me.cid});
     if(gotReply&&hostSeen&&Date.now()-hostSeen>25000){status='The host\'s game isn\'t responding (their screen may be locked). Waiting…';render()}},8000);
 }
-function clientMove(t,v){if(netUp()){send(net.base+'/h',t==='bid'?{t:'bid',v,cid:me.cid}:{t:'play',card:v,cid:me.cid});sel=null;bidSel=null;render()}else{status='Not connected. Your move wasn\'t sent. Retrying connection…';render()}}
+function clientMove(t,v){if(netUp()){send(NB()+'/h',t==='bid'?{t:'bid',v,cid:me.cid}:{t:'play',card:v,cid:me.cid});sel=null;bidSel=null;render()}else{status='Not connected. Your move wasn\'t sent. Retrying connection…';render()}}
 const move=(t,v)=>G?hostMove(t,v):clientMove(t,v);
-function sendReact(e){const now=Date.now();if(now-reactAt<1200)return;reactAt=now;if(G)relayReact(demo?demoSeat:0,e);else if(netUp())send(net.base+'/h',{t:'react',e,cid:me.cid})}
-function sendNudge(){if(!V)return;const k=V.turn+':'+V.seq;if(lastNudgeSent[k])return;lastNudgeSent[k]=1;if(G)relayNudge(0);else send(net.base+'/h',{t:'nudge',cid:me.cid});status='Nudge sent.';render();setTimeout(()=>{if(status==='Nudge sent.'){status='';render()}},2000)}
+function sendReact(e){const now=Date.now();if(now-reactAt<1200)return;reactAt=now;if(G)relayReact(demo?demoSeat:0,e);else if(netUp())send(NB()+'/h',{t:'react',e,cid:me.cid})}
+function sendNudge(){if(!V)return;const k=V.turn+':'+V.seq;if(lastNudgeSent[k])return;lastNudgeSent[k]=1;if(G)relayNudge(0);else send(NB()+'/h',{t:'nudge',cid:me.cid});status='Nudge sent.';render();setTimeout(()=>{if(status==='Nudge sent.'){status='';render()}},2000)}
 function gotNudge(from){nudgedMsg=from+' nudged you: your turn!';nudgeAt=Date.now();buzz([80,60,80]);beep([880,880]);render();setTimeout(()=>{if(Date.now()-nudgeAt>=3900){nudgedMsg='';render()}},4000)}
 let wake=null;
 async function keepAwake(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
@@ -454,7 +455,7 @@ function gameHTML(){
     return cardHTML(c,sel===c?'sel':'',`data-a="card" data-c="${c}" ${dis?'disabled':''} style="transform:translateY(${lift}px) rotate(${rot}deg);margin-left:${k?-Math.max(8,38-spread*2):0}px;z-index:${k}"`)}).join('');
   return `${top}<div class="bar"><div><p class="cap" style="font-size:13px">Round ${V.r+1} of ${V.rounds.length} · ${V.cards} card${V.cards>1?'s':''}</p><div class="prog">${prog}</div></div>
     <div class="row"><div class="trump"><b class="${RED[V.trump]?'r':''}">${SYM[V.trump]}</b>Trump</div><button class="iconbtn" data-a="menu" aria-label="Menu">≡</button></div></div>
-  <div class="table" id="table"><div class="felt"></div>${seats}<div class="center">${center}</div>${tcs}</div>
+  <div class="table" id="table"><div class="felt"></div>${seats}<div class="center">${center}</div>${tcs}${reactBubbles()}</div>
   <div class="panel">${panelTop}
     <div class="hand" id="hand">${hand||'<p class="mute">No cards left</p>'}</div>
     <div class="reacts">${REACTS.map(e=>`<button data-a="react" data-e="${e}" aria-label="React ${e}">${e}</button>`).join('')}</div></div>`;
@@ -523,8 +524,10 @@ function animate(){
     document.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,fr=+el.dataset.from;if(to===fr)return;const t0=performance.now();
       const step=t=>{const p=Math.min(1,(t-t0)/700);el.textContent=Math.round(fr+(to-fr)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};el.textContent=fr;requestAnimationFrame(step)})}
 }
+let liveReacts=[];
+function reactBubbles(){const now=Date.now();liveReacts=liveReacts.filter(r=>now-r.at<2600);return liveReacts.map(r=>{const s=seatPos(r.seat);return `<div class="bub" style="left:${s.x}%;top:${s.y-9}%;animation-delay:-${now-r.at}ms">${r.e}</div>`}).join('')}
 function showReact(seat,e){if(!REACTS.includes(e)||!V)return;const tbl=document.getElementById('table');
-  if(tbl){const s=seatPos(seat);const b=document.createElement('div');b.className='bub';b.textContent=e;b.style.left=s.x+'%';b.style.top=(s.y-9)+'%';tbl.appendChild(b);setTimeout(()=>b.remove(),2700);return}
+  if(tbl){liveReacts.push({seat,e,at:Date.now()});const s=seatPos(seat);const b=document.createElement('div');b.className='bub';b.textContent=e;b.style.left=s.x+'%';b.style.top=(s.y-9)+'%';tbl.appendChild(b);setTimeout(()=>b.remove(),2700);return}
   const top=document.querySelector('.top');if(top){const b=document.createElement('div');b.className='bub';b.textContent=e+' '+(seat===V.seat?'You':V.players[seat].name);b.style.position='fixed';b.style.left='50%';b.style.top='90px';b.style.fontSize='18px';document.body.appendChild(b);setTimeout(()=>b.remove(),2700)}}
 
 /* ---------- drag a card up to play ---------- */
