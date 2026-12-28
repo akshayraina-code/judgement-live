@@ -214,7 +214,7 @@ const REACTS=['😂','👏','😱','🔥','🙈','😤'];
 const reduce=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 let cfg={peak:0,down:true,theme:'felt'},confirmNew=false,startedAt=0,mode='home',err='',amHost=false,G=null,V=null,prevV=null,code='',sel=null,bidSel=null,showSheet=false,showMenu=false,status='',confirmLeave=false,lobby=[],trickTimer=null,dealTimer=null,firstDealer=0;
-let turnSince=0,lastTurnKey='',nudgedMsg='',nudgeAt=0,reactAt=0,lastNudgeSent={};
+let demo=false,demoSeat=0,turnSince=0,lastTurnKey='',nudgedMsg='',nudgeAt=0,reactAt=0,lastNudgeSent={};
 const hashCode=(location.hash.match(/join=([A-Z0-9]{5})/i)||[])[1];
 const setTheme=t=>{document.documentElement.dataset.theme=t==='night'?'night':'';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='night'?'#1c1326':'#0f5b3f'};
 setTheme((LS.get('jl-host')||{}).cfg?.theme||'felt');
@@ -249,7 +249,7 @@ function netClose(){clearInterval(presTimer);clearInterval(pingTimer);clearInter
 
 /* ---------- HOST ---------- */
 async function hostStart(resume){
-  code=resume?resume.code:newCode();mode='connecting';status='Opening your table…';amHost=true;render();
+  demo=false;code=resume?resume.code:newCode();mode='connecting';status='Opening your table…';amHost=true;render();
   if(resume){G=resume.G;lobby=resume.lobby||[];firstDealer=resume.firstDealer||0;cfg=Object.assign({peak:0,down:true,theme:'felt'},resume.cfg||{})}else{G=null;lobby=[{cid:me.cid,name:me.name}];cfg.theme=cfg.theme||'felt'}
   setTheme(cfg.theme);
   net=await deriveNet(code);lastSeen={};
@@ -262,7 +262,7 @@ async function hostStart(resume){
     if(!G){const before=lobby.length;lobby=lobby.filter(p=>p.cid===me.cid||now-(lastSeen[p.cid]||0)<45000);if(lobby.length!==before)ch=true}
     if(ch){hostSave();hostBroadcast();render()}},6000);
 }
-function hostSave(){LS.set('jl-host',{code,G,lobby,firstDealer,cfg,at:Date.now()})}
+function hostSave(){if(demo)return;LS.set('jl-host',{code,G,lobby,firstDealer,cfg,at:Date.now()})}
 function hostOnData(d){
   if(!d||typeof d!=='object')return;const cid=String(d.cid||'').slice(0,20);if(!cid)return;
   lastSeen[cid]=Date.now();
@@ -285,7 +285,7 @@ const reactLimit={};
 function relayReact(seat,e){if(!REACTS.includes(e))return;const now=Date.now();if(now-(reactLimit[seat]||0)<1200)return;reactLimit[seat]=now;
   const msg={t:'react',seat,e};send(net.base+'/r',msg);showReact(seat,e)}
 const nudgeLimit={};
-function relayNudge(fromSeat){if(!G||G.turn<0)return;const target=G.turn;if(target===fromSeat)return;const now=Date.now();if(now-(nudgeLimit[target]||0)<20000)return;nudgeLimit[target]=now;
+function relayNudge(fromSeat){if(!G||G.turn<0||demo)return;const target=G.turn;if(target===fromSeat)return;const now=Date.now();if(now-(nudgeLimit[target]||0)<20000)return;nudgeLimit[target]=now;
   const from=G.players[fromSeat].name;if(target===0)gotNudge(from);else send(net.base+'/c/'+G.players[target].cid,{t:'nudge',from})}
 function afterMove(){
   G.turnAt=Date.now();
@@ -296,8 +296,9 @@ function afterMove(){
 function viewFor(seat){const v=JE.view(G,seat);v.theme=cfg.theme;v.turnAt=G.turnAt||0;v.dealIn=G.dealAt?Math.max(0,G.dealAt-Date.now()):0;return v}
 function sendTo(seat){const p=G.players[seat];send(net.base+'/c/'+p.cid,{t:'state',v:viewFor(seat)},true)}
 function hostBroadcast(){
-  if(!net)return;
+  if(!net&&!demo)return;
   if(!G){send(net.base+'/lobby',{t:'lobby',code,players:lobby.map(p=>({name:p.name,cid:p.cid,connected:p.cid===me.cid||p.connected!==false})),firstDealer,cfg,at:Date.now()},true);setV(null);return}
+  if(demo){if(G.turn>=0&&(G.phase==='bid'||G.phase==='play'))demoSeat=G.turn;setV(viewFor(demoSeat));return}
   send(net.base+'/lobby',{t:'started',at:G.startedAt||0},true);
   G.players.forEach((p,i)=>{if(i>0)sendTo(i)});setV(viewFor(0));
 }
@@ -306,7 +307,7 @@ function hostEndGame(){
   players.forEach(p=>{if(p.cid!==me.cid)send(net.base+'/c/'+p.cid,{t:'reset'},true)});
   lobby=players;G=null;setV(null);sel=null;bidSel=null;showSheet=false;showMenu=false;mode='lobby';hostSave();hostBroadcast();render();
 }
-function hostMove(t,v){if(!G)return;const ok=t==='bid'?JE.applyBid(G,0,v):JE.applyPlay(G,0,v);if(ok){sel=null;bidSel=null;afterMove()}}
+function hostMove(t,v){if(!G)return;const ms=demo?demoSeat:0;const ok=t==='bid'?JE.applyBid(G,ms,v):JE.applyPlay(G,ms,v);if(ok){sel=null;bidSel=null;afterMove()}}
 function hostAutoPlay(){if(!G||G.turn<=0)return;const s=G.turn;
   if(G.phase==='bid'){const L=JE.legalBids(G,s);if(L.length&&JE.applyBid(G,s,L[0]))afterMove()}
   else if(G.phase==='play'){const L=JE.legalCards(G,s).slice().sort((a,b)=>+a.slice(1)-+b.slice(1));if(L.length&&JE.applyPlay(G,s,L[0]))afterMove()}}
@@ -337,7 +338,7 @@ async function joinGame(c){
 }
 function clientMove(t,v){if(netUp()){send(net.base+'/h',t==='bid'?{t:'bid',v,cid:me.cid}:{t:'play',card:v,cid:me.cid});sel=null;bidSel=null;render()}else{status='Not connected. Your move wasn\'t sent. Retrying connection…';render()}}
 const move=(t,v)=>G?hostMove(t,v):clientMove(t,v);
-function sendReact(e){const now=Date.now();if(now-reactAt<1200)return;reactAt=now;if(G)relayReact(0,e);else if(netUp())send(net.base+'/h',{t:'react',e,cid:me.cid})}
+function sendReact(e){const now=Date.now();if(now-reactAt<1200)return;reactAt=now;if(G)relayReact(demo?demoSeat:0,e);else if(netUp())send(net.base+'/h',{t:'react',e,cid:me.cid})}
 function sendNudge(){if(!V)return;const k=V.turn+':'+V.seq;if(lastNudgeSent[k])return;lastNudgeSent[k]=1;if(G)relayNudge(0);else send(net.base+'/h',{t:'nudge',cid:me.cid});status='Nudge sent.';render();setTimeout(()=>{if(status==='Nudge sent.'){status='';render()}},2000)}
 function gotNudge(from){nudgedMsg=from+' nudged you: your turn!';nudgeAt=Date.now();buzz([80,60,80]);beep([880,880]);render();setTimeout(()=>{if(Date.now()-nudgeAt>=3900){nudgedMsg='';render()}},4000)}
 let wake=null;
@@ -390,6 +391,7 @@ function homeHTML(){
   ${canResume?`<button class="btn" data-a="resume">Resume your table ${esc(saved.code)}</button>`:''}
   ${canRejoin&&!canResume?`<button class="btn" data-a="rejoin">Rejoin table ${esc(join.code)}</button>`:''}
   <button class="btn ${canResume||canRejoin?'ghost':''}" data-a="host">Host a new game</button>
+  <button class="btn ghost" data-a="demo">Try a demo game on this phone</button>
   <div class="or">or join a friend</div>
   <div><label for="jc">Table code</label><input id="jc" class="code" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="ABCDE" value="${esc(hashCode||'')}"></div>
   <button class="btn ghost" data-a="join">Join table</button>
@@ -400,11 +402,12 @@ function lobbyHTML(){
   const host=amHost&&!G;
   const n=lobby.length,m=n>=2?JE.maxCards(n):0,rem=n>=2?JE.removedCards(n):[],pk=m?Math.min(m,cfg.peak||m):0,seq=m?JE.roundSeq(n,pk,cfg.down!==false):[];
   const T=[['felt','Card table','#0c4a33','#f2c14e'],['night','Late night','#2a1c3a','#ff7a59']];
-  return `<div class="top"><p class="cap">Table code</p><div class="codebig">${esc(code)}</div><p class="cap" style="margin-top:6px">${host?(netUp()?'● Table open. Keep this screen on: if you switch apps, friends can\'t join.':'Reconnecting your table…'):'Waiting for the host to start'}</p></div>
+  const head=demo?`<div class="top"><p class="cap">Demo table · only on this phone</p><h1>Practice game</h1><p class="cap" style="margin-top:6px">You play all three seats. The screen switches to whoever's turn it is.</p></div>`:`<div class="top"><p class="cap">Table code</p><div class="codebig">${esc(code)}</div><p class="cap" style="margin-top:6px">${host?(netUp()?'● Table open. Keep this screen on: if you switch apps, friends can\'t join.':'Reconnecting your table…'):'Waiting for the host to start'}</p></div>`;
+  return head+`
   <div class="sheet">
   <label>Players (${n})</label>
   ${lobby.map((p,i)=>`<div class="lseat"><span class="num">${i+1}</span><b style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</b>
-    ${i===0?'<span class="tag">Host</span>':''}${p.cid===me.cid?'<span class="tag" style="background:var(--okBg);color:var(--okInk)">You</span>':''}
+    ${i===0&&!demo?'<span class="tag">Host</span>':''}${p.cid===me.cid?'<span class="tag" style="background:var(--okBg);color:var(--okInk)">You</span>':''}
     ${p.connected===false?'<span class="dot off">● Away</span>':''}
     ${host&&i>0?`<button class="mv" data-a="up" data-i="${i}" ${i<2?'disabled':''} aria-label="Move ${esc(p.name)} up">↑</button><button class="mv" data-a="down" data-i="${i}" ${i===n-1?'disabled':''} aria-label="Move ${esc(p.name)} down">↓</button>`:''}</div>`).join('')}
   ${n>=2?`<p class="mute">${n} players · up to ${pk} cards · ${seq.length} rounds (${seq.length>1?'1→'+pk+(cfg.down!==false?'→1':''):'1 card'})${rem.length?` · remove ${rem.map(c=>RN(+c.slice(1))+SYM[c[0]]).join(' ')}`:''} · ${cfg.theme==='night'?'Late night':'Card table'} look</p>`:'<p class="mute">Waiting for at least one more player…</p>'}
@@ -412,7 +415,7 @@ function lobbyHTML(){
   <label style="display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:600"><input type="checkbox" id="down" ${cfg.down!==false?'checked':''} style="width:22px;height:22px">Come back down to 1 card</label></div>`:''}
   ${host?`<div><label>Look</label><div class="themes">${T.map(([k,l,a,b])=>`<button class="th ${cfg.theme===k?'on':''}" data-a="theme" data-k="${k}" aria-pressed="${cfg.theme===k}"><span class="sw" style="background:${a};border-color:${b}"></span><b>${l}</b></button>`).join('')}</div></div>
   <div><label for="fd">First dealer</label><select id="fd" style="font:16px var(--body);width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:0 10px;background:#fff;color:#14201b">${lobby.map((p,i)=>`<option value="${i}" ${i===firstDealer?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
-  <button class="btn ghost" data-a="share" style="margin-top:auto">Share invite</button>
+  ${demo?'':'<button class="btn ghost" data-a="share" style="margin-top:auto">Share invite</button>'}
   <button class="btn" data-a="start" ${n<2?'disabled':''}>Start game</button>`:`<p class="mute" style="margin-top:auto">The host picks the rounds and the look.</p>`}
   <button class="btn ghost small" data-a="leave" style="align-self:center">Leave</button>
   </div>`;
@@ -427,7 +430,8 @@ function gameHTML(){
   const idle=(V.phase==='bid'||V.phase==='play')&&V.turn>=0&&V.turn!==my&&Date.now()-turnSince>30000;
   const off=V.turn>=0&&!P[V.turn].connected;
   let top='';
-  if(nudgedMsg)top=`<div class="banner warn">${esc(nudgedMsg)}</div>`;
+  if(demo&&(V.phase==='bid'||V.phase==='play'))top=`<div class="banner warn">Demo · now playing as ${esc(P[my].cid===me.cid?'you ('+P[my].name+')':P[my].name)}</div>`;
+  else if(nudgedMsg)top=`<div class="banner warn">${esc(nudgedMsg)}</div>`;
   else if(off||idle)top=`<div class="banner warn" id="slow"><span>${esc(P[V.turn].name)} ${off?'has dropped out':'is taking a while'}</span>${!off?'<button data-a="nudge">Nudge</button>':''}${G&&(off||Date.now()-turnSince>60000)?`<button data-a="autoplay">Play for ${esc(P[V.turn].name)}</button>`:''}</div>`;
   const prog=V.rounds.map((c,i)=>`<i class="${i<V.r?'d':i===V.r?'c':''}"></i>`).join('');
   const seats=P.map((p,i)=>{const s=seatPos(i);return `<div class="seat ${i===my?'me':''} ${i===V.turn&&V.phase!=='trickEnd'?'turn':''} ${p.connected?'':'off'}" data-seat="${i}" style="left:${s.x}%;top:${s.y}%"><div class="av">${i===my?'You':esc(initials(p.name))}${i===V.dealer?'<span class="dl">D</span>':''}</div>${i===my?'':`<span class="snm">${esc(p.name)}</span>`}${badge(i)}</div>`}).join('');
@@ -532,9 +536,9 @@ app.addEventListener('pointercancel',()=>{if(drag){drag.el.style.transform=drag.
 
 /* ---------- actions ---------- */
 function needName(){const el=document.getElementById('nm');const v=(el?el.value:me.name).trim().slice(0,16);if(!v){err='Enter your name first.';render();setTimeout(()=>document.getElementById('nm')?.focus());return false}me.name=v;LS.set('jl-me',me);err='';return true}
-function resetNet(){netClose();clearTimeout(trickTimer);clearTimeout(dealTimer);amHost=false}
+function resetNet(){netClose();clearTimeout(trickTimer);clearTimeout(dealTimer);amHost=false;demo=false;demoSeat=0}
 function startGameHost(){
-  G=JE.newGame(code,lobby,firstDealer,Math.random,cfg);G.startedAt=Date.now();G.players.forEach(p=>p.connected=p.cid===me.cid||Date.now()-(lastSeen[p.cid]||0)<25000);JE.startRound(G);mode='game';afterMove();
+  G=JE.newGame(code,lobby,firstDealer,Math.random,cfg);G.startedAt=Date.now();G.players.forEach(p=>p.connected=demo||p.cid===me.cid||Date.now()-(lastSeen[p.cid]||0)<25000);JE.startRound(G);mode='game';afterMove();
 }
 app.addEventListener('input',e=>{if(e.target.id==='nm')me.name=e.target.value;if(e.target.id==='jc')e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
 app.addEventListener('change',e=>{if(e.target.id==='fd'){firstDealer=+e.target.value;hostSave();hostBroadcast()}if(e.target.id==='down'){cfg.down=e.target.checked;hostSave();hostBroadcast();render()}});
@@ -544,10 +548,11 @@ app.addEventListener('click',async e=>{
   if(b.classList.contains('modal')&&e.target.closest('[data-stop]'))return;
   const a=b.dataset.a;
   if(a==='host'){if(!needName())return;LS.del('jl-host');LS.del('jl-join');resetNet();hostStart(null);return}
+  if(a==='demo'){if(!needName())return;resetNet();demo=true;amHost=true;code='DEMO';G=null;V=null;lobby=[{cid:me.cid,name:me.name,connected:true},{cid:'demo-1',name:'Demo 1',connected:true},{cid:'demo-2',name:'Demo 2',connected:true}];firstDealer=0;cfg.peak=5;mode='lobby';status='';render();return}
   if(a==='resume'){if(!needName())return;const s=LS.get('jl-host');resetNet();hostStart(s);return}
   if(a==='join'||a==='rejoin'){if(!needName())return;const c=a==='rejoin'?LS.get('jl-join').code:(document.getElementById('jc').value||'').trim().toUpperCase();
     if(!/^[A-Z0-9]{5}$/.test(c)){err='Table codes are 5 letters or numbers.';render();return}resetNet();joinGame(c);return}
-  if(a==='cancel'||a==='leaveok'){resetNet();if(a==='leaveok'&&(G||LS.get('jl-host')))LS.del('jl-host');LS.del('jl-join');G=null;V=null;lobby=[];mode='home';status='';confirmLeave=false;showMenu=false;render();return}
+  if(a==='cancel'||a==='leaveok'){const wasDemo=demo;resetNet();if(a==='leaveok'&&!wasDemo&&(G||LS.get('jl-host')))LS.del('jl-host');LS.del('jl-join');G=null;V=null;lobby=[];mode='home';status='';confirmLeave=false;showMenu=false;render();return}
   if(a==='leave'){showMenu=false;confirmLeave=true;render();return}
   if(a==='stay'){confirmLeave=false;render();return}
   if(a==='up'||a==='down'){const i=+b.dataset.i,j=a==='up'?i-1:i+1;if(j<1||j>=lobby.length)return;[lobby[i],lobby[j]]=[lobby[j],lobby[i]];hostSave();hostBroadcast();render();return}
@@ -576,7 +581,7 @@ app.addEventListener('click',async e=>{
     lines.push('','DATA '+JSON.stringify({players:P.map(p=>p.name),scores:P.map(p=>p.total),detail:V.history.map(h=>({c:h.cards,t:h.trump,b:h.bids,w:h.won}))}));
     try{await navigator.clipboard.writeText(lines.join('\n'));status='Results copied.';}catch(x){status='Copy did not work on this phone.'}render();setTimeout(()=>{status='';render()},2500);return}
 });
-window.addEventListener('beforeunload',e=>{if(G&&G.phase!=='over'){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(G&&!demo&&G.phase!=='over'){e.preventDefault();e.returnValue=''}});
 render();
 window.__JL={get G(){return G},get V(){return V},get mode(){return mode},get status(){return status},get lobby(){return lobby}};
 }
