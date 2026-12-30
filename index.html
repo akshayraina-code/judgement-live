@@ -56,7 +56,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .trump b{width:30px;height:30px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:19px;color:var(--cardInk)}
 .trump b.r{color:var(--red)}
 .iconbtn{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;display:grid;place-items:center;font-size:20px;color:#fff}
-.table{position:relative;flex:1;min-height:340px;margin:2px 6px}
+.table{position:relative;flex:1;min-height:300px;margin:2px 6px}
+.table.short{min-height:236px}
 .felt{position:absolute;left:12%;right:12%;top:13%;bottom:15%;border-radius:50%;background:var(--felt);border:var(--rimW) solid var(--rim)}
 .seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;width:88px;text-align:center;z-index:2}
 .av{width:48px;height:48px;border-radius:50%;background:var(--seat);color:var(--seatInk);display:grid;place-items:center;font-weight:800;font-size:15px;position:relative;border:3px solid transparent}
@@ -70,6 +71,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.0)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.18)}}
 .card{width:50px;height:72px;border-radius:var(--crad);background:var(--card);color:var(--cardInk);box-shadow:0 3px 8px rgba(0,0,0,.3);display:flex;flex-direction:column;justify-content:space-between;padding:5px 6px;font-weight:800;font-size:17px;line-height:1;border:0;position:relative}
 .card .s{align-self:flex-end;font-size:21px}
+.card .ix{display:flex;flex-direction:column;align-items:center;align-self:flex-start;gap:1px}.card .ix i{font-style:normal;font-size:1.15em;line-height:.95}
 .card.r{color:var(--red)}
 .tc{position:absolute;transform:translate(-50%,-50%);z-index:3}
 .tc.win .card{outline:3px solid var(--acc);outline-offset:1px}
@@ -82,11 +84,18 @@ button{font:inherit;cursor:pointer;color:inherit}
 .panel{background:var(--panel);color:var(--panelInk);border-radius:22px 22px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
 .pline{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:24px}
 .pline b{font-size:16px}
-.hand{display:flex;justify-content:center;align-items:flex-end;padding:14px 10px 2px;min-height:100px;touch-action:none}
-.hand .card{width:56px;height:82px;font-size:19px;flex:none;transition:transform .15s,opacity .15s;box-shadow:0 2px 6px rgba(0,0,0,.18);border:1px solid rgba(0,0,0,.08)}
-.hand .card .s{font-size:24px}
+.hand{display:flex;flex-direction:column;align-items:center;padding:12px 0 4px;min-height:132px;touch-action:none}
+.hrow{display:flex;justify-content:center;align-items:flex-end}
+.hrow+.hrow{margin-top:var(--lap)}
+.hand .card{width:var(--cw);height:var(--ch);font-size:var(--ix,26px);padding:7px 7px 6px var(--ixp,7px);flex:none;transition:transform .15s,opacity .15s;box-shadow:0 2px 6px rgba(0,0,0,.18);border:1px solid rgba(0,0,0,.08)}
+.hand .card .s{font-size:var(--pip)}
+.table.bigc .tc .card{width:60px;height:86px;font-size:21px}.table.bigc .tc .card .s{font-size:26px}
+.szs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.menu .szs button{flex-direction:column;justify-content:flex-end;gap:8px;padding:12px 6px 10px;border:2px solid var(--line);border-radius:12px;font-size:14px;text-align:center}
+.menu .szs button.on{border-color:var(--acc)}
+.szs .card{box-shadow:0 2px 6px rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.08)}
 .hand .card.sel{outline:3px solid var(--acc)}
-.hand .card:disabled{opacity:.35;cursor:not-allowed}
+.hand .card:disabled{filter:brightness(.58);cursor:not-allowed}
 .bids{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
 .bids button{height:46px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-weight:800;font-size:17px}
 .bids button.on{background:var(--btn);border-color:var(--btn);color:var(--btnInk)}
@@ -297,10 +306,10 @@ const app=document.getElementById('app');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SYM={S:'♠',H:'♥',C:'♣',D:'♦'},SNAME={S:'Spades',H:'Hearts',C:'Clubs',D:'Diamonds'},RED={H:1,D:1};
 const RN=r=>({11:'J',12:'Q',13:'K',14:'A'}[r]||String(r));
-const cardHTML=(c,extra='',attrs='')=>{const s=c[0],r=+c.slice(1);const tag=attrs?'button':'div';return `<${tag} class="card ${RED[s]?'r':''} ${extra}" ${attrs} aria-label="${RN(r)} of ${SNAME[s]}"><span>${RN(r)}</span><span class="s">${SYM[s]}</span></${tag}>`};
+const cardHTML=(c,extra='',attrs='')=>{const s=c[0],r=+c.slice(1);const tag=attrs?'button':'div';return `<${tag} class="card ${RED[s]?'r':''} ${extra}" ${attrs} aria-label="${RN(r)} of ${SNAME[s]}"><span class="ix"><span>${RN(r)}</span><i>${SYM[s]}</i></span><span class="s">${SYM[s]}</span></${tag}>`};
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const me=LS.get('jl-me')||{cid:'c'+Math.random().toString(36).slice(2,10),name:''};LS.set('jl-me',me);
-const prefs=Object.assign({sound:false,buzz:true},LS.get('jl-prefs')||{});
+const prefs=Object.assign({sound:false,buzz:true,size:'m'},LS.get('jl-prefs')||{});
 const newCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
 const REACTS=['😂','👏','😱','🔥','🙈','😤'];
 const PHRASE_GROUPS=[['Banter and praise',['Shabash! 👏','Well played','Nice bid','Lucky! 🍀','Oof 😬','Sorry! 🙈','Saw that coming']],
@@ -527,6 +536,9 @@ function lobbyHTML(){
   <button class="btn ghost small" data-a="leave" style="align-self:center">Leave</button>
   </div>`;
 }
+// card size is each player's own choice, kept on their phone. w/h = hand card, ix = corner text, pip = big suit, one = most cards in a single row
+const SIZES={s:{n:'Small',w:60,h:88,ix:20,pip:28,one:10},m:{n:'Medium',w:78,h:114,ix:26,pip:38,one:8},l:{n:'Large',w:94,h:136,ix:33,pip:46,one:6}};
+const cardSize=()=>SIZES[prefs.size]||SIZES.m;
 function badge(i){const p=V.players[i];
   if(V.phase==='bid'){if(p.bid!==null)return `<span class="bd">bid ${p.bid}</span>`;return i===V.turn?'<span class="bd wait">bidding…</span>':'<span class="bd">–</span>'}
   const cls=p.won>p.bid?'over':p.won===p.bid?'ok':'';return `<span class="bd ${cls}">${p.won}/${p.bid}${p.won===p.bid?' ✓':''}</span>`}
@@ -552,19 +564,22 @@ function gameHTML(){
   let panelTop='';
   if(V.phase==='bid'&&myTurn){const opts=[];for(let v=0;v<=V.cards;v++)opts.push(v);
     panelTop=`<div class="pline"><b>Your bid</b>${V.blocked>=0?`<span class="mute">Dealer can't bid ${V.blocked}: total would be ${V.cards}</span>`:''}</div>
-    <div class="bids">${opts.map(v=>`<button data-a="pickbid" data-v="${v}" class="${bidSel===v?'on':''}" ${V.legalBids.includes(v)?'':'disabled'} aria-pressed="${bidSel===v}">${v}</button>`).join('')}</div>
+    <div class="bids" style="grid-template-columns:repeat(${opts.length<=8?Math.max(4,opts.length):Math.ceil(opts.length/Math.ceil(opts.length/8))},minmax(0,1fr))">${opts.map(v=>`<button data-a="pickbid" data-v="${v}" class="${bidSel===v?'on':''}" ${V.legalBids.includes(v)?'':'disabled'} aria-pressed="${bidSel===v}">${v}</button>`).join('')}</div>
     <button class="btn" data-a="bid" ${bidSel===null?'disabled':''}>${bidSel===null?'Choose a bid':'Bid '+bidSel}</button>`}
   else{const line=V.phase==='play'&&myTurn?'Your turn':V.phase==='trickEnd'?'':V.phase==='bid'?esc(turnName)+' is bidding…':esc(turnName)+' to play…';
     const mine=P[my];panelTop=`<div class="pline"><b>${line}</b>${V.phase!=='bid'||mine.bid!==null?`<span class="mute">You: ${mine.won} won${mine.bid!==null?' of '+mine.bid+' bid':''}</span>`:''}</div>`}
-  const n=V.hand.length,spread=Math.min(14,70/Math.max(1,n));
-  const hand=V.hand.map((c,k)=>{const ok=myTurn&&V.phase==='play'&&V.legalCards.includes(c);const dis=myTurn&&V.phase==='play'&&!ok;const rot=(k-(n-1)/2)*Math.min(5,40/Math.max(1,n));const lift=sel===c?-16:Math.abs(rot)*0.9;
-    return cardHTML(c,sel===c?'sel':'',`data-a="card" data-c="${c}" ${dis?'disabled':''} style="transform:translateY(${lift}px) rotate(${rot}deg);margin-left:${k?-Math.max(8,38-spread*2):0}px;z-index:${k}"`)}).join('');
+  // big cards; the overlap adapts to the screen so every top-left corner (number + suit) stays visible, and big hands split into two rows
+  const n=V.hand.length,Z=cardSize(),CW=Z.w,avail=Math.min(window.innerWidth,560)-44,rowsN=n>Z.one?2:1,per=Math.ceil(n/rowsN),step=per>1?Math.min(CW-12,(avail-CW)/(per-1)):CW;
+  const ix=Math.round(Math.max(14,Math.min(Z.ix,step*.72))),ixp=step<34?4:7;
+  const cardAt=(c,k,m,q)=>{const dis=myTurn&&V.phase==='play'&&!V.legalCards.includes(c);const rot=rowsN>1?0:(k-(m-1)/2)*Math.min(4,20/m);const lift=sel===c?-16:Math.abs(rot)*0.9;
+    return cardHTML(c,sel===c?'sel':'',`data-a="card" data-c="${c}" ${dis?'disabled':''} style="transform:translateY(${lift}px) rotate(${rot}deg);margin-left:${k?(step-CW).toFixed(1):0}px;z-index:${q+k}"`)};
+  let hand='';for(let q=0;q<n;q+=per){const part=V.hand.slice(q,q+per);hand+=`<div class="hrow">${part.map((c,k)=>cardAt(c,k,part.length,q)).join('')}</div>`}
   return `${top}<div class="bar"><div><p class="cap" style="font-size:13px">Round ${V.r+1} of ${V.rounds.length} · ${V.cards} card${V.cards>1?'s':''}</p><div class="prog">${prog}</div></div>
     <div class="row"><div class="trump"><b class="${RED[V.trump]?'r':''}">${SYM[V.trump]}</b>Trump</div><button class="iconbtn" data-a="menu" aria-label="Menu">≡</button></div></div>
-  <div class="table" id="table"><div class="felt"></div>${seats}<div class="center">${center}</div>${tcs}${reactBubbles()}</div>
+  <div class="table ${rowsN>1&&V.phase==='bid'&&myTurn?'short':''} ${prefs.size==='l'?'bigc':''}" id="table"><div class="felt"></div>${seats}<div class="center">${center}</div>${tcs}${reactBubbles()}</div>
   <div class="panel">${panelTop}
-    <div class="hand" id="hand">${hand||'<p class="mute">No cards left</p>'}</div>
-    ${reactsHTML()}</div>`;
+    <div class="hand" id="hand" style="--ix:${ix}px;--ixp:${ixp}px;--cw:${Z.w}px;--ch:${Z.h}px;--pip:${Z.pip}px;--lap:${Math.round(ix*2.15+14-Z.h)}px">${hand||'<p class="mute">No cards left</p>'}</div>
+    ${rowsN>1&&V.phase==='bid'&&myTurn?'':reactsHTML()}</div>`;
 }
 function endHTML(){
   const h=V.history[V.history.length-1],P=V.players,my=V.seat,over=V.phase==='over';
@@ -603,6 +618,7 @@ function menuModal(){
   const tog=(k,l)=>`<button data-a="pref" data-k="${k}" role="switch" aria-checked="${!!prefs[k]}"><span>${l}</span><span class="tog ${prefs[k]?'on':''}"></span></button>`;
   return `<div class="modal" data-a="closemenu"><div class="sheet menu" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Menu</h2><button class="btn ghost small" data-a="closemenu">Close</button></div>
   <button data-a="sheet"><span>Score sheet</span><span>›</span></button>
+  <div><p style="font-weight:700;margin:6px 0 8px">Card size <span class="mute" style="font-weight:400">· only on this phone</span></p><div class="szs" role="radiogroup" aria-label="Card size">${Object.entries(SIZES).map(([k,z])=>`<button data-a="size" data-k="${k}" role="radio" aria-checked="${prefs.size===k}" class="${prefs.size===k?'on':''}"><span class="card" style="width:${z.w*.7}px;height:${z.h*.7}px;font-size:${z.ix*.75}px"><span class="ix"><span>A</span><i>♠</i></span></span><span>${z.n}</span></button>`).join('')}</div></div>
   ${tog('buzz','Buzz on my turn')}${tog('sound','Sounds')}
   ${G?'<button data-a="newgame"><span>New game</span><span>›</span></button>':''}
   <button data-a="leave"><span>Leave table</span><span>›</span></button></div></div>`;
@@ -638,6 +654,8 @@ function reactBubbles(){const now=Date.now();liveReacts=liveReacts.filter(r=>now
 function showReact(seat,e){if(!okReact(e)||!V)return;const tx=PHRASES.includes(e);const tbl=document.getElementById('table');
   if(tbl){liveReacts.push({seat,e,at:Date.now()});const s=seatPos(seat);const b=document.createElement('div');b.className='bub'+(tx?' txt':'');b.textContent=e;b.style.left=s.x+'%';b.style.top=(s.y-9)+'%';tbl.appendChild(b);setTimeout(()=>b.remove(),2700);return}
   const top=document.querySelector('.top');if(top){const b=document.createElement('div');b.className='bub'+(tx?' txt':'');b.textContent=e+' · '+(seat===V.seat?'You':V.players[seat].name);b.style.position='fixed';b.style.left='50%';b.style.top='90px';b.style.fontSize='18px';document.body.appendChild(b);setTimeout(()=>b.remove(),2700)}}
+
+let lastW=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth!==lastW){lastW=window.innerWidth;if(mode==='game'&&V&&!drag)render()}});
 
 /* ---------- drag a card up to play ---------- */
 let drag=null;
@@ -686,6 +704,7 @@ app.addEventListener('click',async e=>{
   if(a==='autoplay'){hostAutoPlay();return}
   if(a==='menu'){showMenu=true;render();return}
   if(a==='closemenu'){if(e.target.closest('[data-stop]')&&!e.target.closest('button'))return;showMenu=false;render();return}
+  if(a==='size'){prefs.size=b.dataset.k;LS.set('jl-prefs',prefs);render();return}
   if(a==='pref'){const k=b.dataset.k;prefs[k]=!prefs[k];LS.set('jl-prefs',prefs);if(k==='sound'&&prefs.sound)beep([660]);if(k==='buzz'&&prefs.buzz)buzz(35);render();return}
   if(a==='sheet'){showMenu=false;showSheet=true;render();return}
   if(a==='closesheet'){if(e.target.closest('[data-stop]')&&!e.target.closest('button'))return;showSheet=false;render();return}
