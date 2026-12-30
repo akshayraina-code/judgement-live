@@ -132,11 +132,25 @@ th:first-child,td:first-child{text-align:left}
 .rrow b.t{font:700 21px var(--title);text-align:right}
 .rrow .rk{font-weight:800;color:var(--acc)}
 .row{display:flex;gap:8px;align-items:center}
+/* how to play */
+.guide .sheet{min-height:min(560px,88vh);gap:10px}
+.gpic{background:var(--felt);color:#fff;border-radius:16px;min-height:196px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.gcs{display:flex;gap:8px;justify-content:center;align-items:flex-end}
+.gc{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;text-align:center}
+.gc.dim .card{filter:brightness(.58)}.gc.win .card{outline:3px solid var(--acc);outline-offset:1px}
+.guide .card{width:56px;height:80px;font-size:20px}.guide .card .s{font-size:24px}
+.gl{font-size:13px;font-weight:700;color:var(--soft);margin:0;text-align:center}
+.stairs{display:flex;align-items:flex-end;gap:5px}.stairs i{font-style:normal;width:30px;border-radius:7px 7px 3px 3px;background:var(--seat);color:var(--seatInk);font-weight:800;font-size:14px;display:grid;place-items:center}.stairs i.t{background:var(--acc);color:var(--accInk)}
+.gbid{display:flex;gap:8px}.gbid div{background:rgba(0,0,0,.28);border-radius:12px;padding:8px 6px;width:66px;text-align:center;font-size:12px;font-weight:700}.gbid b{display:block;font-size:24px;line-height:1.2}.gbid .d{outline:2px solid var(--acc)}.gbid s{opacity:.75}
+.gsc{display:grid;grid-template-columns:auto auto auto;gap:8px 22px;font-size:15px;font-weight:700;align-items:center;text-align:center}.gsc small{color:var(--soft);font-size:12px}.gsc .plus,.gsc .no{border-radius:8px;padding:3px 10px;font-weight:800}.gsc .no{background:var(--badBg);color:var(--badInk)}
+.guide ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}
+.gdots{display:flex;justify-content:center;gap:6px;margin-top:auto}.gdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.gdots i.on{background:var(--acc);width:22px;border-radius:99px}
 @media (prefers-reduced-motion:reduce){.seat.turn .av{animation:none}.bub{animation:none}.hand .card{transition:none}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div id="guide"></div>
 
 <script id="engine">
 /* ---------- Pure game engine (host only). No DOM, no network. ---------- */
@@ -512,6 +526,7 @@ function homeHTML(){
   <div class="or">or join a friend</div>
   <div><label for="jc">Table code</label><input id="jc" class="code" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="ABCDE" value="${esc(hashCode||'')}"></div>
   <button class="btn ghost" data-a="join">Join table</button>
+  <button class="btn ghost" data-a="guide">New here? How to play</button>
   <p class="mute" style="margin-top:auto">The host's phone runs the game, so the host should keep this page open until the game ends. Nobody needs an account.</p>
   </div>`;
 }
@@ -536,7 +551,7 @@ function lobbyHTML(){
   <div><label for="fd">First dealer</label><select id="fd" style="font:16px var(--body);width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:0 10px;background:#fff;color:#14201b">${lobby.map((p,i)=>`<option value="${i}" ${i===firstDealer?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
   ${demo?'':'<button class="btn ghost" data-a="share" style="margin-top:auto">Share invite</button>'}
   <button class="btn" data-a="start" ${n<2?'disabled':''}>Start game</button>`:`<p class="mute" style="margin-top:auto">The host picks the rounds and the look.</p>`}
-  <button class="btn ghost small" data-a="leave" style="align-self:center">Leave</button>
+  <div class="row" style="justify-content:center"><button class="btn ghost small" data-a="guide">How to play</button><button class="btn ghost small" data-a="leave">Leave</button></div>
   </div>`;
 }
 // card size is each player's own choice, kept on their phone. w/h = hand card, ix = corner text, pip = big suit, one = most cards in a single row
@@ -617,10 +632,40 @@ function sheetModal(){
   ${V.history.map((h,r)=>`<tr><td>${r+1} · ${h.cards}${SYM[h.trump]}</td>${P.map((p,i)=>`<td>${h.bids[i]}/${h.won[i]} <b class="${h.pts[i]?'plus':'zero'}">${h.pts[i]}</b></td>`).join('')}</tr>`).join('')||`<tr><td colspan="${P.length+1}" class="mute">No rounds finished yet</td></tr>`}
   </tbody><tfoot><tr><td><b>Total</b></td>${P.map(p=>`<td><b>${p.total}</b></td>`).join('')}</tr></tfoot></table></div></div></div>`;
 }
+/* ---------- how to play: rules only, no tips on what to bid or play ---------- */
+const gCard=(c,label='',cls='')=>`<div class="gc ${cls}">${cardHTML(c)}${label?`<span>${label}</span>`:''}</div>`;
+const GUIDE=[
+ ['The idea',()=>`<div class="stairs">${[1,2,3,4,3,2,1].map((v,i)=>`<i class="${i===3?'t':''}" style="height:${22+v*22}px">${v}</i>`).join('')}</div><p class="gl">Cards each, round by round</p>`,
+  ['Look at your cards and say how many <b>tricks</b> you will win. Get it <b>exactly</b> right to score.','A trick is one card from each player. The best card wins it.','Rounds start at 1 card each and go up. Most games then come back down to 1.']],
+ ['1. Bid',()=>`<p class="gl">4-card round · bids so far add up to 3</p><div class="gbid"><div>Asha<b>1</b></div><div>Ravi<b>2</b></div><div>Meera<b>0</b></div><div class="d">Dealer<b><s>1</s></b></div></div><p class="gl">The dealer can't bid 1, as 3 + 1 = 4</p>`,
+  ['Bidding starts with the player after the dealer. The <b>dealer bids last</b>.','All the bids together can <b>never equal</b> the number of cards in the round, so someone always misses.']],
+ ['2. Play a card',()=>`<div class="gcs">${gCard('H9','Led')}<span style="width:14px"></span>${gCard('H13','OK')}${gCard('H3','OK')}${gCard('S14','No','dim')}</div><p class="gl">Hearts were led, so you must play a heart</p>`,
+  ['The player after the dealer leads first. After that, whoever wins a trick leads the next one.','You must play the <b>same suit</b> as the first card if you have it. If you don\'t, play anything.']],
+ ['3. Who wins the trick',()=>`<div class="gcs">${gCard('H9','Led')}${gCard('H13','&nbsp;')}${gCard('S2','Wins','win')}${gCard('C14','&nbsp;')}</div><p class="gl">Trump is ♠, so even the 2♠ beats the K♥ and A♣</p>`,
+  ['The <b>highest trump</b> wins. The trump suit is shown at the top of the screen and changes every round.','If nobody played a trump, the highest card of the suit that was led wins.','Aces are high.']],
+ ['4. Score',()=>`<div class="gsc"><small>Bid</small><small>Won</small><small>Points</small><span>2</span><span>2</span><span class="plus">22</span><span>0</span><span>0</span><span class="plus">10</span><span>2</span><span>3</span><span class="no">0</span><span>2</span><span>1</span><span class="no">0</span></div>`,
+  ['Win exactly what you bid: <b>11 points for each trick</b>. Bid 0 and win none: <b>10 points</b>.','One too many or one too few scores 0.','The highest total after the last round wins.']],
+ ['Using the screen',()=>`<div class="row" style="gap:18px"><div class="btot"><small>Bids</small><b>4<i>/6</i></b></div><span class="bd ok" style="font-size:16px;padding:4px 12px">1/1 ✓</span><span class="bd" style="font-size:16px;padding:4px 12px">0/2</span></div><p class="gl">Total bids / cards · tricks won / tricks bid</p>`,
+  ['<b>Tap</b> a card to lift it, then tap again to play it. Or drag it up.','Greyed-out cards can\'t be played on this trick.','Under each name: tricks won / tricks bid. <b>D</b> marks the dealer.','Tap <b>≡</b> for card size, the score sheet and this guide.']]
+];
+let gPage=-1;const guideEl=document.getElementById('guide');
+function drawGuide(){
+  if(gPage<0){guideEl.innerHTML='';return}
+  const [t,pic,pts]=GUIDE[gPage],last=gPage===GUIDE.length-1;
+  guideEl.innerHTML=`<div class="modal guide" data-g="close"><div class="sheet" role="dialog" aria-modal="true" aria-label="How to play"><div class="row" style="justify-content:space-between"><div><p class="mute" style="margin:0">How to play</p><h2>${t}</h2></div><button class="btn ghost small" data-g="close">Close</button></div>
+  <div class="gpic">${pic()}</div><ul>${pts.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="gdots" aria-label="Page ${gPage+1} of ${GUIDE.length}">${GUIDE.map((_,i)=>`<i class="${i===gPage?'on':''}"></i>`).join('')}</div>
+  <div class="row">${gPage?'<button class="btn ghost" data-g="back">Back</button>':''}<button class="btn" data-g="${last?'close':'next'}">${last?'Got it':'Next'}</button></div></div></div>`;
+}
+guideEl.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||(b.classList.contains('modal')&&e.target!==b))return;gPage=b.dataset.g==='next'?gPage+1:b.dataset.g==='back'?gPage-1:-1;drawGuide()});
+let gX=null,gY=0;
+guideEl.addEventListener('touchstart',e=>{gX=e.touches[0].clientX;gY=e.touches[0].clientY},{passive:true});
+guideEl.addEventListener('touchend',e=>{if(gX===null||gPage<0)return;const dx=e.changedTouches[0].clientX-gX,dy=e.changedTouches[0].clientY-gY;gX=null;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;const n=gPage+(dx<0?1:-1);if(n>=0&&n<GUIDE.length){gPage=n;drawGuide()}});
 function menuModal(){
   const tog=(k,l)=>`<button data-a="pref" data-k="${k}" role="switch" aria-checked="${!!prefs[k]}"><span>${l}</span><span class="tog ${prefs[k]?'on':''}"></span></button>`;
   return `<div class="modal" data-a="closemenu"><div class="sheet menu" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Menu</h2><button class="btn ghost small" data-a="closemenu">Close</button></div>
   <button data-a="sheet"><span>Score sheet</span><span>›</span></button>
+  <button data-a="guide"><span>How to play</span><span>›</span></button>
   <div><p style="font-weight:700;margin:6px 0 8px">Card size <span class="mute" style="font-weight:400">· only on this phone</span></p><div class="szs" role="radiogroup" aria-label="Card size">${Object.entries(SIZES).map(([k,z])=>`<button data-a="size" data-k="${k}" role="radio" aria-checked="${prefs.size===k}" class="${prefs.size===k?'on':''}"><span class="card" style="width:${z.w*.7}px;height:${z.h*.7}px;font-size:${z.ix*.75}px"><span class="ix"><span>A</span><i>♠</i></span></span><span>${z.n}</span></button>`).join('')}</div></div>
   ${tog('bidtot','Show total bids')}${tog('buzz','Buzz on my turn')}${tog('sound','Sounds')}
   ${G?'<button data-a="newgame"><span>New game</span><span>›</span></button>':''}
@@ -705,6 +750,7 @@ app.addEventListener('click',async e=>{
   if(a==='botrm'&&amHost&&!G){const i=+b.dataset.i;if(lobby[i]&&lobby[i].bot){lobby.splice(i,1);if(firstDealer>=lobby.length)firstDealer=0;hostSave();hostBroadcast();render()}return}
   if(a==='nudge'){sendNudge();return}
   if(a==='autoplay'){hostAutoPlay();return}
+  if(a==='guide'){gPage=0;drawGuide();if(showMenu){showMenu=false;render()}return}
   if(a==='menu'){showMenu=true;render();return}
   if(a==='closemenu'){if(e.target.closest('[data-stop]')&&!e.target.closest('button'))return;showMenu=false;render();return}
   if(a==='size'){prefs.size=b.dataset.k;LS.set('jl-prefs',prefs);render();return}
