@@ -248,7 +248,7 @@ button{border:0;background:none;padding:0;color:inherit;touch-action:manipulatio
 .card .by{position:absolute;right:4px;top:5px;font:700 10px/1 var(--body);color:#5c6a60;font-style:normal;letter-spacing:0}
 .card .pv{position:absolute;left:calc(var(--w)*.1);top:calc(var(--w)*.72);font:700 calc(var(--w)*.17)/1 var(--body);color:#5c6a60;font-style:normal}
 button.card:disabled{cursor:not-allowed;color:var(--k)}button.card.r:disabled{color:var(--r)}button.card.di:disabled{color:var(--di)}button.card.cl:disabled{color:var(--cl)}
-button.card:disabled:after{content:"";position:absolute;inset:0;background:var(--d);opacity:.32}
+button.card.no:after,button.card:disabled:after{content:"";position:absolute;inset:0;background:var(--d);opacity:.32}
 .back svg{position:absolute;inset:0;width:100%;height:100%}.back .bf{fill:var(--bk)}
 :root[data-deck=royal] .back{background:url(art/back.webp) center/100% 100%;box-shadow:0 0 0 calc(var(--w)*.03) var(--iv),0 8px 16px -6px rgba(3,18,12,.5)}:root[data-deck=royal] .back svg{display:none}
 /* the play screen: six rows that never move */
@@ -310,6 +310,8 @@ button.card:disabled:after{content:"";position:absolute;inset:0;background:var(-
 .sc.opb>b{color:var(--o)}.b28.opb i:first-child{background:var(--o)}.lrow .lo.pick,.lev .lo.pick{padding:4px 3px;gap:5px}@media (max-width:375px){.lrow .lo.pick b,.lev .lo.pick b{font-size:13.500px}}@media (prefers-reduced-motion:reduce){.seat.pick .av{animation:none}}
 .mst{position:absolute;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;gap:40px;opacity:0;pointer-events:none;margin:0!important}.mw{position:relative;display:grid;place-items:center}.mw>*{grid-area:1/1}.mc{transform:rotate(-4deg)}.mc .card{--w:150px;box-shadow:0 0 0 4px var(--a),0 26px 44px -12px rgba(0,0,0,.7)}.mr{width:190px;height:190px;border-radius:50%;border:5px solid var(--a);opacity:0}.ms{width:0;height:0;position:relative}.ms i{position:absolute;left:-14px;top:-14px;font-size:28px;line-height:1;opacity:0;color:#fdfaf1}.ms i.r{color:#ff8a94}.mx{position:relative;left:78px;top:-96px;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#d23744;color:#fff;font:700 40px/1 Besley,Georgia,serif;box-shadow:0 0 0 4px #fdfaf1,0 12px 22px rgba(0,0,0,.5);transform:rotate(10deg)}.mt{margin:0;text-align:center;font:700 38px/1.1 Besley,Georgia,serif;color:#f9cf73}.mt small{display:block;margin-top:8px;font:600 17px/1.3 var(--body);color:#fdfaf1}
 .x2b{background:#d23744;color:#fff;border-radius:8px;padding:2px 8px;font-weight:700;white-space:nowrap}.x2s{display:flex;align-items:center;gap:6px;font:600 26px/1 Besley,Georgia,serif;color:var(--m)}.x2s b{background:#d23744;color:#fff;border-radius:8px;padding:4px 7px;font-size:18px}
+.flm{position:relative;display:inline-grid;place-items:center;width:44px;height:55px;flex:none;transform-origin:50% 100%}.flm svg{position:absolute;inset:0;width:100%;height:100%}.flm b{position:relative;top:9px;font:700 21px/1 Besley,Georgia,serif;color:#3a1503}.flm .f1{fill:#f2a93b}.flm .f2{fill:#ffe3a0}.h5x .f1{fill:#f0702c}.h5x .f2{fill:#ffd27a}.h8x .f1{fill:#d8243c}.h8x .f2{fill:#ffc061}.run{display:flex;align-items:center;gap:12px;position:relative}.run>div>b{display:block;font:700 24px/1.1 Besley,Georgia,serif;color:#fdfaf1}.run small{font-size:14px;font-weight:600;color:var(--m)}.emb{position:absolute;left:22px;top:24px;width:0;height:0}.emb i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffb44a;opacity:0}.rch{flex:none;display:inline-flex}.rch .flm,.opr .flm{width:24px;height:30px}.rch .flm b,.opr .flm b{font-size:13px;top:5px}.opr{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:600;color:var(--m)}
+.hand .card.pin:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:9px 9px 0 0;background:color-mix(in srgb,var(--o) 70%,#1d4fd0);z-index:2}.tip7{margin:auto;font-size:14px;color:var(--m);font-weight:500}
 /* teen patti */
 .my3{display:flex;justify-content:center;gap:6px;padding-top:16px;position:relative}.my3>:nth-child(1){rotate:-3deg;translate:0 4px}.my3>:nth-child(3){rotate:3deg;translate:0 4px}.see{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:44px;padding:0 20px;border-radius:99px;background:#fdfaf1;color:#1b1f1c;font-weight:700;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.5);z-index:3;white-space:nowrap}
 .stk{background:var(--g);border-radius:6px;padding:1px 6px;font-size:12px;font-weight:600;color:var(--m);line-height:1}.pot3{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);width:150px}.ctr.tp{top:auto;bottom:27%;transform:translateX(-50%)}.pk3{display:flex;justify-content:center;gap:5px;margin-top:6px}.pk3 .card{--w:38px}
@@ -1695,13 +1697,22 @@ function frame(o){return `${gsOpen(geo().many?'many':'')}${hdrHTML(o.t,o.v,o.l)}
   <div class="g-m" aria-live="polite"><b>${o.msg||''}</b><span>${o.info||''}</span></div><div class="g-h">${o.hand||''}</div><div class="g-b">${o.btns||''}</div>${gameTop()}</div>`}
 
 /* ---------- your hand: every card always shows its number and suit. Up to 8 in one row, more in two ---------- */
+let pin7=LS.get('jl-pin7')||{};
+const key7=()=>[V.startedAt,V.r,V.seat].join(),pins7=()=>V.game==='sevens'&&pin7.k===key7()?pin7.l.filter(c=>V.hand.includes(c)):[];
+const hand7=()=>{const p=pins7();return p.length?p.concat(V.hand.filter(c=>!p.includes(c))):V.hand};
+function setPins(l){ // cards slide from where they were to their new place
+  const was={};document.querySelectorAll('#hand .card').forEach(e=>was[e.dataset.c]=e.getBoundingClientRect());pin7={k:key7(),l,used:true};LS.set('jl-pin7',pin7);if(!canSel())sel=null;render();if(reduce())return;
+  document.querySelectorAll('#hand .card').forEach(e=>{const a=was[e.dataset.c],b=e.getBoundingClientRect();if(a&&e.animate&&(Math.abs(a.left-b.left)>1||Math.abs(a.top-b.top)>1))e.animate([{translate:`${a.left-b.left}px ${a.top-b.top}px`},{translate:'0 0'}],{duration:320,easing:'cubic-bezier(.2,.9,.25,1)'})})}
+function btns7(mine){const p=pins7(),s1=sel&&V.hand.includes(sel)?sel:null,main=!mine?'':V.mustPass?Bt('Pass','data-a="pass"','m'):playBt();
+  const left=V.phase!=='play'||V.hand.length<2?'':s1?hand7()[0]===s1?'':Bt(mine?'Put first':`Put ${RN(+s1.slice(1))} ${sy(s1[0])} first`,'data-a="first7"'):p.length?Bt('Sort by suit','data-a="suit7"'):'';
+  return left+main||(V.phase==='play'&&!pin7.used?'<p class="tip7">Tap a card to put it first</p>':'')}
 const SIZES={s:{n:'Small',w:66},m:{n:'Medium',w:86},l:{n:'Large',w:104}};
 function handParts(choosing){
-  const H=V.hand,n=H.length;if(!n)return '';const W=SW()-40,hh=handH(),two=n>8,per=two?Math.ceil(n/2):n,Z=SIZES[prefs.size]||SIZES.m;
+  const S7=V.game==='sevens',pn=pins7(),H=S7?hand7():V.hand,n=H.length;if(!n)return '';const W=SW()-40,hh=handH(),two=n>8,per=two?Math.ceil(n/2):n,Z=SIZES[prefs.size]||SIZES.m;
   const w=Math.floor(Math.min(Z.w,two?(hh-20)/2.13:(hh-24)/1.465,W/(1+.455*(per-1)))),h=w*1.465,top0=two?8:20,off=Math.round(w*.655+7),x=[];
   for(let q=0;q<n;q+=per){const row=H.slice(q,q+per),m=row.length,step=m>1?Math.min(w*.77,(W-w)/(m-1)):0,x0=(W-w-step*(m-1))/2;
-    row.forEach((c,k)=>{const leg=V.legalCards.includes(c),dis=choosing&&!leg,s=sel===c&&(leg||V.phase==='pull'),rot=!two&&n<6?(k-(m-1)/2)*2.4:0,y=top0+(q?off:0)+Math.pow(rot,2)*.45;
-      x.push(cardHTML(c,(s?'sel ':'')+(choosing&&leg&&V.game==='sevens'?'fit':''),`data-a="card" data-c="${c}" ${dis?'disabled':''} style="--w:${w}px;left:${(x0+k*step).toFixed(1)}px;top:${y.toFixed(1)}px;z-index:${q+k+1};transform:translateY(${s?two?-6:-14:0}px) rotate(${s?0:rot.toFixed(1)}deg)"`))})}
+    row.forEach((c,k)=>{const leg=V.legalCards.includes(c),dis=choosing&&!leg,s=sel===c&&(leg||V.phase==='pull'||S7),rot=!two&&n<6?(k-(m-1)/2)*2.4:0,y=top0+(q?off:0)+Math.pow(rot,2)*.45;
+      x.push(cardHTML(c,(s?'sel ':'')+(choosing&&leg&&S7?'fit':'')+(S7&&dis?' no':'')+(pn.includes(c)?' pin':''),`data-a="card" data-c="${c}" ${dis&&!S7?'disabled':''} style="--w:${w}px;left:${(x0+k*step).toFixed(1)}px;top:${y.toFixed(1)}px;z-index:${q+k+1};transform:translateY(${s?two?-6:-14:0}px) rotate(${s?0:rot.toFixed(1)}deg)"`))})}
   return x.join('')}
 const handBox=h=>h?`<div class="hand" id="hand" style="width:${SW()-40}px;height:${handH()}px">${h}</div>`:'<p class="none">No cards left</p>';
 const cname=c=>RN(+c.slice(1))+SYM[c[0]]+'\uFE0E';
@@ -1717,24 +1728,35 @@ const endAt={k:'',t:0,len:0,off:true};let endT=null;
 const ARW='<svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="to"><path d="M2 6h29M26.500 1.500 31 6l-4.500 4.500"/></svg>';
 const HC=[[-52,0,20],[-30,0,-20],[30,0,20],[52,0,-20],[0,-30,90],[-11,-50,20],[11,-50,-20]],LAND=[[-62,10,78],[-30,16,-64],[16,12,102],[62,8,-50],[-90,20,18],[16,58,96],[72,62,-28]];
 const house=()=>`<div class="house" aria-hidden="true">${HC.map(([x,y],i)=>{const s='HSCD'[i%4],L=LAND[i];return `<i class="${i%3?'bk':rc(s)}" style="left:${x-14}px;top:${y+20}px;transform:translate(${L[0]}px,${L[1]}px) rotate(${L[2]}deg)">${i%3?'':sy(s)}</i>`}).join('')}</div>`;
+/* streaks: rounds in a row, up to this one, that went right for this player (or their team). Shown from 3 */
+const HITS={judgment:(h,i)=>h.bids[i]===h.won[i],sevens:(h,i)=>h.winner===i,teenpatti:(h,i)=>h.winners.includes(i),court:(h,i)=>h.team===i%2,g28:(h,i)=>h.made===(h.team===i%2),g325:(h,i)=>h.won[i]>=h.need[i],ks:(h,i)=>h.made===h.side.includes(i)};
+const runOf=i=>{const f=HITS[V.game||'judgment'],H=V.history||[];let n=0;if(f)while(n<H.length&&f(H[H.length-1-n],i))n++;return n};
+const heat=n=>n>=8?'h8x':n>=5?'h5x':'h3x';
+const flame=(n,x='')=>`<span class="flm ${heat(n)}"><svg viewBox="0 0 48 60" aria-hidden="true"><path class="f1" d="M25 1c2 10 9 14 14 22 4 6 7 11 7 18 0 11-9 18-22 18S2 52 2 41c0-8 4-13 8-19 1 4 3 6 5 7C14 19 18 9 25 1Z"/><path class="f2" d="M25 22c1 6 5 9 8 14 2 3 4 6 4 10 0 7-5 11-13 11s-13-4-13-11c0-5 3-8 5-12 1 2 2 4 4 4 0-6 2-12 5-16Z"/></svg><b>${x||n}</b></span>`;
+const runChip=i=>{const n=runOf(i);return n>2?`<span class="rch" role="img" aria-label="${n} in a row">${flame(n)}</span>`:''};
+const runBig=n=>`<div class="run ${heat(n)}">${flame(n,`<span data-cnt="${n}" data-from="${n-1}">${n}</span>`)}<div><b>in a row</b><small>${(V.game||'judgment')==='judgment'?'Exact bids':V.game==='g325'?'Targets made':'Rounds won'}</small></div>${n>4?`<div class="emb" aria-hidden="true">${'<i></i>'.repeat(14)}</div>`:''}</div>`;
 function endScreen(o){ // tone: win, lose or flat. s2 = how it happened, s3 = what it does to the score, rest = everyone
-  const k=[V.startedAt,V.r,V.phase,V.seat,o.key||''].join(),T=[2300].concat(o.s2?2200:0,o.s3?2200:0),P=o.pre?2900:0;
+  const rn=o.key?0:runOf(V.seat),s4=rn>2?runBig(rn):'',opR=pairs()&&!s4?runOf((V.seat+1)%V.n):0;
+  const k=[V.startedAt,V.r,V.phase,V.seat,o.key||''].join(),T=[2300].concat(o.s2?2200:0,o.s3?2200:0,s4?2200:0),P=o.pre?2900:0;
   if(endAt.k!==k)Object.assign(endAt,{k,t:Date.now(),off:reduce()||!Element.prototype.animate});
   endAt.T=T;endAt.P=P;endAt.len=P+T.reduce((a,b)=>a+b);const left=endAt.t+endAt.len-Date.now(),busy=!endAt.off&&left>0;
   clearTimeout(endT);if(busy)endT=setTimeout(()=>{if(mode==='game'&&V)document.querySelector('.skp')?.remove()},left+60);
   const size=Math.min(SH()<700?58:72,(SW()-50)/(o.word.length*.67)),wd=`<div class="wrd ${o.tone} in">${o.tone==='lose'?house():''}<div class="wd" style="font-size:${size.toFixed(0)}px">${esc(o.word)}</div>${o.tone==='win'?'<div class="crown"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#aK"/></svg></div>':''}</div>`;
   const g=(n,h)=>h?`<div class="grp" data-st="${n}"><div class="in">${h}</div></div>`:'';
-  return `${gsOpen('end')}${hdrHTML(o.t,o.v,o.l)}<div class="e-b" id="endb">${g(0,wd)}${g(1,o.s2)}${g(2,o.s3)}<div data-st="9">${o.rest||''}</div>${busy&&o.pre?`<div class="mst" id="mst">${o.pre}</div>`:''}${o.tone==='win'&&busy?`<div class="pets" aria-hidden="true">${Array.from({length:34},(_,i)=>`<img alt="" src="art/petal${i%8+1}.webp">`).join('')}</div>`:''}</div>
+  return `${gsOpen('end')}${hdrHTML(o.t,o.v,o.l)}<div class="e-b" id="endb">${g(0,wd)}${g(1,o.s2)}${g(2,o.s3)}${g(3,s4)}<div data-st="9">${opR>2?`<p class="opr">${flame(opR)} Them, in a row</p>`:''}${o.rest||''}</div>${busy&&o.pre?`<div class="mst" id="mst">${o.pre}</div>`:''}${o.tone==='win'&&busy?`<div class="pets" aria-hidden="true">${Array.from({length:34},(_,i)=>`<img alt="" src="art/petal${i%8+1}.webp">`).join('')}</div>`:''}</div>
   <div class="g-m" data-st="9">${o.foot}</div><div class="g-b" data-st="9">${o.btns}</div>${busy?'<button class="skp" data-a="skipend">Tap to skip</button>':''}${gameTop()}</div>`}
 function animateEnd(){const box=document.getElementById('endb');if(!box||endAt.off)return;const P=endAt.P||0,now=Date.now()-endAt.t-P,END=endAt.len-P,D=END+450,[T0,T1,T2]=endAt.T;if(now>D+1500)return;
   const A=(el,kf,o)=>{if(!el)return;const a=el.animate(kf,{fill:'backwards',easing:'ease-out',...o});a.currentTime=now};
   const TL=(el,pts)=>A(el,pts.map(([t,p,e])=>({offset:Math.min(1,Math.max(0,t/D)),easing:e||'ease-out',...p})),{duration:D,easing:'linear'});
   const R=box.getBoundingClientRect(),W=R.width,mid=R.top+R.height*.44,foc=(el,mx)=>{const r=el.getBoundingClientRect(),i=el.firstElementChild.getBoundingClientRect(),s=Math.max(1,Math.min(mx,(W-24)/Math.max(1,i.width)));return `translateY(${(mid-(r.top+r.height/2)).toFixed(0)}px) scale(${s.toFixed(2)})`};
-  const q=s=>box.querySelector(s),g0=q('[data-st="0"]'),g1=q('[data-st="1"]'),g2=q('[data-st="2"]'),s1=T0,s2=T0+(g1?2200:0),mv='cubic-bezier(.3,.9,.3,1)';
+  const q=s=>box.querySelector(s),g0=q('[data-st="0"]'),g1=q('[data-st="1"]'),g2=q('[data-st="2"]'),g3=q('[data-st="3"]'),s1=T0,s2=T0+(g1?2200:0),s3=s2+(g2?2200:0),mv='cubic-bezier(.3,.9,.3,1)';
   if(g0){const f=foc(g0,q('.wrd.lose')?1.25:1.55);TL(g0,[[0,{transform:f}],[T0-100,{transform:f},mv],[T0+350,{transform:'none'}],[D,{transform:'none'}]])}
   const stage=(el,s,mx)=>{if(!el)return;const f=foc(el,mx),e=s+2200,hid={opacity:0,transform:f+' scale(.85)'},last=e>=END-1;
     TL(el,[[0,hid],[s,hid],[s+300,{opacity:1,transform:f}],[e-(last?0:150),{opacity:1,transform:f},mv]].concat(last?[[D,{opacity:1,transform:'none'}]]:[[e+50,{opacity:0,transform:f}],[e+60,{opacity:0,transform:'none'}],[END+50,{opacity:0,transform:'none'}],[D,{opacity:1,transform:'none'}]]))};
-  stage(g1,s1,1.25);stage(g2,s2,1.5);
+  stage(g1,s1,1.25);stage(g2,s2,1.5);stage(g3,s3,1.7);
+  if(g3){A(g3.querySelector('.flm'),[{transform:'scale(.2,.1)',opacity:0},{transform:'scale(.9,1.3)',opacity:1,offset:.45},{transform:'scale(1.1,.88)',offset:.7},{transform:'none'}],{delay:s3+250,duration:620});
+    A(g3.querySelector('.flm b'),[{transform:'scale(1)'},{transform:'scale(1.7)',offset:.4},{transform:'none'}],{delay:s3+900,duration:420});
+    g3.querySelectorAll('.emb i').forEach((el,i)=>{const x=((i*53)%120)-60,y=-60-(i*37)%90;A(el,[{transform:'translate(0,0) scale(1)',opacity:0},{opacity:1,offset:.1},{transform:`translate(${x*.6}px,${y*.6}px) scale(.9)`,opacity:1,offset:.5},{transform:`translate(${x}px,${y}px) scale(.2)`,opacity:0}],{delay:s3+850+i*25,duration:950})})}
   document.querySelectorAll('.end [data-st="9"]').forEach(el=>A(el,[{opacity:0},{opacity:1}],{delay:END,duration:400}));
   const ms=q('#mst');if(ms&&now<0){const B=(e,kf,o)=>{const l=ms.querySelectorAll(e);l.forEach((el,i)=>{const a=el.animate(typeof kf==='function'?kf(i):kf,{fill:'backwards',easing:'ease-out',...o,delay:(o.delay||0)+i*(o.gap||0)});a.currentTime=now+P})};
     const a=ms.animate([{opacity:1},{opacity:1,offset:.93},{opacity:0}],{duration:P});a.currentTime=now+P;
@@ -1755,7 +1777,7 @@ function animateEnd(){const box=document.getElementById('endb');if(!box||endAt.o
   box.querySelectorAll('.new6').forEach(el=>A(el,[{transform:'perspective(600px) rotateY(-180deg)',opacity:0},{transform:'perspective(600px) rotateY(0)',opacity:1}],{delay:s2+650,duration:600}));
   box.querySelectorAll('.bigp i,.hands2>div,.cds .card').forEach(el=>{if(!g1||!g1.contains(el))return;const j=[...el.parentNode.children].indexOf(el);A(el,[{scale:0,opacity:0},{scale:1.15,opacity:1,offset:.7},{scale:1}],{delay:s1+300+Math.min(j*110,1100),duration:320})});
   const num=(x,f)=>f==='cash'?cash(x):x<0?'−'+-x:f==='sg'&&x>0?'+'+x:String(x);
-  box.querySelectorAll('[data-cnt]').forEach(el=>{const to=+el.dataset.cnt,fr=+el.dataset.from||0,f=el.dataset.f,st=(el.closest('[data-st="1"]')?s1+450:s2+900),du=el.closest('[data-st="1"]')?1100:700,t0=endAt.t+P;
+  box.querySelectorAll('[data-cnt]').forEach(el=>{const to=+el.dataset.cnt,fr=+el.dataset.from||0,f=el.dataset.f,st=(el.closest('[data-st="1"]')?s1+450:el.closest('[data-st="3"]')?s3+400:s2+900),du=el.closest('[data-st="1"]')?1100:700,t0=endAt.t+P;
     const go=()=>{if(!el.isConnected)return;const p=endAt.off?1:Math.max(0,Math.min(1,(Date.now()-t0-st)/du));el.textContent=num(Math.round(fr+(to-fr)*p),f);if(p<1)requestAnimationFrame(go)};go()});
   box.querySelectorAll('[data-fill]').forEach(el=>A(el,[{width:0},{}],{delay:s1+450,duration:1100,easing:'linear'}));
   box.querySelectorAll('[data-slide]').forEach(el=>A(el,[{left:0},{}],{delay:s1+450,duration:1100,easing:'linear'}));
@@ -1763,7 +1785,7 @@ function animateEnd(){const box=document.getElementById('endb');if(!box||endAt.o
 }
 const cnt=(to,from,f='')=>`<span data-cnt="${to}" data-from="${from}" data-f="${f}">${f==='cash'?cash(to):f==='sg'?sgn(to):String(to).replace('-','−')}</span>`;
 const d3=(who,d,cls,from,to,f='')=>`<div class="d3">${who}<b class="dlt ${cls}">${d}</b>${to===undefined?'':`<span class="fromto"><i>${f==='cash'?cash(from):String(from).replace('-','−')}</i>${ARW}${cnt(to,from,f)}</span>`}</div>`;
-const prow=(i,pic,d,dc,tot)=>`<div class="pr ${i===V.seat?'me':''}">${avS(i).replace(/<span class="dl".*?<\/span>/,'')}<span class="pn">${whoV(i)}</span><span class="pp">${pic}</span><span class="pd ${dc}">${d}</span>${tot===''?'':`<span class="pt">${tot}</span>`}</div>`;
+const prow=(i,pic,d,dc,tot)=>`<div class="pr ${i===V.seat?'me':''}">${avS(i).replace(/<span class="dl".*?<\/span>/,'')}<span class="pn">${whoV(i)}</span>${i===V.seat?'':runChip(i)}<span class="pp">${pic}</span><span class="pd ${dc}">${d}</span>${tot===''?'':`<span class="pt">${tot}</span>`}</div>`;
 const prs=(rows,head='')=>`<div class="prs ${rows.length>4?'lots':''}">${head?`<div class="pr tt">${head}</div>`:''}${rows.join('')}</div>`;
 const tick=(c='')=>`<span class="tick ${c}" role="img" aria-label="No cards left"><svg viewBox="0 0 24 24"><path d="M5 12.500l5 5L19 7"/></svg></span>`;
 const cds=h=>`<div class="cds">${h.map(c=>cardHTML(c)).join('')}</div>`,tr3=h=>`<div class="tr3">${h.map(c=>cardHTML(c)).join('')}</div>`;
@@ -1895,7 +1917,7 @@ function game7HTML(){
   const pts=V.hand.reduce((a,c)=>a+ +c.slice(1),0);
   const score=sc(P[my].total,'<small>You</small>')+sc(low,`<small>${lead===my?'Lowest: you':'Lowest: '+esc(P[lead].name)}</small>`,'rt iv')+`<div class="sc2">${pts} in hand</div>${e.end!=='rounds'?`<div class="sc2 rt">Ends at ${e.target}</div>`:''}`;
   return frame({t:'Sevens',v:roundV(e.end==='score'?0:e.rounds),score,felt:false,table:`<div class="s7" style="--av:${avh}px"><div class="seats7" style="grid-template-columns:repeat(${cols7(n)},minmax(0,1fr))">${seats}</div><div class="p4" style="--w:${w}px">${['S','H','C','D'].map(pile).join('')}</div></div>`,
-    msg:V.phase==='trickEnd'?'Round over':mine&&V.mustPass?'Nothing fits':turnMsg(),info:say,hand:handBox(handParts(mine)),btns:!mine?'':V.mustPass?Bt('Pass','data-a="pass"','m'):playBt()});
+    msg:V.phase==='trickEnd'?'Round over':mine&&V.mustPass?'Nothing fits':turnMsg(),info:say,hand:handBox(handParts(mine)),btns:btns7(mine)});
 }
 function end7HTML(){
   const h=V.history[V.history.length-1],P=V.players,my=V.seat,over=V.phase==='over',e=V.end,order=P.map((p,i)=>i).sort((a,b)=>P[a].total-P[b].total),low=P[order[0]].total,top=order.filter(i=>P[i].total===low),x2=h.dbl;
@@ -2155,7 +2177,7 @@ const GUIDE7=[
  ['3. Passing',()=>`<span class="bd over" style="font-size:18px;padding:6px 16px">Pass · 6</span><p class="gl">Passed on their last turn, 6 cards left</p>`,['If nothing in your hand fits, you <b>pass</b>.','If you can play, you <b>must</b> play. You can\'t choose to pass.']],
  ['4. Score',()=>`<div class="gcs">${gCard('S1','1')}${gCard('D5','5')}${gCard('C11','11')}${gCard('H13','13')}</div><p class="gl">1 + 5 + 11 + 13 = 30 penalty points</p>`,['The round stops as soon as someone runs out. Cards left in your hand count at <b>face value</b>: A is 1, J 11, Q 12, K 13.','The game ends after a set number of rounds, when someone reaches the score limit, or whichever comes first. The host picks.']],
  ['5. Out on a 7',()=>`<div class="gcs">${gCard('S7','Last card','win')}<b class="x2b" style="font-size:26px;padding:6px 14px">×2</b></div>`,['If the card that ends the round is a <b>7 of any suit</b>, everyone\'s penalty points for that round are <b>doubled</b>.','It\'s rare, so it gets its own moment on screen.']],
- ['Using the screen',()=>`<div class="gcs">${gCard('S6','Fits','win')}${gCard('H13','Doesn\'t','dim')}</div>`,['Cards you can play get a <b>bright edge</b> on your turn. Tap one to see where it goes, then tap the big button.','The number under each name is how many cards they have left. <b>D</b> marks the dealer. Your score is top left, the lowest score is top right.','The top right has <b>chat</b>, this guide and the <b>menu</b>. The menu changes the table, the cards and their size, on your phone only.']]
+ ['Using the screen',()=>`<div class="gcs">${gCard('S6','Fits','win')}${gCard('H13','Doesn\'t','dim')}</div>`,['Cards you can play get a <b>bright edge</b> on your turn. Tap one to see where it goes, then tap the big button.','Plan ahead: tap any card, even when it isn\'t your turn, then <b>Put first</b>. It moves to the front and the rest shift along. Cards you\'ve placed have a bright top edge.','The number under each name is how many cards they have left. <b>D</b> marks the dealer. Your score is top left, the lowest score is top right.','The top right has <b>chat</b>, this guide and the <b>menu</b>. The menu changes the table, the cards and their size, on your phone only.']]
 ];
 const GUIDET=[
  ['The idea',()=>`<div class="c3" style="gap:8px">${BACK.repeat(3).replace(/class="back"/g,'class="back sm"')}</div><p class="gl">Three cards each, one pot</p>`,['Everyone gets <b>3 cards</b>, face down. Stay in by paying your turn, or <b>pack</b> and drop out.','Take the pot by being the last one in, or by having the best hand at a <b>show</b>.','All money is virtual and only keeps score.']],
@@ -2359,7 +2381,7 @@ let lastW=window.innerWidth;window.addEventListener('resize',()=>{if(window.inne
 
 /* ---------- drag a card up to play ---------- */
 let drag=null;
-app.addEventListener('pointerdown',e=>{const c=e.target.closest('.hand .card');if(!c||c.disabled||!V||V.turn!==V.seat||V.phase!=='play')return;drag={el:c,y:e.clientY,x:e.clientX,moved:false,base:c.style.transform};});
+app.addEventListener('pointerdown',e=>{const c=e.target.closest('.hand .card');if(!c||c.disabled||c.classList.contains('no')||!V||V.turn!==V.seat||V.phase!=='play')return;drag={el:c,y:e.clientY,x:e.clientX,moved:false,base:c.style.transform};});
 app.addEventListener('pointermove',e=>{if(!drag)return;const dy=e.clientY-drag.y,dx=e.clientX-drag.x;if(Math.abs(dy)>8||Math.abs(dx)>8)drag.moved=true;if(drag.moved&&dy<0){drag.el.style.transform=`translate(${dx}px,${dy}px) rotate(0deg)`;drag.el.style.zIndex=99}});
 app.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;const dy=e.clientY-d.y;if(d.moved){if(dy<-70){move('play',d.el.dataset.c)}else{d.el.style.transform=d.base}d.el.dataset.dragged='1'}});
 app.addEventListener('pointercancel',()=>{if(drag){drag.el.style.transform=drag.base;drag=null}});
@@ -2412,7 +2434,9 @@ app.addEventListener('click',async e=>{
   if(a==='g8'){move('g8',b.dataset.k,b.dataset.v);return}
   if(a==='picktrump'){callSel=b.dataset.k;render();return}
   if(a==='calltrump'){if(callSel)move('call',callSel);return}
-  if(a==='play7'){if(sel)move('play',sel);return}
+  if(a==='first7'){if(V&&sel)setPins([sel,...pins7().filter(c=>c!==sel)]);return}
+  if(a==='suit7'){if(V)setPins([]);return}
+  if(a==='play7'){if(canSel())move('play',sel);return}
   if(a==='pass'){move('pass');return}
   if(a==='start'){startGameHost();return}
   if(a==='tp'){move('tp',b.dataset.k,+b.dataset.v);return}
@@ -2422,7 +2446,7 @@ app.addEventListener('click',async e=>{
   if((a==='tpcur'||a==='tpset')&&amHost&&!G){const c=TE.norm(cfg.tp),k=b.dataset.k;if(a==='tpcur')c.cur=k;else c[k]+=({stack:50,boot:2,limit:50,rounds:5})[k]*+b.dataset.d;cfg.tp=TE.norm(c);hostSave();hostBroadcast();render();return}
   if(a==='pickbid'){bidSel=+b.dataset.v;render();return}
   if(a==='bid'){if(bidSel!==null)move('bid',bidSel);return}
-  if(a==='card'){if(b.dataset.dragged){delete b.dataset.dragged;return}const c=b.dataset.c;if(V&&V.phase==='pull'&&V.turn===V.seat){if(V.legalCards.includes(c)){sel=sel===c?null:c;render()}return}if(!V||V.turn!==V.seat||V.phase!=='play')return;if(sel===c)move('play',c);else{sel=c;render()}return}
+  if(a==='card'){if(b.dataset.dragged){delete b.dataset.dragged;return}const c=b.dataset.c;if(V&&V.phase==='pull'&&V.turn===V.seat){if(V.legalCards.includes(c)){sel=sel===c?null:c;render()}return}if(V&&V.game==='sevens'&&V.phase==='play'){if(sel===c&&canSel())move('play',c);else{sel=sel===c?null:c;render()}return}if(!V||V.turn!==V.seat||V.phase!=='play')return;if(sel===c)move('play',c);else{sel=c;render()}return}
   if(a==='react'){const was=showPhrases;showPhrases=false;sendReact(b.dataset.e);if(was)render();return}
   if(a==='phrases'){showPhrases=true;render();return}
   if(a==='closephr'){showPhrases=false;render();return}
