@@ -1472,7 +1472,7 @@ function game28HTML(){
 }
 function end28HTML(){ // one picture for the hand (did the bidders reach their target?), one for the score (whose six moved?)
   const h=V.history[V.history.length-1],my=V.seat,us=my%2,P=V.players,over=V.phase==='over',host=!!G,who=i=>i===my?'You':esc(P[i].name),pair=t=>pairName(t).map(esc).join(' &amp; '),bt=h.team,ours=bt===us,good=h.made===ours,c=ours?'us':'op';
-  const title=over?(V.winner<0?"It's a draw":V.winner===us?'Your team wins!':pair(V.winner)+' win'):h.made?ours?'You made it!':'They made it':ours?'You fell short':'You stopped them!';
+  const title=over?(V.winner<0?"It's a draw":V.winner===us?'Your team wins!':pair(V.winner)+' win'):h.made?ours?'You made it!':'They made it':`${ours?'You':'They'} missed by ${h.target-h.pts[bt]}`;
   const got=h.pts[bt],gap=got-h.target,pc=x=>x/28*100,now=V.totals[bt],was=now-h.d,ot=1-bt;
   const why=[h.bid>=20?'Bid of 20+ ×2':'',h.heavy?'Under half ×2':''].filter(Boolean);
   const dealIn=V.dealAt?Math.max(0,Math.ceil((V.dealAt-Date.now())/1000)):(G&&G.dealAt?Math.max(0,Math.ceil((G.dealAt-Date.now())/1000)):0),nd=(V.dealer+1)%4;
