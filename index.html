@@ -212,7 +212,7 @@ th:first-child,td:first-child{text-align:left}
 .up{color:var(--okInk)}.dn2{color:var(--badInk)}:root[data-theme=night] .up{color:#3ee0a1}:root[data-theme=night] .dn2{color:#ff8fa3}
 /* court piece: your team is always the accent colour, the other team always blue */
 :root{--t2:#a9d3f5;--t2Ink:#10304a}
-.tiles{grid-auto-rows:1fr}.tpic .back{width:50px;height:72px}
+.tiles{grid-auto-rows:1fr}.tpic .back{width:50px;height:72px}.tpic .back:nth-child(2){z-index:1}
 .trk{position:relative;width:124px;height:112px}.trk .card{position:absolute;width:40px;height:56px;font-size:14px;padding:4px 5px;border-radius:6px}.trk .card .s{font-size:18px}.tpic .trk .card:nth-child(n){margin:0;transform:none}.tpic .trk .card:nth-child(1){left:42px;top:0}.tpic .trk .card:nth-child(2){left:84px;top:28px}.tpic .trk .card:nth-child(3){left:42px;top:56px}.tpic .trk .card:nth-child(4){left:0;top:28px}.tpic .trk .card:nth-child(1){outline:3px solid var(--acc);z-index:1}
 .seg.g4{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
 .seat.us .av{background:var(--acc);color:var(--accInk)}.seat.op .av{background:var(--t2);color:var(--t2Ink)}
@@ -264,6 +264,24 @@ th:first-child,td:first-child{text-align:left}
 .ltal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;text-align:center;font-weight:700;font-size:14px;line-height:1.3}.ltal div{border-radius:14px;background:var(--acc);color:var(--accInk);padding:10px 8px;overflow-wrap:anywhere}.ltal div+div{background:var(--t2);color:var(--t2Ink)}.ltal b{display:block;font:700 34px/1.1 var(--title)}
 @media (max-height:740px){.lmain{gap:12px}.card.huge{width:96px;height:136px;font-size:32px}.card.huge .s{font-size:48px}.lduo .av{width:56px;height:56px}.lev h1{font-size:26px}.lsix .card{width:52px;height:72px;font-size:18px}.lsix .card .s{font-size:24px}.lsix{gap:8px 22px}.lev{gap:8px;padding-top:12px}.ltal b{font-size:26px}.ltal div{padding:6px 8px}.litT{min-height:290px}.litT .av{width:40px;height:40px;font-size:13px}.lsh{gap:14px}.lmini{height:50px}}
 @media (max-height:740px){.deckp{display:none}}
+/* 28: score kept on a pair of sixes, red pips for plus and black for minus */
+.six{display:grid;grid-template-columns:1fr 1fr;place-items:center;width:26px;height:36px;padding:3px;border-radius:4px;background:#fffdf7;color:#14201b;font-size:9px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.3)}.six.r{color:#d6333f}.six i{font-style:normal;opacity:.16}.six i.f{opacity:1}
+.six.big6{width:104px;height:146px;padding:12px 14px;border-radius:10px;font-size:34px}
+.sx{display:flex;gap:8px}.sx>div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;min-width:34px;color:var(--acc)}.sx>.op{min-width:48px;color:var(--t2)}
+.t28 .seat{width:76px}.t28 .snm{max-width:76px}.ctb{margin:0 auto 8px}.t28 .snm.pt{max-width:none}.t28 .bd.h{background:var(--t2);color:var(--t2Ink)}.t28 .us .bd.h{background:var(--acc);color:var(--accInk)}
+.tp8{position:absolute;width:112px;z-index:1;font-size:12px;line-height:1.3}.tp8 span{font-size:13px;font-weight:700;white-space:nowrap}.tp8 b{font:700 26px/1 var(--title)}.tp8 u{display:block;height:10px;margin:4px 0;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden}.tp8 u i{display:block;height:10px;border-radius:99px;background:currentColor}.tp8 em{font-style:normal;color:#fff}
+.tp8.op{left:8px;top:4px;color:var(--t2)}.tp8.us{right:8px;bottom:4px;text-align:right;color:var(--acc)}
+.tback{width:40px;height:54px;border-width:3px}.jk{color:#5b2a86}
+.pts8{font-size:12px;line-height:1.2}.pts8 b{display:block;font:700 28px/1 var(--title)}.t28 .center{width:34%}.bid8{font:700 56px/1 var(--title);margin:2px 0}
+.vals{display:grid;grid-template-columns:58px repeat(8,minmax(0,1fr));align-items:center;text-align:center;background:var(--chip);border-radius:12px;padding:7px 10px;font-size:15px;font-weight:800;line-height:1.25}.vals small{font-size:12px;font-weight:600;color:var(--mute);text-align:left;line-height:1.55}.vals i{display:block;font-style:normal;color:var(--mute)}.vals i.v{color:#0b5c35}:root[data-theme=night] .vals i.v{color:#3ee0a1}
+.suits.s5{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.suits button.j span{color:#5b2a86}
+.h8 b{font-size:18px;display:block;line-height:1.25}.h8 span{font-size:14px;color:var(--mute)}
+.rb{position:relative;height:60px;margin:16px 4px 0;font-size:14px;font-weight:700}.rb>u{display:flex;height:22px;border-radius:99px;overflow:hidden;background:var(--acc)}.rb>u i{background:var(--t2)}.rb>s{position:absolute;top:-5px;width:3px;height:32px;margin-left:-1px;background:#fff;outline:2px solid var(--bg)}.rb>span{position:absolute;top:32px;white-space:nowrap}
+.pr8{display:flex;align-items:center;gap:16px;text-align:left;margin-top:8px;padding:12px 14px;background:var(--felt);border-radius:16px}.pr8 .card{width:46px;height:66px}.pr8 .card+.card{margin-left:-18px}
+.tm8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 14px 18px}.tm8>div{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--felt);border-radius:16px;padding:14px 8px;text-align:center}.tm8 .n{font:700 30px/1 var(--title)}
+@media (max-width:370px){.suits.s5 button{font-size:10.5px}}
+@media (max-height:740px){.pts8,.ctb,.vc,.t28 .snm.pt{display:none}.t28 .wintxt{font-size:16px}.t28.table{min-height:272px}.t28~.panel{gap:6px;padding-top:10px}.t28~.panel .hand{padding:6px 0 2px;min-height:0}.t28 .bid8{font-size:40px}.vals{padding:4px 10px}.t28~.panel .btn{min-height:46px}.six.big6{width:72px;height:100px;padding:8px 10px;font-size:24px}.tm8>div{gap:6px;padding:10px 8px}.rb{margin-top:12px;height:54px}}
+@media (max-height:600px){.vals{display:none}}
 @media (max-width:350px){.tile b{font-size:21px}.trk{flex:none;transform:scale(.86)}.slots{grid-template-columns:repeat(7,12px);gap:2px}}
 @media (prefers-reduced-motion:reduce){.seat.turn .av{animation:none}.bub{animation:none}.hand .card{transition:none}}
 </style>
@@ -902,6 +920,177 @@ root.LE={SIZES,SETS,DECK,cardsOf,setOf,team,newGame,startRound,act,heard,bot,kno
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 
+<script id="engine8">
+/* ---------- 28 engine (host only). 4 players, two teams: seats 0+2 and 1+3. 32 cards, 7 up to ace. J 9 A 10 K Q 8 7, high to low. ---------- */
+(function(root){
+const SUITS=['S','H','C','D'],SIDE={S:0,H:1,C:2,D:3},ORD=[11,9,14,10,13,12,8,7],VAL={11:3,9:2,14:1,10:1},MINB=16,MAXB=28;
+const su=c=>c[0],rk=c=>+c.slice(1),st=c=>8-ORD.indexOf(rk(c)),val=c=>VAL[rk(c)]||0,team=s=>s%2,shuffle=root.JE.shuffle;
+const DECK=SUITS.flatMap(s=>ORD.map(r=>s+r));
+const sortHand=h=>h.slice().sort((a,b)=>SIDE[su(a)]-SIDE[su(b)]||st(b)-st(a));
+const sum=a=>a.reduce((x,c)=>x+val(c.card||c),0);
+const norm=c=>{c=c||{};return {end:c.end==='hands'?'hands':'six',hands:Math.max(1,Math.min(40,c.hands||8)),heavy:c.heavy!==false}};
+function newGame(code,players,firstDealer,rnd=Math.random,cfg={}){
+  return {game:'g28',code,phase:'lobby',players:players.map(p=>p.bot?{cid:p.cid,name:p.name,bot:p.bot}:{cid:p.cid,name:p.name}),cfg:norm(cfg.g8),
+    firstDealer:firstDealer||0,r:-1,dealer:((firstDealer||0)+3)%4,hands:{},rest:{},totals:[0,0],history:[],trick:[],turn:-1,seq:0};
+}
+function startRound(G,rnd=Math.random){
+  G.r++;G.dealer=(G.dealer+1)%4;const d=shuffle(DECK,rnd);G.hands={};G.rest={};
+  for(let i=0;i<4;i++){const c=d.slice(i*8,i*8+8);G.hands[i]=sortHand(c.slice(0,4));G.rest[i]=c.slice(4)}
+  Object.assign(G,{bid:0,holder:(G.dealer+1)%4,chal:-1,tried:1,contest:false,did:[null,null,null,null],trump:null,open:false,asker:-1,must:-1,pair:-1,target:0,pts:[0,0],won:[0,0],trick:[],lastTrick:null,played:[],note:null});
+  G.turn=G.holder;G.phase='bid';G.seq++;return G;
+}
+// the next player who hasn't had a go faces whoever holds the bid; after the dealer, or at 28, the bidding is over
+function nextChallenger(G){
+  G.contest=false;
+  if(G.tried>=4||G.bid>=MAXB){for(let i=0;i<4;i++)if(i!==G.holder)G.did[i]={t:'pass'};G.chal=-1;G.target=G.bid;G.phase='call';G.turn=G.holder;return}
+  G.tried++;G.chal=(G.dealer+G.tried)%4;G.turn=G.chal;
+}
+function bidOpts(G,seat){
+  if(G.phase!=='bid'||G.turn!==seat)return null;
+  if(!G.bid)return {open:true,min:MINB,max:MAXB};
+  return G.contest?{match:G.bid,pass:true}:{raise:G.bid+1,pass:true};
+}
+const voidNow=(G,seat)=>G.phase==='play'&&G.turn===seat&&G.trick.length>0&&!G.hands[seat].some(c=>su(c)===su(G.trick[0].card));
+const canAsk=(G,seat)=>!G.open&&voidNow(G,seat);
+const holdsPair=(G,seat)=>G.trump!=='J'&&['12','13'].every(r=>(G.hands[seat]||[]).includes(G.trump+r));
+const canPair=(G,seat)=>G.phase==='play'&&G.open&&G.pair<0&&G.won[team(seat)]>0&&holdsPair(G,seat);
+function act(G,seat,a,v){
+  const o=bidOpts(G,seat);
+  if(a==='bid'){
+    v=+v;if(!o)return false;
+    if(o.open){if(!Number.isInteger(v)||v<MINB||v>MAXB)return false;G.bid=v;G.did[seat]={t:'open',v};nextChallenger(G)}
+    else if(o.raise&&v===o.raise){G.bid=v;G.did[seat]={t:'bid',v};G.contest=true;G.turn=G.holder}
+    else return false;
+  }else if(a==='match'){
+    if(!o||!o.match)return false;G.did[seat]={t:'match',v:G.bid};G.contest=false;
+    if(G.bid>=MAXB)nextChallenger(G);else G.turn=G.chal;
+  }else if(a==='pass'){
+    if(!o||!o.pass)return false;G.did[seat]={t:'pass'};if(G.contest)G.holder=G.chal;nextChallenger(G);
+  }else if(a==='trump'){
+    if(G.phase!=='call'||G.turn!==seat||!(SUITS.includes(v)||v==='J'))return false;
+    G.trump=v;for(let i=0;i<4;i++)G.hands[i]=sortHand(G.hands[i].concat(G.rest[i]));G.rest={};G.phase='play';G.turn=(G.dealer+1)%4;
+  }else if(a==='ask'){
+    if(!canAsk(G,seat))return false;G.open=true;G.asker=G.must=seat;G.note={t:'ask',seat};
+  }else if(a==='pair'){
+    if(!canPair(G,seat))return false;G.pair=seat;G.target=team(seat)===team(G.holder)?G.bid-4:Math.min(MAXB,G.bid+4);G.note={t:'pair',seat};
+  }else return false;
+  G.seq++;return true;
+}
+function legalFrom(h,trick,must,T){
+  if(!trick.length)return h.slice();const f=h.filter(c=>su(c)===su(trick[0].card));if(f.length)return f;
+  if(must&&T!=='J'){const t=h.filter(c=>su(c)===T);if(t.length)return t}
+  return h.slice();
+}
+const legalCards=(G,seat)=>G.phase==='play'&&G.turn===seat?legalFrom(G.hands[seat]||[],G.trick,G.must===seat,G.trump):[];
+// t marks a trump played after the trump was opened. One thrown away while it was still hidden counts for nothing
+function best(trick,T){const led=su(trick[0].card),tr=led===T?[]:trick.filter(x=>x.t),p=tr.length?tr:trick.filter(x=>su(x.card)===led);return p.reduce((a,x)=>st(x.card)>st(a.card)?x:a)}
+function applyPlay(G,seat,card){
+  if(!legalCards(G,seat).includes(card))return false;
+  G.played.push({seat,card,led:G.trick.length?su(G.trick[0].card):null});G.hands[seat]=G.hands[seat].filter(c=>c!==card);
+  G.trick.push({seat,card,t:G.open&&su(card)===G.trump});G.must=-1;
+  if(G.trick.length===4){const w=best(G.trick,G.trump).seat;G.won[team(w)]++;G.pts[team(w)]+=sum(G.trick);G.lastTrick={trick:G.trick.slice(),winner:w};G.phase='trickEnd';G.turn=-1}
+  else G.turn=(seat+1)%4;
+  G.seq++;return true;
+}
+const isOver=G=>G.cfg.end==='hands'?G.r+1>=G.cfg.hands:G.totals.some(x=>Math.abs(x)>=6);
+function resolveTrick(G){
+  if(G.phase!=='trickEnd')return false;G.trick=[];G.note=null;
+  if(!G.hands[0].length){
+    const t=team(G.holder),got=G.pts[t],made=got>=G.target,base=G.bid>=20?2:1,heavy=!made&&G.cfg.heavy&&got*2<G.bid,d=made?base:-base*(heavy?2:1);
+    G.totals[t]+=d;G.history.push({dealer:G.dealer,bidder:G.holder,bid:G.bid,target:G.target,trump:G.trump,open:G.open,pair:G.pair,pts:G.pts.slice(),team:t,made,heavy,d});
+    G.phase=isOver(G)?'over':'roundEnd';G.turn=-1;
+  }else{G.phase='play';G.turn=G.lastTrick.winner}
+  G.seq++;return true;
+}
+function nextRound(G,rnd){if(G.phase!=='roundEnd')return false;startRound(G,rnd);return true}
+const gameWinner=G=>{const a=G.totals;return a[0]===a[1]?-1:a[0]>a[1]?0:1}; // -1 = level
+
+/* ---------- bots: see only their own hand, the table, and the trump once it is open (or if they hid it) ---------- */
+const suitV=(h,s)=>h.filter(c=>su(c)===s).reduce((a,c)=>a+({11:3,9:2.2,14:1.5,10:1.3}[rk(c)]||.9),0);
+const jacks=h=>h.filter(c=>rk(c)===11).length;
+function worth(h){const s=SUITS.slice().sort((a,b)=>suitV(h,b)-suitV(h,a))[0];return 11.6+suitV(h,s)+h.filter(c=>su(c)!==s).reduce((a,c)=>a+({11:1.5,9:.5,14:.4}[rk(c)]||0),0)}
+function botBid(G,seat,level,rnd=Math.random){
+  const o=bidOpts(G,seat),w=worth(G.hands[seat])+(level==='easy'?rnd()*4-2:0);if(!o)return null;
+  if(o.open)return ['bid',Math.max(MINB,Math.min(20,Math.floor(w)-1))];
+  const other=G.contest?G.chal:G.holder,need=(o.match||o.raise)+(team(other)===team(seat)?3:0);
+  return w>=need?(o.match?['match']:['bid',o.raise]):['pass'];
+}
+function botTrump(G,seat,level,rnd=Math.random){const h=G.hands[seat],v=s=>suitV(h,s)+(level==='easy'?rnd():0);if(jacks(h)>=3)return 'J';return SUITS.slice().sort((a,b)=>v(b)-v(a))[0]}
+// plain good habits. T = the trump if this player knows it, else null. Returns a card, or 'ask'
+function pick(h,trick,T,open,must,seat,gone,pairOn){
+  const L=legalFrom(h,trick,must,T),keep=c=>pairOn&&su(c)===T&&(rk(c)===13||rk(c)===12)?3:0;
+  const cheap=c=>val(c)*4+st(c)*.3+(open&&su(c)===T?6:0)+keep(c),low=a=>a.reduce((x,c)=>cheap(c)<cheap(x)?c:x),fat=a=>a.reduce((x,c)=>val(c)-keep(c)>val(x)-keep(x)?c:x);
+  const boss=c=>{for(const r of ORD){if(r===rk(c))return true;const k=su(c)+r;if(!gone.has(k)&&!h.includes(k))return false}};
+  if(!trick.length){
+    const b=L.filter(boss);if(b.length)return b.reduce((x,c)=>val(c)>val(x)?c:x);
+    const len=s=>h.filter(c=>su(c)===s).length,z=L.filter(c=>!val(c));return z.length?z.reduce((x,c)=>len(su(c))<len(su(x))?c:x):low(L);
+  }
+  const led=su(trick[0].card),b=best(trick,T),mate=team(b.seat)===team(seat),last=trick.length===3,on=sum(trick),ruffed=b.t&&led!==T;
+  if(su(L[0])===led){
+    const W=ruffed?[]:L.filter(c=>st(c)>st(b.card));
+    if(mate&&(last||ruffed||boss(b.card)))return fat(L);
+    if(last&&W.length)return fat(W);
+    const bw=W.filter(boss);if(bw.length)return bw[0];
+    return low(L);
+  }
+  if(mate&&(last||boss(b.card)))return must?low(L):fat(L);
+  if(!open&&!must){if((on>=1||last)&&(T===null||(T!=='J'&&h.some(c=>su(c)===T))))return 'ask';return low(L)}
+  const W=T==='J'?[]:L.filter(c=>su(c)===T&&(!ruffed||st(c)>st(b.card)));
+  if(W.length&&(must||on>=1))return last?fat(W):low(W);
+  return low(L);
+}
+function guess(G,seat,gone,rnd){
+  const mine=G.hands[seat],no=[{},{},{},{}];G.played.forEach(p=>{if(p.led&&su(p.card)!==p.led)no[p.seat][p.led]=1});
+  const unk=shuffle(DECK.filter(c=>!gone.has(c)&&!mine.includes(c)),rnd);
+  for(let tries=0;;tries++){
+    const out=[[],[],[],[]],room=[0,1,2,3].map(i=>i===seat?0:G.hands[i].length);out[seat]=mine.slice();let ok=true;
+    const ways=c=>room.filter((x,i)=>x&&!no[i][su(c)]).length;
+    for(const c of unk.map(c=>[c,ways(c)+rnd()*.5]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])){
+      let o=[0,1,2,3].filter(i=>room[i]>0&&!no[i][su(c)]);if(!o.length){ok=false;o=[0,1,2,3].filter(i=>room[i]>0)}
+      let t=rnd()*o.reduce((a,i)=>a+room[i],0),p=o[o.length-1];for(const i of o){t-=room[i];if(t<=0){p=i;break}}
+      out[p].push(c);room[p]--;
+    }
+    if(ok||tries>=6)return out;
+  }
+}
+function rollout(G,hands,T,seat,first){
+  const h=hands.map(x=>x.slice()),pts=G.pts.slice(),gone=new Set(G.played.map(p=>p.card));let trick=G.trick.slice(),t=seat,a=first,open=G.open,must=G.must===seat;
+  while(h[t].length){
+    a=a||pick(h[t],trick,open||t===G.holder?T:null,open,must,t,gone,false);
+    if(a==='ask'){open=true;must=true;a=null;continue}
+    h[t].splice(h[t].indexOf(a),1);gone.add(a);trick.push({seat:t,card:a,t:open&&su(a)===T});a=null;must=false;
+    if(trick.length===4){t=best(trick,T).seat;pts[t%2]+=sum(trick);trick=[]}else t=(t+1)%4;
+  }
+  const b=team(G.holder),s=pts[b]>=G.target?1:-1;
+  return (team(seat)===b?1:-1)*(s+.03*(pts[b]-G.target));
+}
+function botPlay(G,seat,level,rnd=Math.random){
+  if(canPair(G,seat))return ['pair'];
+  const L=legalCards(G,seat);if(!L.length)return null;const A=canAsk(G,seat)?L.concat('ask'):L,say=x=>x==='ask'?['ask']:['play',x];
+  if(A.length===1)return say(A[0]);if(level==='easy'&&rnd()<.3)return say(A[Math.floor(rnd()*A.length)]);
+  const gone=new Set(G.played.map(p=>p.card)),T=G.open||seat===G.holder?G.trump:null;
+  if(level!=='hard')return say(pick(G.hands[seat],G.trick,T,G.open,G.must===seat,seat,gone,G.pair<0&&T&&holdsPair(G,seat)));
+  const sc={};A.forEach(c=>sc[c]=0);
+  for(let k=0;k<50;k++){const H=guess(G,seat,gone,rnd),w=SUITS.map(s=>H[G.holder].filter(c=>su(c)===s).length+.2);let x=rnd()*w.reduce((a,b)=>a+b,0),t=T;
+    if(!t){t='S';for(let i=0;i<4;i++){x-=w[i];if(x<=0){t=SUITS[i];break}}}
+    A.forEach(c=>{sc[c]+=rollout(G,H,t,seat,c)})}
+  return say(A.slice().sort((a,b)=>sc[b]-sc[a])[0]);
+}
+function botMove(G,seat,level,rnd=Math.random){
+  const m=G.phase==='bid'?botBid(G,seat,level,rnd):G.phase==='call'?['trump',botTrump(G,seat,level,rnd)]:botPlay(G,seat,level,rnd);
+  return !!m&&(m[0]==='play'?applyPlay(G,seat,m[1]):act(G,seat,m[0],m[1]));
+}
+function view(G,seat){
+  const done=G.phase==='roundEnd'||G.phase==='over',mine=seat===G.holder,knows=G.open||mine||done;
+  return {game:'g28',code:G.code,phase:G.phase,seat,n:4,players:G.players.map((p,i)=>({name:p.name,cid:p.cid,connected:p.connected!==false,bot:p.bot||null,count:(G.hands[i]||[]).length,did:G.did[i]})),
+    r:G.r,cfg:G.cfg,dealer:G.dealer,bid:G.bid,holder:G.holder,chal:G.chal,contest:G.contest,opts:bidOpts(G,seat),trump:knows?G.trump:null,open:G.open,asker:G.asker,must:G.must===seat,pair:G.pair,target:G.target,pts:G.pts,won:G.won,
+    canAsk:canAsk(G,seat),canPair:canPair(G,seat),pairWait:G.phase==='play'&&G.open&&G.pair<0&&!G.won[team(seat)]&&holdsPair(G,seat),turn:G.turn,trick:G.trick,lastTrick:G.lastTrick,note:G.note,totals:G.totals,winner:G.phase==='over'?gameWinner(G):-1,
+    hand:G.hands[seat]||[],legalCards:legalCards(G,seat),history:G.history,seq:G.seq,startedAt:G.startedAt||0};
+}
+root.T8={MIN:4,MAX:4,SUITS,DECK,ORD,val,sum,norm,newGame,startRound,act,bidOpts,legalCards,applyPlay,resolveTrick,nextRound,botMove,view,best};
+})(typeof window!=='undefined'?window:globalThis);
+</script>
+
 <script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
 
 <script>
@@ -922,17 +1111,18 @@ const PHRASE_GROUPS=[['Banter and praise',['Shabash! 👏','Well played','Nice b
   ['Wrapping up',['Good game 🤝','Rematch?','Chai break ☕']]];
 const PHRASES7=['Blocking',["Who's holding it? 👀",'Release it, please 🙏',"Sorry, I'm blocking 😇",'Pass again 😩','Stuck with a King 💀','Last card! 🔥']];
 const PHRASESC=['Teamwork',['Come on, partner! 💪','Well saved!','Leave it to me 😏','Great call 👌','Court incoming 🔥','We need this one']];
-const phraseGroups=()=>V&&V.game==='court'?PHRASE_GROUPS.map((g,i)=>i===1?PHRASESC:i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):V&&V.game==='teenpatti'?PHRASE_GROUPS.filter((g,i)=>i!==1).map((g,i)=>i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):V&&V.game==='sevens'?PHRASE_GROUPS.map((g,i)=>i===1?PHRASES7:i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):PHRASE_GROUPS;
-const PHRASES=PHRASE_GROUPS.concat([PHRASES7,PHRASESC]).flatMap(g=>g[1]);
+const PHRASES28=['Bids and trump',['Come on, partner! 💪','Well saved!','Go higher! 😈','Show the trump 👀','Trust me 😏','Every point counts']];
+const phraseGroups=()=>V&&V.game==='g28'?PHRASE_GROUPS.map((g,i)=>i===1?PHRASES28:g):V&&V.game==='court'?PHRASE_GROUPS.map((g,i)=>i===1?PHRASESC:i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):V&&V.game==='teenpatti'?PHRASE_GROUPS.filter((g,i)=>i!==1).map((g,i)=>i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):V&&V.game==='sevens'?PHRASE_GROUPS.map((g,i)=>i===1?PHRASES7:i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):PHRASE_GROUPS;
+const PHRASES=PHRASE_GROUPS.concat([PHRASES7,PHRASESC,PHRASES28]).flatMap(g=>g[1]);
 const okReact=e=>REACTS.includes(e)||PHRASES.includes(e);
 const LVL={easy:'Easy',medium:'Medium',hard:'Hard'};
 const reduce=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-const GAMES={judgment:{n:'Judgment',d:'Bid your tricks, then win exactly that many',min:2},sevens:{n:'Sevens',d:'Build out from the 7s and empty your hand first',min:3},teenpatti:{n:'Teen Patti',d:'Three cards, blind or seen. Take the pot',min:3,max:7},court:{n:'Court Piece',d:'Two teams. Call trump, then take 7 tricks',min:4,max:4},lit:{n:'Literature',d:'Two teams. Ask for cards and collect the sets',min:6,max:8,sizes:[6,8]}};
+const GAMES={judgment:{n:'Judgment',d:'Bid your tricks, then win exactly that many',min:2},sevens:{n:'Sevens',d:'Build out from the 7s and empty your hand first',min:3},teenpatti:{n:'Teen Patti',d:'Three cards, blind or seen. Take the pot',min:3,max:7},court:{n:'Court Piece',d:'Two teams. Call trump, then take 7 tricks',min:4,max:4},lit:{n:'Literature',d:'Two teams. Ask for cards and collect the sets',min:6,max:8,sizes:[6,8]},g28:{n:'28',d:'Two teams. Bid, then hide your trump',min:4,max:4}};
 const fitsN=n=>{const g=GAMES[cfg.game];return g.sizes?g.sizes.includes(n):n>=g.min&&n<=(g.max||13)};
-const gmax=()=>GAMES[cfg.game].max||13,ACT=p=>p==='bid'||p==='play'||p==='call'||p==='choose',isC=x=>!!x&&x.game==='court',isJ=x=>!!x&&!x.game;
-const ENG={judgment:JE,sevens:SE,teenpatti:TE,court:CE,lit:LE},eng=()=>G&&ENG[G.game]||JE;
-const baseCfg=()=>({game:'judgment',peak:0,down:true,theme:'felt',sv:{end:'rounds',rounds:0,target:100},tp:{},cp:{end:'rounds',rounds:10,courts:1}});
+const gmax=()=>GAMES[cfg.game].max||13,ACT=p=>p==='bid'||p==='play'||p==='call'||p==='choose',isC=x=>!!x&&x.game==='court',isJ=x=>!!x&&!x.game,is8=x=>!!x&&x.game==='g28',pairs=()=>cfg.game==='court'||cfg.game==='g28';
+const ENG={judgment:JE,sevens:SE,teenpatti:TE,court:CE,lit:LE,g28:T8},eng=()=>G&&ENG[G.game]||JE;
+const baseCfg=()=>({game:'judgment',peak:0,down:true,theme:'felt',sv:{end:'rounds',rounds:0,target:100},tp:{},cp:{end:'rounds',rounds:10,courts:1},g8:{}});
 let cfg=Object.assign(baseCfg(),{game:GAMES[LS.get('jl-game')]?LS.get('jl-game'):'judgment'}),jcVal='',confirmNew=false,startedAt=0,mode='home',err='',amHost=false,G=null,V=null,prevV=null,code='',sel=null,bidSel=null,callSel=null,showSheet=false,showMenu=false,status='',confirmLeave=false,lobby=[],trickTimer=null,dealTimer=null,firstDealer=0,showPhrases=false,showHands=false,tpFinal=false,botTimer=null,botKey='';
 let demo=false,demoSeat=0,turnSince=0,lastTurnKey='',nudgedMsg='',nudgeAt=0,reactAt=0,lastNudgeSent={};
 let hashCode=(location.hash.match(/join=([A-Z0-9]{5})/i)||[])[1];
@@ -1005,6 +1195,7 @@ function hostOnData(d){
   else if(d.t==='play'&&eng().applyPlay(G,seat,String(d.card)))afterMove();
   else if(d.t==='pass'&&G.game==='sevens'&&SE.applyPass(G,seat))afterMove();
   else if(d.t==='tp'&&G.game==='teenpatti'&&TE.act(G,seat,String(d.a),+d.c))afterMove();
+  else if(d.t==='g8'&&is8(G)&&T8.act(G,seat,String(d.a),d.c))afterMove();
   else sendTo(seat);
 }
 const reactLimit={};
@@ -1033,7 +1224,7 @@ function botTick(){if(!G||!amHost)return;const s=G.turn;if(!ACT(G.phase)||s<0||!
   const key=G.seq+':'+s;if(botKey===key)return;clearTimeout(botTimer);botKey=key;
   const from=Date.now(),go=()=>{if(G&&isL(G)&&G.seq+':'+G.turn===key&&litWait(from)){botTimer=setTimeout(go,400);return}
     botKey='';if(!G||G.seq+':'+G.turn!==key)return;const lv=G.players[s].bot;
-    const ok=G.game==='teenpatti'?TE.act(G,s,TE.botAct(G,s,lv)):G.game==='sevens'?seven(s,lv):isL(G)?LE.act(G,s,LE.bot(G,s,lv)):isC(G)?courtBot(s,lv):G.phase==='bid'?JE.applyBid(G,s,JE.botBid(G,s,lv)):JE.applyPlay(G,s,JE.botPlay(G,s,lv));if(ok)afterMove()};
+    const ok=is8(G)?T8.botMove(G,s,lv):G.game==='teenpatti'?TE.act(G,s,TE.botAct(G,s,lv)):G.game==='sevens'?seven(s,lv):isL(G)?LE.act(G,s,LE.bot(G,s,lv)):isC(G)?courtBot(s,lv):G.phase==='bid'?JE.applyBid(G,s,JE.botBid(G,s,lv)):JE.applyPlay(G,s,JE.botPlay(G,s,lv));if(ok)afterMove()};
   botTimer=setTimeout(go,isL(G)?1500+Math.random()*1000:G.game==='teenpatti'?1200+Math.random()*900:G.phase!=='play'?900+Math.random()*800:700+Math.random()*700)}
 const seven=(s,lv)=>SE.mustPass(G,s)?SE.applyPass(G,s):SE.applyPlay(G,s,SE.botPlay(G,s,lv));
 const courtBot=(s,lv)=>G.phase==='call'?CE.applyCall(G,s,CE.botCall(G,s,lv)):CE.applyPlay(G,s,CE.botPlay(G,s,lv));
@@ -1042,12 +1233,13 @@ function hostEndGame(){
   players.forEach(p=>{if(p.cid!==me.cid&&!p.bot)send(NB()+'/c/'+p.cid,{t:'reset'},true)});
   lobby=players;G=null;setV(null);sel=null;bidSel=null;showSheet=false;showMenu=false;showHands=false;mode='lobby';hostSave();hostBroadcast();render();
 }
-function hostMove(t,v,c){if(!G)return;const ms=demo?demoSeat:0;const ok=t==='lit'?isL(G)&&LE.act(G,ms,v):t==='tp'?G.game==='teenpatti'&&TE.act(G,ms,v,c):t==='bid'?JE.applyBid(G,ms,v):t==='call'?isC(G)&&CE.applyCall(G,ms,v):t==='pass'?G.game==='sevens'&&SE.applyPass(G,ms):eng().applyPlay(G,ms,v);if(ok){sel=null;bidSel=null;callSel=null;afterMove()}}
+function hostMove(t,v,c){if(!G)return;const ms=demo?demoSeat:0;const ok=t==='g8'?is8(G)&&T8.act(G,ms,v,c):t==='lit'?isL(G)&&LE.act(G,ms,v):t==='tp'?G.game==='teenpatti'&&TE.act(G,ms,v,c):t==='bid'?JE.applyBid(G,ms,v):t==='call'?isC(G)&&CE.applyCall(G,ms,v):t==='pass'?G.game==='sevens'&&SE.applyPass(G,ms):eng().applyPlay(G,ms,v);if(ok){sel=null;bidSel=null;callSel=null;afterMove()}}
 function hostAutoPlay(){if(!G||G.turn<=0)return;const s=G.turn;
   if(G.game==='teenpatti'){if(TE.act(G,s,G.ask?'no':'pack'))afterMove();return}
   if(G.game==='sevens'){if(seven(s,'medium'))afterMove();return}
   if(isL(G)){if(LE.act(G,s,LE.bot(G,s,'medium')))afterMove();return}
   if(isC(G)){if(courtBot(s,'medium'))afterMove();return}
+  if(is8(G)){if(T8.botMove(G,s,'medium'))afterMove();return}
   if(G.phase==='bid'){const L=JE.legalBids(G,s);if(L.length&&JE.applyBid(G,s,L[0]))afterMove()}
   else if(G.phase==='play'){const L=JE.legalCards(G,s).slice().sort((a,b)=>+a.slice(1)-+b.slice(1));if(L.length&&JE.applyPlay(G,s,L[0]))afterMove()}}
 
@@ -1075,7 +1267,7 @@ async function joinGame(c){
   pingTimer=setInterval(()=>{if(!netUp())return;if(gotReply)send(NB()+'/h',{t:'ping',cid:me.cid});
     if(gotReply&&hostSeen&&Date.now()-hostSeen>25000){status='The host\'s game isn\'t responding (their screen may be locked). Waiting…';render()}},8000);
 }
-function clientMove(t,v,c){if(netUp()){send(NB()+'/h',t==='lit'?{t:'lit',d:v,cid:me.cid}:t==='tp'?{t:'tp',a:v,c,cid:me.cid}:t==='bid'||t==='call'?{t,v,cid:me.cid}:t==='pass'?{t:'pass',cid:me.cid}:{t:'play',card:v,cid:me.cid});sel=null;bidSel=null;render()}else{status='Not connected. Your move wasn\'t sent. Retrying connection…';render()}}
+function clientMove(t,v,c){if(netUp()){send(NB()+'/h',t==='lit'?{t:'lit',d:v,cid:me.cid}:t==='tp'||t==='g8'?{t,a:v,c,cid:me.cid}:t==='bid'||t==='call'?{t,v,cid:me.cid}:t==='pass'?{t:'pass',cid:me.cid}:{t:'play',card:v,cid:me.cid});sel=null;bidSel=null;render()}else{status='Not connected. Your move wasn\'t sent. Retrying connection…';render()}}
 const move=(t,v,c)=>G?hostMove(t,v,c):clientMove(t,v,c);
 function sendReact(e){if(isL(V))return;const now=Date.now();if(now-reactAt<1200)return;reactAt=now;if(G)relayReact(demo?demoSeat:0,e);else if(netUp())send(NB()+'/h',{t:'react',e,cid:me.cid})}
 function sendNudge(){if(!V||isL(V))return;const k=V.turn+':'+V.seq;if(lastNudgeSent[k])return;lastNudgeSent[k]=1;if(G)relayNudge(0);else send(NB()+'/h',{t:'nudge',cid:me.cid});status='Nudge sent.';render();setTimeout(()=>{if(status==='Nudge sent.'){status='';render()}},2000)}
@@ -1131,7 +1323,7 @@ function homeHTML(){
   <p class="mute">You'll play whichever game the host picks. You don't need an account.</p>
   <button class="btn ghost" data-a="hub" style="margin-top:auto">Host my own table instead</button></div>`;
   return `<div class="top"><p class="cap">Card night, from every phone</p><h1>What are we playing?</h1></div>
-  <div class="tiles">${Object.entries(GAMES).map(([k,g])=>`<button class="tile ${cfg.game===k?'on':''}" data-a="game" data-k="${k}" aria-pressed="${cfg.game===k}"><span class="tpic">${k==='teenpatti'?BACK.repeat(3):k==='sevens'?miniHTML():k==='court'?`<span class="trk">${['H14','C12','C10','C13'].map(c=>cardHTML(c)).join('')}</span>`:k==='lit'?cardHTML('H4')+'<span class="card ask">?</span>'+cardHTML('H6'):cardHTML('S14')+cardHTML('H13')+cardHTML('C12')}</span><b>${g.n}</b><small>${g.d}</small></button>`).join('')}</div>
+  <div class="tiles">${Object.entries(GAMES).map(([k,g])=>`<button class="tile ${cfg.game===k?'on':''}" data-a="game" data-k="${k}" aria-pressed="${cfg.game===k}"><span class="tpic">${k==='teenpatti'?BACK.repeat(3):k==='sevens'?miniHTML():k==='court'?`<span class="trk">${['H14','C12','C10','C13'].map(c=>cardHTML(c)).join('')}</span>`:k==='lit'?cardHTML('H4')+'<span class="card ask">?</span>'+cardHTML('H6'):k==='g28'?cardHTML('H11')+BACK+cardHTML('H9'):cardHTML('S14')+cardHTML('H13')+cardHTML('C12')}</span><b>${g.n}</b><small>${g.d}</small></button>`).join('')}</div>
   <div class="sheet">${errBox}${nameBox}${back}
   <button class="btn ${canResume||canRejoin?'ghost':''}" data-a="host">Host ${GAMES[cfg.game].n}</button>
   <div class="or">or join a friend</div>
@@ -1144,24 +1336,24 @@ const miniHTML=()=>`<span class="mini">${[[7,9,''],[5,8,'r'],[7,7,''],[6,7,'r']]
 function lobbyHTML(){
   const host=amHost&&!G;
   const n=lobby.length,m=n>=2?JE.maxCards(n):0,rem=n>=2?JE.removedCards(n):[],pk=m?Math.min(m,cfg.peak||m):0,seq=m?JE.roundSeq(n,pk,cfg.down!==false):[];
-  const cp=cfg.game==='court',lt=cfg.game==='lit',sv=cfg.game==='sevens',tp=cfg.game==='teenpatti',minP=GAMES[cfg.game].min,maxP=GAMES[cfg.game].max||13,tc=TE.norm(cfg.tp);
+  const cp=cfg.game==='court',g8=cfg.game==='g28',tm=pairs(),lt=cfg.game==='lit',sv=cfg.game==='sevens',tp=cfg.game==='teenpatti',minP=GAMES[cfg.game].min,maxP=GAMES[cfg.game].max||13,tc=TE.norm(cfg.tp);
   const T=[['felt','Card table','#0c4a33','#f2c14e'],['night','Late night','#2a1c3a','#ff7a59']];
   const head=demo?`<div class="top"><p class="cap">Demo table · only on this phone</p><h1>Practice game</h1><p class="cap" style="margin-top:6px">${lobby.filter(p=>!p.bot).length>1?"You play every seat that isn't a bot. The screen switches to whoever's turn it is.":'You play against bots, on this phone only.'}</p></div>`:`<div class="top"><p class="cap">Table code</p><div class="codebig">${esc(code)}</div><p class="cap" style="margin-top:6px">${host?(netUp()?'● Table open. Keep this screen on: if you switch apps, friends can\'t join.':'Reconnecting your table…'):'Waiting for the host to start'}</p></div>`;
   return head+`
   <div class="sheet">
   ${host?`<div><label>Game</label><div class="seg g4">${Object.entries(GAMES).map(([k,g])=>`<button data-a="game" data-k="${k}" class="${cfg.game===k?'on':''}" aria-pressed="${cfg.game===k}">${g.n}</button>`).join('')}</div></div>`:`<h2>${GAMES[cfg.game].n}</h2>`}
   <label style="margin:0">Players (${n})</label>
-  ${lobby.map((p,i)=>`<div class="lseat"><span class="num ${cp||lt?i%2?'b':'a':''}">${i+1}</span><b style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</b>
+  ${lobby.map((p,i)=>`<div class="lseat"><span class="num ${tm||lt?i%2?'b':'a':''}">${i+1}</span><b style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</b>
     ${i===0&&!demo?'<span class="tag">Host</span>':''}${p.cid===me.cid?'<span class="tag" style="background:var(--okBg);color:var(--okInk)">You</span>':''}
     ${p.bot?(host?`<button class="lvl" data-a="botlvl" data-i="${i}" aria-label="Change difficulty">🤖 ${LVL[p.bot]}</button><button class="mv" data-a="botrm" data-i="${i}" aria-label="Remove ${esc(p.name)}">✕</button>`:`<span class="tag">🤖 ${LVL[p.bot]}</span>`):''}
     ${p.connected===false&&!p.bot?'<span class="dot off">● Away</span>':''}
     ${host&&i>0?`<button class="mv" data-a="up" data-i="${i}" ${i<2?'disabled':''} aria-label="Move ${esc(p.name)} up">↑</button><button class="mv" data-a="down" data-i="${i}" ${i===n-1?'disabled':''} aria-label="Move ${esc(p.name)} down">↓</button>`:''}</div>`).join('')}
-  ${cp?teamBox(n,host):lt?teamBoxL(n,host):''}${host&&n<maxP?`<div><label>Add a bot</label><div class="addbots">${JE.BOT_LEVELS.map(k=>`<button class="btn ghost small" data-a="addbot" data-k="${k}">+ ${LVL[k]}</button>`).join('')}</div></div>`:''}
-  ${lt?`<p class="mute">${n===6||n===8?`${n} players · ${48/n} cards each · no 8s · ${cfg.theme==='night'?'Late night':'Card table'} look`:`Literature needs 6 or 8 players. ${n<6?6-n+' more to go for 6.':n===7?'One more to go for 8.':'Too many at the table.'}${host&&n<8?' You can add bots.':''}`}</p>${sayBox()}`:cp?`<p class="mute">${n===4?`13 cards each · ${endTextC(CE.endCfg(cfg.cp))} · ${cfg.theme==='night'?'Late night':'Card table'} look`:n<4?`Court Piece needs exactly 4 players. ${4-n} more to go.${host?' You can add a bot.':''}`:`Court Piece is for exactly 4 players, and there are ${n} here.${host?' Pick another game, or ask someone to sit out.':''}`}</p>`:tp?`<p class="mute">${n<minP?'Teen Patti needs 3 or more players.'+(host?' You can add a bot.':''):n>maxP?'Teen Patti takes up to 7 players. '+(n-maxP)+' too many at the table.':`${n} players · ${cash(tc.stack,tc.cur)} each · boot ${cash(tc.boot/2,tc.cur)} and ${cash(tc.boot,tc.cur)} · pot limit ${cash(tc.limit,tc.cur)} · ${tc.rounds} rounds · virtual money, for score only`}</p>`:sv&&n>=minP?`<p class="mute">${n} players · ${Math.floor(52/n)}${52%n?' or '+(Math.floor(52/n)+1):''} cards each · ${endText(SE.endCfg(cfg.sv,n))} · ${cfg.theme==='night'?'Late night':'Card table'} look</p>`:sv?`<p class="mute">Sevens needs 3 or more players.${host?' You can add a bot.':''}</p>`:n>=2?`<p class="mute">${n} players · up to ${pk} cards · ${seq.length} rounds (${seq.length>1?'1→'+pk+(cfg.down!==false?'→1':''):'1 card'})${rem.length?` · remove ${rem.map(c=>RN(+c.slice(1))+SYM[c[0]]).join(' ')}`:''} · ${cfg.theme==='night'?'Late night':'Card table'} look</p>`:'<p class="mute">Waiting for at least one more player…</p>'}
-  ${host&&tp?tpBox():''}${host&&sv?endBox(n):''}${host&&cp?endBoxC():''}${host&&!sv&&!tp&&!cp&&!lt&&n>=2?`<div><label>Highest round</label><div class="row"><button class="mv" data-a="pk-" ${pk<=1?'disabled':''} aria-label="Fewer cards">−</button><b style="flex:1;text-align:center;font-size:18px">${pk} card${pk>1?'s':''}${pk===m?' (max)':''}</b><button class="mv" data-a="pk+" ${pk>=m?'disabled':''} aria-label="More cards">+</button></div>
+  ${tm?teamBox(n,host):lt?teamBoxL(n,host):''}${host&&n<maxP?`<div><label>Add a bot</label><div class="addbots">${JE.BOT_LEVELS.map(k=>`<button class="btn ghost small" data-a="addbot" data-k="${k}">+ ${LVL[k]}</button>`).join('')}</div></div>`:''}
+  ${g8?`<p class="mute">${n===4?`${end28(T8.norm(cfg.g8))} · ${cfg.theme==='night'?'Late night':'Card table'} look`:n<4?`28 needs exactly 4 players. ${4-n} more to go.${host?' You can add a bot.':''}`:`28 is for exactly 4 players, and there are ${n} here.${host?' Pick another game, or ask someone to sit out.':''}`}</p>`:lt?`<p class="mute">${n===6||n===8?`${n} players · ${48/n} cards each · no 8s · ${cfg.theme==='night'?'Late night':'Card table'} look`:`Literature needs 6 or 8 players. ${n<6?6-n+' more to go for 6.':n===7?'One more to go for 8.':'Too many at the table.'}${host&&n<8?' You can add bots.':''}`}</p>${sayBox()}`:cp?`<p class="mute">${n===4?`13 cards each · ${endTextC(CE.endCfg(cfg.cp))} · ${cfg.theme==='night'?'Late night':'Card table'} look`:n<4?`Court Piece needs exactly 4 players. ${4-n} more to go.${host?' You can add a bot.':''}`:`Court Piece is for exactly 4 players, and there are ${n} here.${host?' Pick another game, or ask someone to sit out.':''}`}</p>`:tp?`<p class="mute">${n<minP?'Teen Patti needs 3 or more players.'+(host?' You can add a bot.':''):n>maxP?'Teen Patti takes up to 7 players. '+(n-maxP)+' too many at the table.':`${n} players · ${cash(tc.stack,tc.cur)} each · boot ${cash(tc.boot/2,tc.cur)} and ${cash(tc.boot,tc.cur)} · pot limit ${cash(tc.limit,tc.cur)} · ${tc.rounds} rounds · virtual money, for score only`}</p>`:sv&&n>=minP?`<p class="mute">${n} players · ${Math.floor(52/n)}${52%n?' or '+(Math.floor(52/n)+1):''} cards each · ${endText(SE.endCfg(cfg.sv,n))} · ${cfg.theme==='night'?'Late night':'Card table'} look</p>`:sv?`<p class="mute">Sevens needs 3 or more players.${host?' You can add a bot.':''}</p>`:n>=2?`<p class="mute">${n} players · up to ${pk} cards · ${seq.length} rounds (${seq.length>1?'1→'+pk+(cfg.down!==false?'→1':''):'1 card'})${rem.length?` · remove ${rem.map(c=>RN(+c.slice(1))+SYM[c[0]]).join(' ')}`:''} · ${cfg.theme==='night'?'Late night':'Card table'} look</p>`:'<p class="mute">Waiting for at least one more player…</p>'}
+  ${host&&tp?tpBox():''}${host&&sv?endBox(n):''}${host&&cp?endBoxC():''}${host&&g8?box28():''}${host&&!sv&&!tp&&!tm&&!lt&&n>=2?`<div><label>Highest round</label><div class="row"><button class="mv" data-a="pk-" ${pk<=1?'disabled':''} aria-label="Fewer cards">−</button><b style="flex:1;text-align:center;font-size:18px">${pk} card${pk>1?'s':''}${pk===m?' (max)':''}</b><button class="mv" data-a="pk+" ${pk>=m?'disabled':''} aria-label="More cards">+</button></div>
   <label style="display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:600"><input type="checkbox" id="down" ${cfg.down!==false?'checked':''} style="width:22px;height:22px">Come back down to 1 card</label></div>`:''}
   ${host?`<div><label>Look</label><div class="themes">${T.map(([k,l,a,b])=>`<button class="th ${cfg.theme===k?'on':''}" data-a="theme" data-k="${k}" aria-pressed="${cfg.theme===k}"><span class="sw" style="background:${a};border-color:${b}"></span><b>${l}</b></button>`).join('')}</div></div>
-  <div><label for="fd">First dealer</label><select id="fd" style="font:16px var(--body);width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:0 10px;background:#fff;color:#14201b">${lobby.map((p,i)=>`<option value="${i}" ${i===firstDealer?'selected':''}>${esc(p.name)}</option>`).join('')}</select>${cp&&n===4?`<p class="mute" style="margin:6px 0 0">${esc(lobby[(firstDealer+1)%4].name)} sits next to the dealer, so calls trump first.</p>`:lt&&fitsN(n)?`<p class="mute" style="margin:6px 0 0">${esc(lobby[(firstDealer+1)%n].name)} sits next to the dealer, so asks first.</p>`:''}</div>
+  <div><label for="fd">First dealer</label><select id="fd" style="font:16px var(--body);width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:0 10px;background:#fff;color:#14201b">${lobby.map((p,i)=>`<option value="${i}" ${i===firstDealer?'selected':''}>${esc(p.name)}</option>`).join('')}</select>${cp&&n===4?`<p class="mute" style="margin:6px 0 0">${esc(lobby[(firstDealer+1)%4].name)} sits next to the dealer, so calls trump first.</p>`:g8&&n===4?`<p class="mute" style="margin:6px 0 0">${esc(lobby[(firstDealer+1)%4].name)} sits next to the dealer, so opens the bidding.</p>`:lt&&fitsN(n)?`<p class="mute" style="margin:6px 0 0">${esc(lobby[(firstDealer+1)%n].name)} sits next to the dealer, so asks first.</p>`:''}</div>
   ${demo?'':'<button class="btn ghost" data-a="share" style="margin-top:auto">Share invite</button>'}
   <button class="btn" data-a="start" ${fitsN(n)?'':'disabled'}>Start ${GAMES[cfg.game].n}</button>`:`<p class="mute" style="margin-top:auto">The host picks the game, when it ends and the look.</p>`}
   <div class="row" style="justify-content:center"><button class="btn ghost small" data-a="guide">How to play</button><button class="btn ghost small" data-a="leave">Leave</button></div>
@@ -1177,6 +1369,10 @@ function endBoxC(){const e=CE.endCfg(cfg.cp);
   const st=(k,t,d,v,lo,hi)=>`<div class="step"><div><b>${t}</b><div class="mute">${d}</div></div><button class="mv" data-a="${k}" data-d="-1" ${v<=lo?'disabled':''} aria-label="Lower ${t}">−</button><b>${v}</b><button class="mv" data-a="${k}" data-d="1" ${v>=hi?'disabled':''} aria-label="Raise ${t}">+</button></div>`;
   return `<div style="display:grid;gap:12px"><div><label>Game ends after</label><div class="seg">${[['rounds','Rounds'],['courts','Courts'],['both','First of both']].map(([k,l])=>`<button data-a="cpend" data-k="${k}" class="${e.end===k?'on':''}" aria-pressed="${e.end===k}">${l}</button>`).join('')}</div></div>
   ${e.end!=='courts'?st('cpr','Rounds','Most points wins',e.rounds,1,40):''}${e.end!=='rounds'?st('cpc','Courts',e.end==='courts'?'Courts are rare, so this can be a long game':'First team to this many wins',e.courts,1,10):''}</div>`}
+const end28=e=>e.end==='six'?'First to +6':e.hands+' hand'+(e.hands>1?'s':'')+', highest score wins';
+function box28(){const e=T8.norm(cfg.g8);return `<div style="display:grid;gap:12px"><div><label>Game ends</label><div class="seg">${[['six','First to +6'],['hands','Set number of hands']].map(([k,l])=>`<button data-a="g8set" data-k="end" data-v="${k}" class="${e.end===k?'on':''}" aria-pressed="${e.end===k}">${l}</button>`).join('')}</div>${e.end==='six'?'<p class="mute" style="margin:6px 0 0">Dropping to −6 loses. This can take a while, as scores go down as well as up.</p>':''}</div>
+  ${e.end==='hands'?`<div class="step"><div><b>Hands</b><div class="mute">${e.hands%4?'4 or 8 gives everyone equal deals':'Everyone deals '+(e.hands===4?'once':e.hands/4===2?'twice':e.hands/4+' times')}</div></div><button class="mv" data-a="g8set" data-k="hands" data-v="-1" ${e.hands<=1?'disabled':''} aria-label="Fewer hands">−</button><b>${e.hands}</b><button class="mv" data-a="g8set" data-k="hands" data-v="1" ${e.hands>=40?'disabled':''} aria-label="More hands">+</button></div>`:''}
+  <label style="display:flex;align-items:center;gap:10px;font-weight:600;margin:0"><input type="checkbox" id="heavy" ${e.heavy?'checked':''} style="width:22px;height:22px;flex:none">Lose double if you score less than half your bid</label></div>`}
 const teamBox=(n,host)=>n<2||n>4?'':`<div><label>Teams</label><div class="vs"><span>${esc(lobby[0].name)} &amp; ${esc(lobby[2]?lobby[2].name:'…')}</span>v<span>${esc(lobby[1].name)} &amp; ${esc(lobby[3]?lobby[3].name:'…')}</span></div>${host?'<p class="mute" style="margin:6px 0 0">Partners sit opposite each other. Use the arrows to swap seats.</p>':''}</div>`;
 // card size is each player's own choice, kept on their phone. w/h = hand card, ix = corner text, pip = big suit, one = most cards in a single row
 const SIZES={s:{n:'Small',w:60,h:88,ix:20,pip:28,one:10},m:{n:'Medium',w:78,h:114,ix:26,pip:38,one:8},l:{n:'Large',w:94,h:136,ix:33,pip:46,one:6}};
@@ -1233,6 +1429,61 @@ function end7HTML(){
   <div class="sheet">${over?`${host?'<button class="btn" data-a="again">Play again, same table</button><button class="btn ghost" data-a="newyes">Change game or settings</button>':'<p class="mute">The host can start another game.</p>'}<div class="row"><button class="btn ghost small" style="flex:1" data-a="sheet">Score sheet</button><button class="btn ghost small" style="flex:1" data-a="copy">Copy results</button></div>${reactsHTML()}<button class="btn ghost small" data-a="leave" style="align-self:center">Leave</button>`
     :`<p class="mute" style="background:var(--chip);border-radius:12px;padding:10px 12px;margin:0;color:var(--panelInk)">Next: round ${V.r+2} · ${who(nd)} deal${nd===my?'':'s'}${e.end!=='rounds'?` · highest so far ${max}, game ends at ${e.target}`:''}</p>${reactsHTML()}<p class="mute" style="margin:auto 0 0;text-align:center" id="dealin">${dealIn?`Next round deals in ${dealIn}s`:'Dealing…'}</p>${host?'<button class="btn" data-a="next">Deal now</button>':''}`}</div>`;
 }
+/* ---------- 28 screens ---------- */
+const sgn=x=>x>0?'+'+x:x<0?'−'+-x:'0';
+const sixHTML=(x,big='')=>`<span class="six ${x>=0?'r':''} ${big}" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<i class="${i<Math.abs(x)?'f':''}">${x>=0?'♥':'♠'}\uFE0E</i>`).join('')}</span>`;
+const tsym=k=>k==='J'?'★':SYM[k],tname=k=>k==='J'?'the Joker':SNAME[k];
+const VALS28=`<div class="vals" role="img" aria-label="Strongest to weakest: jack 3 points, 9 2 points, ace 1, 10 1, then king, queen, 8 and 7 with no points"><small>Strength<br>Points</small>${[['J',3],['9',2],['A',1],['10',1],['K',0],['Q',0],['8',0],['7',0]].map(([c,p])=>`<span>${c}<i class="${p?'v':''}">${p}</i></span>`).join('')}</div>`;
+function game28HTML(){
+  if(V.phase==='roundEnd'||V.phase==='over')return end28HTML();
+  const P=V.players,my=V.seat,us=my%2,ph=V.phase,mine=V.turn===my&&ACT(ph),who=i=>i===my?'You':esc(P[i].name),bidding=ph==='bid',early=bidding||ph==='call',tn=V.turn>=0?who(V.turn):'',o=V.opts||{};
+  const DID={open:'Opened',bid:'Bid',match:'Matched'};
+  const seats=P.map((p,i)=>{const s=seatPos(i),d=p.did,x=early?Math.max(13,Math.min(87,s.x)):s.x;
+    const bdg=!bidding||i===my&&!d?'':d&&d.t==='pass'?'<span class="bd">Pass</span>':i===V.holder&&d?`<span class="bd h">${DID[d.t]} ${V.contest?d.v:V.bid}</span>`:d?`<span class="bd">${DID[d.t]} ${d.v}</span>`:i===V.turn?'<span class="bd">Bidding…</span>':'<span class="bd">Waiting</span>';
+    return `<div class="seat ${side(i)} ${i===V.turn?'turn':''} ${p.connected?'':'off'}" data-seat="${i}" style="left:${x}%;top:${i===my&&bidding?84:s.y+(i===(my+2)%4?4:0)}%"><div class="av">${i===my?'You':p.bot?'🤖':esc(initials(p.name))}${i===V.dealer?'<span class="dl">D</span>':''}</div>${i===my?'':`<span class="snm">${esc(p.name)}</span>`}${i===(my+2)%4&&!early?'<span class="snm pt">Your partner</span>':''}${bdg}</div>`}).join('');
+  const done=ph==='trickEnd'&&V.lastTrick,t=done?V.lastTrick.trick:V.trick,w=done?V.lastTrick.winner:-1,on=T8.sum(t),pt=x=>x+' point'+(x===1?'':'s');
+  const tcs=t.map(x=>{const c=cardPos(x.seat);return `<div class="tc ${x.seat===w?'win':''}" data-tc="${x.card}" data-from="${x.seat}" style="left:${c.x}%;top:${c.y}%">${cardHTML(x.card)}</div>`}).join('');
+  const center=bidding?(V.bid?`<p class="cap" style="font-size:13px;margin:0">${V.contest?'New bid':'Bid to beat'}</p><div class="bid8" style="color:var(${(V.contest?V.chal:V.holder)%2===us?'--acc':'--t2'})">${V.bid}</div><b style="font-size:13px">${who(V.contest?V.chal:V.holder)}</b>`:`<p class="cap" style="font-size:13px">${mine?'You open':tn+' opens'} the bidding</p>`)
+    :ph==='call'?`<span class="back tback ctb"></span><div class="wintxt">${who(V.holder)} won the bid at ${V.bid}</div><p class="cap">Then 4 more cards each</p>`
+    :done?`<div class="wintxt" style="font-size:17px">${w===my?'You win':who(w)+' wins'} ${pt(on)}</div>`:t.length?`<div class="pts8"><b>${on}</b>point${on===1?'':'s'}</div>`:`<p class="cap" style="font-size:13px">${mine?'You lead':tn+' leads'}</p>`;
+  const bt=V.holder%2,need=x=>x===bt?V.target:29-V.target,tal=x=>{const a=V.pts[x],n=need(x);return `<div class="tp8 ${x===us?'us':'op'}"><span>${x===us?'Us':'Them'} <b>${a}</b> of ${n}</span><u><i style="width:${Math.min(100,a/n*100)}%;${x===us?'margin-left:auto':''}"></i></u><em>${x===bt?`${who(V.holder)} bid ${V.bid}${V.pair>=0?(V.target<V.bid?', less ':', plus ')+Math.abs(V.target-V.bid):''}`:a>=n?'Stopped them':'to stop them'}</em></div>`};
+  const k=V.trump,tc=early?'':tal(1-us)+tal(us)+`<div class="trp"><span id="trump8">${V.open?`<span class="tcd ${RED[k]?'r':''} ${k==='J'?'jk':''}" role="img" aria-label="${k==='J'?'Joker, no trump':'Trump is '+SNAME[k]}">${tsym(k)}</span>`:'<span class="back tback" role="img" aria-label="Trump, face down"></span>'}</span><span>${V.open&&k==='J'?'No trump':'Trump'}<br><em class="${side(V.holder)}">${V.open?who(V.asker)+' asked':k?'You hid '+(k==='J'?'★':SYM[k]):who(V.holder)+' hid it'}</em></span></div>`;
+  const B=(a,l,c='',v='')=>`<button class="btn ${c}" data-a="g8" data-k="${a}" data-v="${v}">${l}</button>`,H=(h,s='')=>`<div class="h8" aria-live="polite"><b>${h}</b><span>${s}</span></div>`;
+  let top='';
+  if(bidding){
+    if(mine&&o.open){const v=bidSel||16;top=H('You open the bidding','16 or higher. 20 or more is worth 2.')+`<div class="step" style="justify-content:center"><button class="mv" data-a="g8step" data-v="-1" ${v<=16?'disabled':''} aria-label="Lower bid">−</button><button class="btn" data-a="g8" data-k="bid" data-v="${v}" style="flex:1">Open at ${v}</button><button class="mv" data-a="g8step" data-v="1" ${v>=28?'disabled':''} aria-label="Raise bid">+</button></div>`}
+    else if(mine){const mate=(V.contest?V.chal:V.holder)%2===us,x=who(V.contest?V.chal:V.holder);top=(o.match?H(`${x} bid ${V.bid}${mate?' (your partner)':''}`,'Match it to keep the bid, or pass and give it up.'):H(`${x} ${P[V.holder].did.t==='match'?'matched your '+V.bid:mate?'holds the bid at '+V.bid+' (your partner)':'holds the bid at '+V.bid}`,`Go one higher, or pass.`))+`<div class="row">${B('pass','Pass','ghost')}${o.match?B('match','Match '+o.match):B('bid','Bid '+o.raise,'',o.raise)}</div>`}
+    else top=H(tn+' is bidding…',V.bid?`${who(V.holder)} ${V.holder===my?'hold':'holds'} the bid`:'')}
+  else if(ph==='call')top=mine?H('Choose your hidden trump',callSel==='J'?'No trump this hand. Only you know until someone asks.':'Only you can see it until someone asks.')+`<div class="suits s5">${['S','H','C','D','J'].map(s=>`<button data-a="picktrump" data-k="${s}" class="${RED[s]?'r':s==='J'?'j':''} ${callSel===s?'on':''}" aria-pressed="${callSel===s}"><span>${tsym(s)}</span>${s==='J'?'Joker':SNAME[s]}</button>`).join('')}</div><button class="btn" data-a="g8" data-k="trump" data-v="${callSel||''}" ${callSel?'':'disabled'}>${callSel?'Hide '+tname(callSel):'Pick a suit, or the Joker'}</button>`:H(tn+' is hiding the trump…',`Their team needs ${V.bid} of the 28 points`.replace('Their',V.holder%2===us?'Your':'Their'));
+  else{
+    const n=V.note,said=n?n.t==='ask'?`${who(n.seat)} asked: ${k==='J'?"it's the Joker, no trump":SNAME[k]+' are trump'}`:`${who(n.seat)} showed King and Queen. Target ${V.target}`:'';
+    const led=t.length?`${SNAME[t[0].card[0]]} led${on?' · '+pt(on):''}`:'';
+    top=mine?(V.canAsk?H('You have no '+SNAME[t[0].card[0]],V.trump?'Play any card, or open your trump to use it.':'Play any card, or ask to see the trump.')+B('ask',V.trump?'Open the trump':'Ask to see the trump','gold'):H('Your turn',V.must&&k!=='J'&&V.legalCards.every(c=>c[0]===k)?`You asked, so you must play a ${SNAME[k].slice(0,-1)}.`:said||led)):done?H(w===my?'You win the trick':who(w)+' wins the trick',said):H(tn+' to play…',said||led);
+    if(V.canPair)top+=B('pair',`Show King and Queen of ${SNAME[k]}`,'gold');
+    else if(V.pairWait)top+=`<p class="mute" style="margin:0">You hold King and Queen of trumps. Your team must win a trick before you can show them.</p>`;
+  }
+  return `${gameTop()}<div class="bar"><div class="rdl"><b>Hand ${V.r+1}</b><small>${V.cfg.end==='six'?'First to +6':'of '+V.cfg.hands}</small></div><div class="sx"><div role="img" aria-label="Our score ${V.totals[us]}">${sixHTML(V.totals[us])}Us ${sgn(V.totals[us])}</div><div class="op" role="img" aria-label="Their score ${V.totals[1-us]}">${sixHTML(V.totals[1-us])}Them ${sgn(V.totals[1-us])}</div></div><button class="iconbtn" data-a="phrases" aria-label="React or say something">💬</button><button class="iconbtn" data-a="menu" aria-label="Menu">≡</button></div>
+  <div class="table courtT t28 ${prefs.size==='l'?'bigc':''}" id="table"><div class="felt"></div>${seats}<div class="center">${center}</div>${tc}${tcs}${reactBubbles()}</div>
+  <div class="panel">${top}${handBox(handParts(mine&&ph==='play'))}${ph==='call'?VALS28.replace('"vals"','"vals vc"'):VALS28}</div>`;
+}
+function end28HTML(){
+  const h=V.history[V.history.length-1],my=V.seat,us=my%2,P=V.players,over=V.phase==='over',host=!!G,who=i=>i===my?'You':esc(P[i].name),pair=t=>pairName(t).map(esc).join(' &amp; '),bt=h.team,ours=bt===us,good=h.made===ours;
+  const title=over?(V.winner<0?"It's a draw":V.winner===us?'Your team wins!':pair(V.winner)+' win'):h.made?ours?'You made it!':'They made it':ours?'You fell short':'Stopped them!';
+  const line=`${over?'Last hand: ':''}${pair(bt)} ${h.made?'took '+h.pts[bt]+' and needed '+h.target:'took '+h.pts[bt]+', but needed '+h.target}`;
+  const them=h.pts[1-us],p=h.target/28*100,x=bt===us?100-p:p; // them from the left, us from the right, so our target is measured from the right
+  const hid=`${who(h.bidder)} hid ${h.trump==='J'?'the Joker (no trump)':SNAME[h.trump]+' '+SYM[h.trump]}${h.open?'':', and nobody asked'}`;
+  const pr=h.pair<0?'':`<div class="pr8"><div style="display:flex;flex:none">${cardHTML(h.trump+13)}${cardHTML(h.trump+12)}</div><div><b>${who(h.pair)} showed the pair</b><div class="cap">${h.target<h.bid?'Target down':'Target up'} from ${h.bid} to ${h.target}</div></div></div>`;
+  const tb=t=>{const v=V.totals[t],d=t===bt?h.d:0;return `<div><b style="color:var(${t===us?'--acc':'--t2'})">${pair(t)}</b>${sixHTML(v,'big6')}<span class="n">${sgn(v)}</span><span class="cap">${d?`${d>0?'Won':'Lost'} ${Math.abs(d)} this hand`:'No change'}</span></div>`};
+  const why=[h.bid>=20?'the bid was 20 or more':'',h.heavy?`they took less than half of ${h.bid}`.replace('they',ours?'you':'they'):''].filter(Boolean);
+  const dealIn=V.dealAt?Math.max(0,Math.ceil((V.dealAt-Date.now())/1000)):(G&&G.dealAt?Math.max(0,Math.ceil((G.dealAt-Date.now())/1000)):0),nd=(V.dealer+1)%4,nb=(nd+1)%4;
+  return `<div class="top" style="text-align:center"><p class="cap">${over?`Game over · ${V.history.length} hand${V.history.length>1?'s':''}`:`Hand ${V.r+1}${V.cfg.end==='hands'?' of '+V.cfg.hands:''} · done`}</p><h1 style="margin-top:4px;color:var(${(over?V.winner===us:good)?'--acc':'--t2'})">${title}</h1><p style="margin:6px 0 0;font-weight:600">${line}</p>
+  <div class="rb"><u><i style="width:${them/28*100}%"></i></u><s style="left:${x}%"></s><span style="left:0;color:var(--t2)">Them ${them}</span><span style="left:${Math.max(30,Math.min(70,x))}%;transform:translateX(-50%)">Target ${h.target}</span><span style="right:0;color:var(--acc)">Us ${h.pts[us]}</span></div><p class="cap">${hid}</p>${pr}</div>
+  <div class="tm8">${tb(us)}${tb(1-us)}</div>
+  <div class="sheet">${why.length?`<p class="mute" style="margin:0;text-align:center">Worth ${Math.abs(h.d)} because ${why.join(', and ')}.</p>`:''}${over?`${host?'<button class="btn" data-a="again">Play again, same table</button><button class="btn ghost" data-a="newyes">Change game or settings</button>':'<p class="mute">The host can start another game.</p>'}<div class="row"><button class="btn ghost small" style="flex:1" data-a="sheet">Score sheet</button><button class="btn ghost small" style="flex:1" data-a="copy">Copy results</button></div>${reactsHTML()}<button class="btn ghost small" data-a="leave" style="align-self:center">Leave</button>`
+    :`<div style="background:var(--chip);border-radius:12px;padding:12px 14px;font-size:15px"><b>${who(nd)} deal${nd===my?'':'s'} next.</b> ${who(nb)} open${nb===my?'':'s'} the bidding.</div>${reactsHTML()}<p class="mute" style="margin:auto 0 0;text-align:center" id="dealin">${dealIn?`Next hand deals in ${dealIn}s`:'Dealing…'}</p>${host?'<button class="btn" data-a="next">Deal now</button>':''}`}</div>`;
+}
+function sheet28(){const u=V.seat%2,T=[u,1-u],P=V.players;return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Score sheet</h2><button class="btn ghost small" data-a="closesheet">Close</button></div><p class="mute" style="margin:0">Only the bidding team's score moves.</p>
+  <div class="scroll"><table><thead><tr><th>Hand</th><th>Bid</th><th>Took</th>${T.map(t=>`<th style="white-space:normal">${pairName(t).map(esc).join(' &amp; ')}</th>`).join('')}</tr></thead><tbody>${V.history.map((h,r)=>`<tr><td>${r+1}</td><td>${esc(h.bidder===V.seat?'You':P[h.bidder].name)} ${h.bid} ${tsym(h.trump)}</td><td>${h.pts[h.team]} of ${h.target}</td>${T.map(t=>`<td>${t===h.team?`<b class="${h.d>0?'plus':'pen'}">${sgn(h.d)}</b>`:'·'}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="5" class="mute">No hands finished yet</td></tr>'}</tbody><tfoot><tr><td><b>Total</b></td><td></td><td></td>${T.map(t=>`<td><b>${sgn(V.totals[t])}</b></td>`).join('')}</tr></tfoot></table></div></div></div>`}
 const side=i=>i%2===V.seat%2?'us':'op',pairName=t=>{const a=t===V.seat%2?[V.seat,(V.seat+2)%4]:[t,t+2];return a.map(i=>i===V.seat?'You':V.players[i].name)};
 function gameCHTML(){
   if(V.phase==='roundEnd'||V.phase==='over')return endCHTML();
@@ -1270,7 +1521,7 @@ function endCHTML(){
 function gameHTML(){
   if(isL(V))return litHTML();
   if(V.game==='teenpatti')return tpHTML();
-  if(V.game==='sevens')return game7HTML();if(V.game==='court')return gameCHTML();
+  if(V.game==='sevens')return game7HTML();if(V.game==='court')return gameCHTML();if(is8(V))return game28HTML();
   const P=V.players,my=V.seat,nm=i=>i===my?'You':esc(P[i].name);
   if(V.phase==='roundEnd'||V.phase==='over')return endHTML();
   const turnName=V.turn>=0?(V.turn===my?'You':P[V.turn].name):'';
@@ -1537,12 +1788,13 @@ function animateTP(tbl){
 }
 const tpAnim={};
 function reactsHTML(){return `<div class="reacts">${REACTS.map(e=>`<button data-a="react" data-e="${e}" aria-label="React ${e}">${e}</button>`).join('')}<button data-a="phrases" aria-label="Send a phrase">💬</button></div>`}
-function phraseModal(){return `<div class="modal" data-a="closephr"><div class="sheet phr" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Say something</h2><button class="btn ghost small" data-a="closephr">Close</button></div>${V.game==='teenpatti'?`<div class="reacts">${REACTS.map(e=>`<button data-a="react" data-e="${e}" aria-label="React ${e}">${e}</button>`).join('')}</div>`:''}
+function phraseModal(){return `<div class="modal" data-a="closephr"><div class="sheet phr" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Say something</h2><button class="btn ghost small" data-a="closephr">Close</button></div>${V.game==='teenpatti'||is8(V)?`<div class="reacts">${REACTS.map(e=>`<button data-a="react" data-e="${e}" aria-label="React ${e}">${e}</button>`).join('')}</div>`:''}
   ${phraseGroups().map(([t,l])=>`<h3>${esc(t)}</h3><div class="pl">${l.map(x=>`<button data-a="react" data-e="${esc(x)}">${esc(x)}</button>`).join('')}</div>`).join('')}</div></div>`}
 function sheetModal(){
   const P=V.players;if(isL(V))return sheetL();if(V.game==='teenpatti')return tpSheet();
   if(V.game==='sevens')return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Score sheet</h2><button class="btn ghost small" data-a="closesheet">Close</button></div><p class="mute" style="margin:0">Penalty points. Lowest total wins.</p>
   <div class="scroll"><table><thead><tr><th>Rnd</th>${P.map((p,i)=>`<th>${esc(i===V.seat?'You':p.name)}</th>`).join('')}</tr></thead><tbody>${V.history.map((h,r)=>`<tr><td>${r+1}</td>${h.pts.map(x=>`<td>${x?x:'<b class="plus">0</b>'}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${P.length+1}" class="mute">No rounds finished yet</td></tr>`}</tbody><tfoot><tr><td><b>Total</b></td>${P.map(p=>`<td><b>${p.total}</b></td>`).join('')}</tr></tfoot></table></div></div></div>`;
+  if(is8(V))return sheet28();
   if(V.game==='court'){const u=V.seat%2,T=[u,1-u];return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Score sheet</h2><button class="btn ghost small" data-a="closesheet">Close</button></div><p class="mute" style="margin:0">1 point for a round, 2 for a court. ★ marks a court.</p>
   <div class="scroll"><table><thead><tr><th>Rnd</th><th>Called</th><th>Tricks</th>${T.map(t=>`<th style="white-space:normal">${pairName(t).map(esc).join(' &amp; ')}</th>`).join('')}</tr></thead><tbody>${V.history.map((h,r)=>`<tr><td>${r+1}</td><td>${esc(h.caller===V.seat?'You':P[h.caller].name)} ${SYM[h.trump]}</td><td>${h.won[u]}–${h.won[1-u]}</td>${T.map(t=>`<td>${h.pts[t]?`<b class="plus">${h.pts[t]}${h.court?' ★':''}</b>`:'0'}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="5" class="mute">No rounds finished yet</td></tr>'}</tbody><tfoot><tr><td><b>Total</b></td><td></td><td></td>${T.map(t=>`<td><b>${V.totals[t]}</b></td>`).join('')}</tr></tfoot></table></div></div></div>`}
   return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Score sheet</h2><button class="btn ghost small" data-a="closesheet">Close</button></div>
@@ -1592,7 +1844,16 @@ const GUIDEC=[
  ['4. Score',()=>`<div class="gsc" style="grid-template-columns:auto auto"><small>Tricks</small><small>Points</small><span>7–4</span><span class="plus">1</span><span>7–0, a court</span><span class="plus">2</span></div>`,['Winning a round scores <b>1 point</b>. Taking the first 7 tricks in a row is a <b>court</b> and scores <b>2</b>.','If the caller\'s team wins, the same player calls again. If they lose, the call passes to the next player.','The game ends after a set number of rounds, a set number of courts, or whichever comes first. The host picks.']],
  ['Using the screen',()=>`<div class="tk us" style="position:static;align-items:center"><span>Us <b>4</b></span><div class="slots">${[1,1,1,1,0,0,0].map(x=>`<i class="${x?'f':''}"></i>`).join('')}</div></div><p class="gl">Tricks won, out of the 7 you need</p>`,['<b>Tap</b> a card to lift it, then tap again to play it. Or drag it up.','Your team has one colour and the other team is blue. <b>D</b> marks the dealer.','Trump and who called it are at the bottom left.','Tap <b>≡</b> for card size, the score sheet and this guide.']]
 ];
-const guideGame=()=>mode==='game'&&V?V.game||'judgment':cfg.game,guideSet=()=>({judgment:GUIDE,sevens:GUIDE7,teenpatti:GUIDET,court:GUIDEC,lit:GUIDEL})[guideGame()];
+const GUIDE28=[
+ ['The idea',()=>`<div class="gcs">${gCard('S11','3')}${gCard('S9','2')}${gCard('S14','1')}${gCard('S10','1')}</div><p class="gl">High to low: J 9 A 10 K Q 8 7. The rest score 0</p>`,['Four players, two teams. Partners sit opposite each other.','There are <b>28 points</b> in the cards. One team bids how many they will win, and the other team tries to stop them.','A trick is one card from each player. Your team keeps the points in every trick it wins.']],
+ ['1. Bid',()=>`<div class="gbid"><div>Meera<b>16</b></div><div>You<b>17</b></div><div>Meera<b>17</b></div><div class="d">You<b>18</b></div></div><p class="gl">Meera matches 17, so you need 18 to go on</p>`,['You get 4 cards. The player next to the dealer opens at <b>16 or more</b>.','The next player bids <b>one more</b> or passes. Whoever holds the bid can <b>match</b> it and keep it.','That goes on until one of them passes. The winner then faces the next player.']],
+ ['2. Hide the trump',()=>`<div class="suits s5" style="width:100%">${['S','H','C','D','J'].map(s=>`<button tabindex="-1" class="${RED[s]?'r':s==='J'?'j':''} ${s==='H'?'on':''}"><span>${tsym(s)}</span>${s==='J'?'Joker':SNAME[s]}</button>`).join('')}</div>`,['Whoever wins the bid picks a trump and keeps it <b>face down</b>. Then everyone gets 4 more cards.','They can hide the <b>Joker</b> instead. That means no trump for the whole hand.','The player next to the dealer leads the first trick.']],
+ ['3. Ask for the trump',()=>`<div class="gcs">${gCard('D11','Led')}${gCard('D7','&nbsp;')}${gCard('S8','Trump wins','win')}</div><p class="gl">No Diamonds, so you ask. Spades are trump</p>`,['You must play the <b>same suit</b> as the first card if you have it.','If you don\'t, play anything, or <b>ask to see the trump</b>. If you ask, you must play a trump if you have one.','Until someone asks, cards of the trump suit have no special power. You can still lead them.']],
+ ['4. King and Queen',()=>`<div class="gcs">${gCard('S13')}${gCard('S12')}</div><p class="gl">Bid 17: target 13 for the bidders, or 21 against them</p>`,['If you hold the <b>King and Queen of trumps</b>, you can show them.','The trump must be <b>open</b>, and your team must have <b>won a trick</b>.','The target drops by 4 if your team made the bid, or rises by 4 if the other team did. It never goes above 28.']],
+ ['5. Score',()=>`<div class="row" style="gap:22px"><div class="gc">${sixHTML(3)}+3</div><div class="gc">${sixHTML(-1)}−1</div></div><p class="gl">Red six for plus, black six for minus</p>`,['Only the <b>bidding team</b> scores: plus 1 if they reach the target, minus 1 if they don\'t. Bids of <b>20 or more</b> count 2.','If the host has it on, taking <b>less than half</b> of the bid loses double.','First to <b>+6</b> wins, and dropping to <b>−6</b> loses. Or the host sets a number of hands.']],
+ ['Using the screen',()=>`<span class="bd" style="font-size:16px;padding:4px 12px">Us 6 of 12</span><p class="gl">Points won, out of what your team needs</p>`,['<b>Tap</b> a card to lift it, then tap again to play it. Or drag it up.','The strip under your cards shows their order and points.','The trump sits at the bottom left. <b>D</b> marks the dealer.','Tap <b>💬</b> to react, and <b>≡</b> for card size, the score sheet and this guide.']]
+];
+const guideGame=()=>mode==='game'&&V?V.game||'judgment':cfg.game,guideSet=()=>({judgment:GUIDE,sevens:GUIDE7,teenpatti:GUIDET,court:GUIDEC,lit:GUIDEL,g28:GUIDE28})[guideGame()];
 let gPage=-1;const guideEl=document.getElementById('guide');
 function drawGuide(){
   if(gPage<0){guideEl.innerHTML='';return}
@@ -1636,9 +1897,10 @@ function animate(){
       setTimeout(()=>{const t2=document.getElementById('table');if(!t2)return;const seat=t2.querySelector(`.seat[data-seat="${V.lastTrick.winner}"]`);if(!seat)return;const a=centerOf(seat);
         t2.querySelectorAll('.tc').forEach((el,j)=>{const b=centerOf(el);el.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(-50%,-50%) translate(${a.x-b.x}px,${a.y-b.y}px) scale(.4)`,opacity:0}],{duration:380,delay:j*30,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'})});
         seat.querySelector('.av').animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:420,delay:300})},1050)}}
-    const hk=roundKey+(isC(V)&&V.phase!=='call'?':2':'');if(dealtKey!==hk&&(V.phase==='bid'||V.phase==='call'||isC(V)&&V.phase==='play'&&V.hand.length===13)){dealtKey=hk;const hand=document.getElementById('hand');if(hand){const from=centerOf(tbl);
+    const two=isC(V)||is8(V),hk=roundKey+(two&&V.phase!=='call'&&V.phase!=='bid'?':2':'');if(dealtKey!==hk&&(V.phase==='bid'||V.phase==='call'||two&&V.phase==='play'&&V.hand.length===(is8(V)?8:13))){dealtKey=hk;const hand=document.getElementById('hand');if(hand){const from=centerOf(tbl);
       hand.querySelectorAll('.card').forEach((el,j)=>{const b=centerOf(el);el.animate([{translate:`${from.x-b.x}px ${from.y-b.y}px`,scale:.4,opacity:0},{translate:'0 0',scale:1,opacity:1}],{duration:320,delay:j*45,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})}}
   }
+  if(is8(V)&&V.open&&V.phase==='play'){const k=V.startedAt+':open:'+V.r;if(!flown.has(k)){flown.add(k);document.getElementById('trump8')?.animate([{transform:'rotateY(90deg) scale(1.3)'},{transform:'rotateY(0) scale(1.3)',offset:.6},{transform:'none'}],{duration:620,easing:'ease-out'})}}
   const ck=V.startedAt+':'+V.r+':'+V.phase;
   if((V.phase==='roundEnd'||V.phase==='over')&&countedKey!==ck){countedKey=ck;
     document.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,fr=+el.dataset.from;if(to===fr)return;const t0=performance.now();
@@ -1673,13 +1935,13 @@ app.addEventListener('pointercancel',()=>{if(drag){drag.el.style.transform=drag.
 /* ---------- actions ---------- */
 function needName(){const el=document.getElementById('nm');const v=(el?el.value:me.name).trim().slice(0,16);if(!v){err='Enter your name first.';render();setTimeout(()=>document.getElementById('nm')?.focus());return false}me.name=v;LS.set('jl-me',me);err='';return true}
 function resetNet(){netClose();clearTimeout(trickTimer);clearTimeout(dealTimer);clearTimeout(botTimer);botKey='';showPhrases=false;showHands=false;amHost=false;demo=false;demoSeat=0}
-// Judgment and Sevens demos hand you every seat; Court Piece gives you three bots, since you have a partner
-function demoSeats(){const you={cid:me.cid,name:me.name,connected:true};lobby=cfg.game==='court'||cfg.game==='lit'?[you].concat((cfg.game==='lit'?[1,2,3,4,5]:[1,2,3]).map(k=>({cid:'demo-b'+k,name:'Bot '+k,bot:'medium',connected:true}))):[you].concat([1,2].map(k=>({cid:'demo-'+k,name:'Demo '+k,connected:true})));firstDealer=cfg.game==='court'?3:cfg.game==='lit'?5:0}
+// Judgment and Sevens demos hand you every seat; Court Piece and 28 give you three bots, since you have a partner
+function demoSeats(){const you={cid:me.cid,name:me.name,connected:true};lobby=pairs()||cfg.game==='lit'?[you].concat((cfg.game==='lit'?[1,2,3,4,5]:[1,2,3]).map(k=>({cid:'demo-b'+k,name:'Bot '+k,bot:'medium',connected:true}))):[you].concat([1,2].map(k=>({cid:'demo-'+k,name:'Demo '+k,connected:true})));firstDealer=pairs()?3:cfg.game==='lit'?5:0}
 function startGameHost(){
   const E=ENG[cfg.game]||JE;if(!fitsN(lobby.length))return;sel=null;bidSel=null;callSel=null;G=E.newGame(code,lobby,firstDealer,Math.random,cfg);if(demo)G.autoBuy=true;G.startedAt=Date.now();G.players.forEach(p=>p.connected=demo||!!p.bot||p.cid===me.cid||Date.now()-(lastSeen[p.cid]||0)<25000);E.startRound(G);mode='game';afterMove();
 }
 app.addEventListener('input',e=>{if(e.target.id==='nm')me.name=e.target.value;if(e.target.id==='jc')jcVal=e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
-app.addEventListener('change',e=>{if(e.target.id==='fd'){firstDealer=+e.target.value;hostSave();hostBroadcast()}if(e.target.id==='down'){cfg.down=e.target.checked;hostSave();hostBroadcast();render()}});
+app.addEventListener('change',e=>{if(e.target.id==='fd'){firstDealer=+e.target.value;hostSave();hostBroadcast()}if(e.target.id==='heavy'){cfg.g8=T8.norm({...cfg.g8,heavy:e.target.checked});hostSave();hostBroadcast();render()}if(e.target.id==='down'){cfg.down=e.target.checked;hostSave();hostBroadcast();render()}});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='jc'){e.preventDefault();app.querySelector('[data-a=join]')?.click()}});
 app.addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
@@ -1703,6 +1965,9 @@ app.addEventListener('click',async e=>{
   if((a==='svend'||a==='svr'||a==='svt')&&amHost&&!G){const e7=SE.endCfg(cfg.sv,lobby.length),d=+b.dataset.d,sv=Object.assign({},cfg.sv);
     if(a==='svend')sv.end=b.dataset.k;else if(a==='svr')sv.rounds=Math.max(1,Math.min(40,e7.rounds+d));else sv.target=Math.max(25,Math.min(500,e7.target+25*d));cfg.sv=sv;hostSave();hostBroadcast();render();return}
   if((a==='cpend'||a==='cpr'||a==='cpc')&&amHost&&!G){const o=CE.endCfg(cfg.cp),d=+b.dataset.d;if(a==='cpend')o.end=b.dataset.k;else if(a==='cpr')o.rounds+=d;else o.courts+=d;cfg.cp=CE.endCfg(o);hostSave();hostBroadcast();render();return}
+  if(a==='g8set'&&amHost&&!G){const o=T8.norm(cfg.g8);if(b.dataset.k==='end')o.end=b.dataset.v;else o.hands+=+b.dataset.v;cfg.g8=T8.norm(o);hostSave();hostBroadcast();render();return}
+  if(a==='g8step'){bidSel=Math.max(16,Math.min(28,(bidSel||16)+ +b.dataset.v));render();return}
+  if(a==='g8'){move('g8',b.dataset.k,b.dataset.v);return}
   if(a==='picktrump'){callSel=b.dataset.k;render();return}
   if(a==='calltrump'){if(callSel)move('call',callSel);return}
   if(a==='play7'){if(sel)move('play',sel);return}
@@ -1740,6 +2005,8 @@ app.addEventListener('click',async e=>{
   if(a==='copy'&&V&&V.game==='teenpatti'){const P=V.players,net=i=>P[i].stack-P[i].bought,t=[`Teen Patti ${new Date().toLocaleDateString()} · ${V.history.length} rounds · virtual money`].concat(P.map((p,i)=>i).sort((x,y)=>net(y)-net(x)).map((i,k)=>`${k+1}. ${P[i].name}${P[i].bot?' (bot)':''} ${upDown(net(i))}`)).join('\n');
     try{await navigator.clipboard.writeText(t);status='Results copied.'}catch(x){status='Copy did not work on this phone.'}render();setTimeout(()=>{status='';render()},2500);return}
   if(a==='copy'&&V&&V.game==='sevens'){const P=V.players,t=[`Sevens ${new Date().toLocaleDateString()} · ${P.length} players · lowest wins`].concat(P.map((p,i)=>i).sort((x,y)=>P[x].total-P[y].total).map(i=>`${1+P.filter(p=>p.total<P[i].total).length}. ${P[i].name}${P[i].bot?' (bot)':''} ${P[i].total}`)).join('\n');
+    try{await navigator.clipboard.writeText(t);status='Results copied.'}catch(x){status='Copy did not work on this phone.'}render();setTimeout(()=>{status='';render()},2500);return}
+  if(a==='copy'&&is8(V)){const nm=t=>[t,t+2].map(i=>V.players[i].name+(V.players[i].bot?' (bot)':'')).join(' & '),t=[`28 ${new Date().toLocaleDateString()} · ${V.history.length} hand${V.history.length===1?'':'s'}`].concat([0,1].sort((x,y)=>V.totals[y]-V.totals[x]).map(t=>`${V.phase==='over'&&t===V.winner?'🏆 ':''}${nm(t)}: ${sgn(V.totals[t])}`)).join('\n');
     try{await navigator.clipboard.writeText(t);status='Results copied.'}catch(x){status='Copy did not work on this phone.'}render();setTimeout(()=>{status='';render()},2500);return}
   if(a==='copy'&&isC(V)){const nm=t=>[t,t+2].map(i=>V.players[i].name+(V.players[i].bot?' (bot)':'')).join(' & '),c=V.courts,t=[`Court Piece ${new Date().toLocaleDateString()} · ${V.history.length} round${V.history.length===1?'':'s'}`].concat([0,1].sort((x,y)=>(y===V.winner)-(x===V.winner)||V.totals[y]-V.totals[x]).map(t=>`${V.phase==='over'&&t===V.winner?'🏆 ':''}${nm(t)}: ${V.totals[t]} point${V.totals[t]===1?'':'s'}, ${c[t]} court${c[t]===1?'':'s'}`)).join('\n');
     try{await navigator.clipboard.writeText(t);status='Results copied.'}catch(x){status='Copy did not work on this phone.'}render();setTimeout(()=>{status='';render()},2500);return}
