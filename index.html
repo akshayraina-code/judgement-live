@@ -226,8 +226,9 @@ th:first-child,td:first-child{text-align:left}
 :root{--g:#0d4231;--t:#115340;--p:#3b8068;--d:#06251b;--w0:#072a1f;--b:#123a2c;--a:#f2a93b;--ai:#2b1a02;--o:#a9c1f7;--m:#b9cdbf;--l:#2a6350;--iv:#fdfaf1;--r:#b3202c;--k:#1b1f1c;--di:#b3202c;--cl:#1b1f1c;--bk:#a61f2b;--cr:#efb348;--ce:var(--k);
 --bg:var(--g);--felt:var(--t);--rim:var(--p);--rimW:1px;--seat:var(--l);--seatInk:#fdfaf1;--acc:var(--a);--accInk:var(--ai);--okBg:#8fe0b0;--okInk:#0b3a24;--badBg:#ffb4b0;--badInk:#5c0f14;--panel:var(--d);--panelInk:#fdfaf1;--mute:var(--m);--chip:var(--b);--line:var(--l);--soft:var(--m);--card:var(--iv);--cardInk:var(--k);--red:#c93040;--btn:var(--a);--btnInk:var(--ai);--t2:var(--o);--t2Ink:#10223f;--title:Besley,Georgia,serif;--body:'Instrument Sans',system-ui,sans-serif;--crad:8px;--good:#8fe0b0;--bad:#ffb4b0}
 :root[data-table=night]{--g:#1f1535;--t:#2b1e49;--p:#5f4a8c;--d:#130b22;--w0:#150d26;--b:#2b1e49;--a:#ff9270;--ai:#2a0d05;--o:#8fd6ea;--m:#bdb0d6;--l:#43336a}
+/* gold is always your side, --o always the other */
 :root[data-table=wood]{--g:#3b1a16;--t:#532722;--p:#a8704a;--d:#200c0a;--w0:#260f0c;--b:#45201b;--a:#f0b75a;--ai:#2a1503;--o:#a8d3df;--m:#dcbfb0;--l:#6e3a30}
-:root[data-table=indigo]{--g:#172452;--t:#20316b;--p:#7387cf;--d:#0c1433;--w0:#0f1a3f;--b:#22326a;--a:#f5b84a;--ai:#2b1a02;--o:#f3a9b8;--m:#b9c3e6;--l:#3a4c8c}
+:root[data-table=indigo]{--g:#172452;--t:#20316b;--p:#7387cf;--d:#0c1433;--w0:#0f1a3f;--b:#22326a;--a:#f5b84a;--ai:#2b1a02;--o:#62dcd6;--m:#b9c3e6;--l:#3a4c8c}
 :root[data-deck=classic]{--iv:#fff;--r:#d3172c;--k:#111;--di:#d3172c;--cl:#111;--bk:#1f3f8f;--cr:#fff}
 :root[data-deck=four]{--di:#1f5fbf;--cl:#1d7a45;--bk:#33403a}
 html,body{overscroll-behavior-y:none}
@@ -262,14 +263,14 @@ button.card:disabled:after{content:"";position:absolute;inset:0;background:var(-
 .sc2{position:absolute;left:0;top:47px;font-size:13px;font-weight:500;color:var(--m);line-height:1;display:flex;gap:4px;align-items:center;white-space:nowrap}.sc2.rt{left:auto;right:0}.sc2.md{left:0;right:0;justify-content:center}
 .chp{min-width:23px;height:31px;padding:0 4px;border-radius:4px;background:#fdfaf1;color:#1b1f1c;display:grid;place-items:center;font-size:12px;font-weight:700}.chp.r{color:#b3202c}
 .g-s .mid{position:absolute;left:50%;top:-1px;transform:translateX(-50%)}.tk1{display:grid;place-items:center;width:30px;height:42px;border-radius:4.5px;background:var(--iv);color:var(--k);font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.25)}.tk1.r{color:var(--r)}.tk1.di{color:var(--di)}.tk1.cl{color:var(--cl)}.tk1.jk{color:#7a3fb0}.mid .back{--w:29px}
-.mn2{display:inline-flex}.mn{width:30px;height:30px;border-radius:50%;border:2px solid var(--m);background:var(--w0);color:#fdfaf1;display:grid;place-items:center;font:600 12px/1 Besley,Georgia,serif;letter-spacing:-.02em}.mn+.mn{margin-left:-9px}.us.mn2 .mn{border-color:var(--a);color:var(--a)}.op.mn2 .mn{border-color:var(--o);color:var(--o)}
+.mn2{display:inline-flex}.mn{width:30px;height:30px;border-radius:50%;border:2px solid var(--m);background:var(--w0);color:#fdfaf1;display:grid;place-items:center;font:600 12px/1 Besley,Georgia,serif;letter-spacing:-.02em}.mn+.mn{margin-left:-9px}.us.mn2 .mn{background:var(--a);border-color:var(--g);color:var(--ai)}.op.mn2 .mn{background:var(--o);border-color:var(--g);color:var(--t2Ink)}
 .slx{display:flex;gap:4px;position:absolute;top:50px;left:0}.slx.rt{left:auto;right:0;flex-direction:row-reverse}.slx i{width:18px;height:8px;border-radius:2.5px;background:var(--w0)}.slx i.f{background:var(--a)}.slx.rt i.f{background:var(--o)}
 .b28{position:absolute;left:0;right:0;top:50px;height:6px;border-radius:3px;background:var(--w0);display:flex;justify-content:space-between}.b28 i{border-radius:3px;background:var(--a)}.b28 i+i{background:var(--o)}.b28 u{position:absolute;top:-4px;width:2px;height:14px;margin-left:-1px;background:#fdfaf1}.b28 em{position:absolute;top:11px;width:40px;margin-left:-20px;text-align:center;font:700 13px/1 var(--body);color:var(--a)}.b28.op em{color:var(--o)}
 .pps{display:flex;gap:5px;flex-wrap:wrap}.pps i{width:13px;height:13px;border-radius:50%;border:2px solid var(--m);box-sizing:border-box}.pps i.f{background:var(--m)}.pps.ok i{border-color:var(--good)}.pps.ok i.f{background:var(--good)}.pps i.x{background:#c93040;border-color:#c93040}
 .g-t{flex:1;min-height:0;position:relative}.felt{position:absolute;inset:0;width:100%;height:100%}
 .seat{position:absolute;transform:translate(-50%,calc(var(--av,46px)/-2));display:flex;flex-direction:column;align-items:center;gap:3px;width:84px;text-align:center;z-index:2}
 .av{width:var(--av,46px);height:var(--av,46px);border-radius:50%;background:var(--w0);color:#fdfaf1;border:2px solid var(--m);display:grid;place-items:center;font:600 15px/1 Besley,Georgia,serif;position:relative;flex:none}
-.us .av,.av.us,.seat.gs2 .av{border-color:var(--a)}.op .av,.av.op{border-color:var(--o)}.seat.me .av,.av.y{background:var(--a);border-color:var(--a);color:var(--ai);font:700 14px/1 var(--body)}
+.us .av,.av.us{background:var(--a);border-color:var(--a);color:var(--ai)}.op .av,.av.op{background:var(--o);border-color:var(--o);color:var(--t2Ink)}.seat.me .av,.av.y{background:var(--a);border-color:var(--a);color:var(--ai);font:700 14px/1 var(--body)}
 .seat.turn .av:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid #fdfaf1}
 .seat.off{opacity:.45}.seat.out{opacity:.5}
 .dl{z-index:2;position:absolute;right:-7px;top:-7px;width:20px;height:20px;border-radius:50%;background:#fdfaf1;color:#1b1f1c;display:grid;place-items:center;font:700 11px/1 var(--body)}
@@ -303,8 +304,10 @@ button.card:disabled:after{content:"";position:absolute;inset:0;background:var(-
 @media (max-width:380px){.g-s:has(.lx) .mn2{display:none}}
 /* the turn ring sits clear of the name: the space is always there, so nothing moves when the turn does */
 .g-t .seat .av:after{inset:-7px!important}.g-t .seat>.av{margin-bottom:6px}.g-t .seat .snm{position:relative;z-index:1}.many .seat .av:after{inset:-6px!important;border-width:2.500px!important}.many .seat>.av{margin-bottom:5px}.seats7 .seat .av:after{inset:-6px!important;border-width:2.500px!important}.seats7 .seat>.av{margin-bottom:5px}.seats7{padding-top:10px}
-.av2{display:flex;justify-content:center;align-items:flex-start;gap:2px;--av:42px}.av2>div{display:grid;justify-items:center;gap:4px;width:58px;font-size:13px;font-weight:600}.av2>div>span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.av2>svg{width:30px;flex:none;margin-top:16px;color:#fdfaf1}.ctr.ask1{width:auto}.ctr .av2 .av{color:#fdfaf1}.ctr .av2 .av.y{color:var(--ai)}.ask1 .askc{margin-top:12px}
+.av2{display:flex;justify-content:center;align-items:flex-start;gap:2px;--av:42px}.av2>div{display:grid;justify-items:center;gap:4px;width:58px;font-size:13px;font-weight:600}.av2>div>span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.av2>svg{width:30px;flex:none;margin-top:16px;color:#fdfaf1}.ctr.ask1{width:auto}.ctr .av2 .av.us{color:var(--ai)}.ctr .av2 .av.op{color:var(--t2Ink)}.ask1 .askc{margin-top:12px}
 @media (max-height:700px){.ctr.ask1{display:flex;align-items:center;gap:8px}.av2{--av:34px;gap:3px}.av2>div{width:46px;font-size:12px}.av2>div>span{max-width:46px}.av2 .av{font-size:12px}.av2>svg{width:20px;margin-top:13px}.ask1 .askc{margin:0}.ask1 .askc .card,.ask1.ev .askc .card{--w:44px}.ask1 .askc .hit{width:34px;height:34px;margin-left:-17px}.ask1 .askc .hit svg{width:22px;height:22px}.ask1 .askc{padding-bottom:14px}}
+.seat.pick{cursor:pointer}.seat.pick .av{box-shadow:0 0 0 4px var(--g),0 0 0 6px var(--o);animation:pk 1.8s ease-in-out infinite}@keyframes pk{50%{box-shadow:0 0 0 4px var(--g),0 0 0 10px color-mix(in srgb,var(--o) 35%,transparent)}}.seat.pick:active .av{transform:scale(.93)}.seat.pick:before{content:"";position:absolute;inset:-6px -2px -4px}.seat.dim{opacity:.4}.tpb{flex:none;color:var(--o);margin-left:-4px;height:64px}.tpc{display:block;flex:none}.lo .tpc{color:#fdfaf1}.lo.pick.on .tpc{color:var(--ai)}.lo.pick{gap:7px}
+.sc.opb>b{color:var(--o)}.b28.opb i:first-child{background:var(--o)}.lrow .lo.pick,.lev .lo.pick{padding:4px 3px;gap:5px}@media (max-width:375px){.lrow .lo.pick b,.lev .lo.pick b{font-size:13.500px}}@media (prefers-reduced-motion:reduce){.seat.pick .av{animation:none}}
 /* teen patti */
 .my3{display:flex;justify-content:center;gap:6px;padding-top:16px;position:relative}.my3>:nth-child(1){rotate:-3deg;translate:0 4px}.my3>:nth-child(3){rotate:3deg;translate:0 4px}.see{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:44px;padding:0 20px;border-radius:99px;background:#fdfaf1;color:#1b1f1c;font-weight:700;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.5);z-index:3;white-space:nowrap}
 .stk{background:var(--g);border-radius:6px;padding:1px 6px;font-size:12px;font-weight:600;color:var(--m);line-height:1}.pot3{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);width:150px}.ctr.tp{top:auto;bottom:27%;transform:translateX(-50%)}.pk3{display:flex;justify-content:center;gap:5px;margin-top:6px}.pk3 .card{--w:38px}
@@ -376,6 +379,7 @@ input[type=text],input:not([type]),select{background:var(--w0)!important;color:#
 @media (max-width:350px){.lseat{gap:5px;padding:8px}.lseat .mv{width:27px}.lseat .lvl{padding:4px 6px;font-size:12px}.lob h1{font-size:25px;white-space:nowrap}.lbc .codebig{font-size:25px;letter-spacing:3px}.lbc .bt{padding:0 12px}}
 .scw b{font:700 16px/1 var(--body);color:#fdfaf1}.trc small{letter-spacing:-.01em}
 @media (max-width:375px){.g-s:has(.scw) .mn2{display:none}}
+@media (min-height:701px) and (max-height:810px){.ctr.ask1{display:flex;align-items:center;gap:8px}.av2{--av:36px;gap:2px}.av2>div{width:48px;font-size:12px}.av2>div>span{max-width:48px}.av2 .av{font-size:12px}.av2>svg{width:22px;margin-top:13px}.ask1 .askc,.ask1.ev .askc{margin:0}.ask1 .askc .card,.ask1.ev .askc .card{--w:52px}}
 </style>
 </head>
 <body>
@@ -2010,31 +2014,32 @@ setInterval(()=>{ // the game reminds a slow player itself, in place of a nudge 
   if(mode!=='game'||!isL(V)||V.turn!==V.seat||!ACT(V.phase))return;const now=Date.now();if(now-turnSince<30000||now-remindAt<30000)return;
   remindAt=now;nudgedMsg="Everyone's waiting for you: it's your turn";buzz([80,60,80]);beep([880,880]);render();setTimeout(()=>{nudgedMsg='';render()},5000)},1000);
 // you at the bottom, one seat at the top, the rest in two side columns so the sets in the middle stay clear
-const pickL=(t,d,body,btn)=>`${gsOpen('pk')}<div class="lhd"><div><h1>${t}</h1><p class="cap">${d}</p></div><button class="hbtn" data-a="lback">Back</button></div><div class="lscr" id="lscr">${body}</div><div class="g-h">${handL()}</div><div class="g-b">${btn}</div>${gameTop()}</div>`;
+const tablePic=(ids,big)=>{const W=big?84:22,H=big?64:18,r=big?6.5:3.4,at=i=>{const a=Math.PI/2+((i-V.seat+V.n)%V.n)*2*Math.PI/V.n;return [W/2+(W/2-r-1)*Math.cos(a),H/2+(H/2-r-1)*Math.sin(a)]};
+  return `<svg class="tpc" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><ellipse cx="${W/2}" cy="${H/2}" rx="${W/2-r-1}" ry="${H/2-r-1}" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="${big?1.5:1.2}"/>${V.players.map((_,i)=>{const [x,y]=at(i),on=ids.includes(i),me_=i===V.seat;return !big&&!on&&!me_?'':`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on?r:me_?r*.8:r*.62}" fill="${on?'currentColor':me_?'var(--a)':'var(--l)'}"/>`}).join('')}</svg>`};
+const pickL=(t,d,body,btn,pic='')=>`${gsOpen('pk')}<div class="lhd">${pic}<div style="flex:1"><h1>${t}</h1><p class="cap">${d}</p></div><button class="hbtn" data-a="lback">Back</button></div><div class="lscr" id="lscr">${body}</div><div class="g-h">${handL()}</div><div class="g-b">${btn}</div>${gameTop()}</div>`;
 function litHTML(){
   const p=pendL();if(p.length)return eventL(p);
   if(V.phase==='over')return endL();
   const mine=V.turn===V.seat&&ACT(V.phase);
   if(mine&&V.phase==='choose')return claimedL(V.lastClaim,true);
-  if(mine&&LU.scr==='ask'&&V.asks.length)return askL();
+  if(mine&&LU.scr==='ask'&&LU.who>=0&&V.asks.length)return askL();
+  if(mine&&LU.scr==='who'&&V.asks.length)return litTable(true);
   if(mine&&LU.scr==='claim')return LU.set?claimL():pickSetL();
   return litTable();
 }
 function askL(){
-  const foes=V.players.map((_,i)=>i).filter(i=>i%2!==V.seat%2);if(LU.who<0&&foes.filter(i=>V.players[i].count).length===1)LU.who=foes.find(i=>V.players[i].count);
   if(!LU.set&&V.asks.length===1)LU.set=V.asks[0];
-  const ok=LU.who>=0&&LU.card,C=LU.set?LE.cardsOf(LU.set):[];
-  return pickL('Ask for a card','Everyone sees what you ask',`
-  <div><label>1. Who from?</label><div class="lg" style="--n:${foes.length}">${foes.map(i=>{const p=V.players[i];return `<button class="lo who ${LU.who===i?'on':''}" data-a="lwho" data-i="${i}" aria-pressed="${LU.who===i}" ${p.count?'':'disabled'}>${avL(i)}<b>${esc(p.name)}</b><small>${p.count} card${p.count===1?'':'s'}</small></button>`}).join('')}</div></div>
-  <div><label>2. Which set? <span class="mute" style="font-weight:400">Only sets you hold a card in</span></label><div class="lg" style="--n:2">${V.asks.map(id=>`<button class="lo ${LU.set===id?'on':''}" data-a="lset" data-k="${id}" aria-pressed="${LU.set===id}"><i class="${rc(id[1])}">${SYM[id[1]]}</i>${cap1(setName(id))}</button>`).join('')}</div></div>
-  ${LU.set?`<div><label>3. Which card?</label><div class="lg" style="--n:6">${C.map(c=>{const m=V.hand.includes(c);return `<button class="lo lc ${rc(c[0])} ${LU.card===c?'on':''}" data-a="lcard" data-c="${c}" aria-pressed="${LU.card===c}" aria-label="${RN(+c.slice(1))} of ${SNAME[c[0]]}${m?', yours':''}" ${m?'disabled':''}>${RN(+c.slice(1))}${m?'<small>Yours</small>':`<i>${SYM[c[0]]}</i>`}</button>`}).join('')}</div></div>`:''}
-`,Bt(ok?`Ask ${esc(V.players[LU.who].name)} for ${cname(LU.card)}`:LU.who<0?'Choose who to ask':!LU.set?'Choose a set':'Choose a card','data-a="lask"'+(ok?'':' disabled'),'m'));
+  const ok=LU.card,C=LU.set?LE.cardsOf(LU.set):[],p=V.players[LU.who];
+  return pickL('Ask '+esc(p.name),`${p.count} card${p.count===1?'':'s'} left`,`
+  <div><label>Which set? <span class="mute" style="font-weight:400">Only sets you hold a card in</span></label><div class="lg" style="--n:2">${V.asks.map(id=>`<button class="lo ${LU.set===id?'on':''}" data-a="lset" data-k="${id}" aria-pressed="${LU.set===id}"><i class="${rc(id[1])}">${SYM[id[1]]}</i>${cap1(setName(id))}</button>`).join('')}</div></div>
+  ${LU.set?`<div><label>Which card?</label><div class="lg" style="--n:6">${C.map(c=>{const m=V.hand.includes(c);return `<button class="lo lc ${rc(c[0])} ${LU.card===c?'on':''}" data-a="lcard" data-c="${c}" aria-pressed="${LU.card===c}" aria-label="${RN(+c.slice(1))} of ${SNAME[c[0]]}${m?', yours':''}" ${m?'disabled':''}>${RN(+c.slice(1))}${m?'<small>Yours</small>':`<i>${SYM[c[0]]}</i>`}</button>`}).join('')}</div></div>`:''}
+`,Bt(ok?`Ask ${esc(p.name)} for ${cname(LU.card)}`:!LU.set?'Choose a set':'Choose a card','data-a="lask"'+(ok?'':' disabled'),'m'),`<button class="tpb" data-a="lback" aria-label="Change who to ask">${tablePic([LU.who],true)}</button>`);
 }
 function pickSetL(){return pickL('Claim a set','Only if your team holds all six',`<div class="lg" style="--n:2">${LE.SETS.map(id=>{const s=V.sets[id],n=V.hand.filter(c=>LE.setOf(c)===id).length;return `<button class="lo tall" data-a="lset" data-k="${id}" ${s===undefined?'':'disabled'}><i class="${rc(id[1])}">${SYM[id[1]]}</i><span><b>${cap1(setName(id))}</b><small>${s===undefined?(n?`You hold ${n}`:'You hold none'):s<0?'Nobody got it':s===V.seat%2?'Your team has it':'Other team has it'}</small></span></button>`}).join('')}</div>`,'')}
 function claimL(){
   const T=teamIds(V.seat%2).slice(1),C=LE.cardsOf(LU.set),ok=C.every(c=>V.hand.includes(c)||c in LU.says);
   return pickL('Claim '+setName(LU.set),'Say who on your team has each card',`<div class="lrows">
-  ${C.map(c=>`<div class="lrow"><span class="lmini ${rc(c[0])}">${RN(+c.slice(1))}<i>${SYM[c[0]]}</i></span>${V.hand.includes(c)?'<span class="lmine">In your hand</span>':`<span class="lg" style="--n:${T.length}" role="group" aria-label="Who has the ${cname(c)}">${T.map(i=>`<button class="lo pick ${LU.says[c]===i?'on':''}" data-a="lsay" data-c="${c}" data-i="${i}" aria-pressed="${LU.says[c]===i}" ${V.players[i].count?'':'disabled'}><b>${esc(V.players[i].name)}</b></button>`).join('')}</span>`}</div>`).join('')}
+  ${C.map(c=>`<div class="lrow"><span class="lmini ${rc(c[0])}">${RN(+c.slice(1))}<i>${SYM[c[0]]}</i></span>${V.hand.includes(c)?'<span class="lmine">In your hand</span>':`<span class="lg" style="--n:${T.length}" role="group" aria-label="Who has the ${cname(c)}">${T.map(i=>`<button class="lo pick ${LU.says[c]===i?'on':''}" data-a="lsay" data-c="${c}" data-i="${i}" aria-pressed="${LU.says[c]===i}" ${V.players[i].count?'':'disabled'}>${tablePic([i])}<b>${esc(V.players[i].name)}</b></button>`).join('')}</span>`}</div>`).join('')}
   </div><p class="lnote"><b>If you're wrong:</b> the other team gets the set if they hold any of it. If your team has all six but you mixed up who, nobody gets it.</p>`,Bt(ok?'Claim '+setName(LU.set):'Say who has every card','data-a="lclaim"'+(ok?'':' disabled'),'m'));
 }
 const missL=p=>p.length+qDone>1?`${qDone+1} of ${qDone+p.length}`:'',gotL=p=>Bt(p.length>1?'Got it, next one':'Got it','data-a="lgot"','m');
@@ -2052,7 +2057,7 @@ function claimedL(e,choose,info='',btn=''){
   const C=LE.cardsOf(e.id),T=teamIds(u).filter(i=>V.players[i].count);if(choose&&(LU.next<0||!T.includes(LU.next)))LU.next=T.includes(V.seat)?V.seat:T[0];
   const body=`<div class="lev"><div><p class="cap">${whoL(e.by)} claimed ${setName(e.id)}</p><h1>${t}</h1>${why?`<p class="cap">${why}</p>`:''}</div>
   <div class="lsix">${C.map(c=>`<div class="${e.said[c]===e.real[c]?'':'bad'}">${cardHTML(c)}<b>${whoL(e.real[c])}</b>${e.said[c]===e.real[c]?'':`<small>not ${e.said[c]===V.seat?'you':whoL(e.said[c])}</small>`}</div>`).join('')}</div>
-  ${choose?`<div class="lg" style="--n:${T.length}">${T.map(i=>`<button class="lo pick ${LU.next===i?'on':''}" data-a="lnext" data-i="${i}" aria-pressed="${LU.next===i}"><b>${whoL(i)}</b></button>`).join('')}</div>`:''}</div>`;
+  ${choose?`<div class="lg" style="--n:${T.length}">${T.map(i=>`<button class="lo pick ${LU.next===i?'on':''}" data-a="lnext" data-i="${i}" aria-pressed="${LU.next===i}">${tablePic([i])}<b>${whoL(i)}</b></button>`).join('')}</div>`:''}</div>`;
   return litFrame({body,msg:choose?'Who goes next?':'Claim',info,btns:choose?Bt(LU.next===V.seat?'Keep the turn':'Pass the turn to '+whoL(LU.next),'data-a="lgo"','m'):btn});
 }
 function sheetL(){const u=V.seat%2;return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Claims so far</h2><button class="btn ghost small" data-a="closesheet">Close</button></div><div class="scroll"><table><thead><tr><th>Set</th><th>Claimed by</th><th>Went to</th></tr></thead><tbody>${V.history.map(h=>`<tr><td>${SYM[h.id[1]]} ${cap1(setName(h.id))}</td><td>${whoL(h.by)}</td><td>${h.win<0?'Nobody':h.win===u?'<b class="plus">Us</b>':'Them'}</td></tr>`).join('')||'<tr><td colspan="3" class="mute">No sets claimed yet</td></tr>'}</tbody></table></div></div></div>`}
@@ -2062,9 +2067,9 @@ const sayBox=()=>window.speechSynthesis?`<div class="menu"><button data-a="pref"
 const copyL=()=>[`Literature ${new Date().toLocaleDateString()} · ${V.n} players`].concat([0,1].sort((a,b)=>V.score[b]-V.score[a]).map(t=>`${V.phase==='over'&&t===V.winner?'🏆 ':''}${V.players.filter((_,i)=>i%2===t).map(p=>p.name+(p.bot?' (bot)':'')).join(', ')}: ${V.score[t]} set${V.score[t]===1?'':'s'}`)).join('\n');
 function clickL(a,b){ // returns true when the tap belonged to Literature
   if(a==='lgot'){clearAsk();return true}
-  if(a==='lback'){if(LU.scr==='claim'&&LU.set){LU.set=null;LU.says={}}else LU=freshL();render();return true}
-  if(a==='lopen'){LU=freshL();LU.scr=b.dataset.k;render();window.scrollTo(0,0);return true}
-  if(a==='lwho'){LU.who=+b.dataset.i;render();return true}
+  if(a==='lback'){if(LU.scr==='claim'&&LU.set){LU.set=null;LU.says={}}else if(LU.scr==='ask'){LU.scr='who';LU.who=-1}else LU=freshL();render();return true}
+  if(a==='lopen'){LU=freshL();LU.scr=b.dataset.k;if(LU.scr==='ask'){const f=V.players.map((_,i)=>i).filter(i=>i%2!==V.seat%2&&V.players[i].count);if(f.length===1)LU.who=f[0];else LU.scr='who'}render();window.scrollTo(0,0);return true}
+  if(a==='lwho'){LU.who=+b.dataset.i;LU.scr='ask';render();return true}
   if(a==='lset'){LU.set=b.dataset.k;LU.card=null;LU.says={};LU.down=LU.scr==='ask';render();return true}
   if(a==='lcard'){LU.card=b.dataset.c;render();return true}
   if(a==='lsay'){LU.says[b.dataset.c]=+b.dataset.i;render();return true}
@@ -2077,7 +2082,7 @@ function clickL(a,b){ // returns true when the tap belonged to Literature
 function litWait(since){const H=G.players.map((p,i)=>i).filter(i=>!G.players[i].bot&&G.players[i].connected!==false),late=H.some(i=>G.ack[i]<G.log.length);return late&&((H.length===1&&H[0]===0)||Date.now()-since<12000)}
 const GUIDEL=[
  ['The idea',()=>`<div class="gcs">${['H2','H3','H4','H5','H6','H7'].map(c=>cardHTML(c).replace('class="card','style="--w:42px" class="card')).join('')}</div><p class="gl">One set: low hearts</p>`,['Two teams, sitting alternately. Win the most <b>sets</b>.','The 8s are left out. Each suit makes a <b>low set</b> (2 to 7) and a <b>high set</b> (9 to Ace), so there are 8 sets of 6 cards.','6 players get 8 cards each. 8 players get 6 each.']],
- ['1. Ask for a card',()=>`<div class="gcs">${gCard('H4','You hold')}<span style="width:14px"></span>${gCard('H5','OK','win')}${gCard('H12','No','dim')}</div><p class="gl">A low heart lets you ask for other low hearts</p>`,['On your turn, ask <b>one opponent</b> for one exact card.','You must already hold a card from <b>that set</b>, and you can\'t ask for a card you have.']],
+ ['1. Ask for a card',()=>`<div class="gcs">${gCard('H4','You hold')}<span style="width:14px"></span>${gCard('H5','OK','win')}${gCard('H12','No','dim')}</div><p class="gl">A low heart lets you ask for other low hearts</p>`,['On your turn, tap <b>one opponent</b> on the table, then choose one exact card to ask for.','You must already hold a card from <b>that set</b>, and you can\'t ask for a card you have.']],
  ['2. What happens next',()=>`<div class="gsc" style="grid-template-columns:auto auto"><span>They have it</span><span class="plus">You ask again</span><span>They don't</span><span class="no">Their turn</span></div>`,['If they have it, you take the card and ask again, from anyone.','If they don\'t, the turn passes to <b>them</b>.']],
  ['3. Claim a set',()=>`<div class="gbid"><div>2♥ 3♥<b>Asha</b></div><div class="d">4♥ 6♥<b>You</b></div><div>5♥ 7♥<b>Dev</b></div></div>`,['When you think your team holds all six, claim the set on your turn and say <b>who has each card</b>.','If you\'re right, your team wins it, and you choose who on your team goes next.']],
  ['4. A wrong claim',()=>`<div class="gsc" style="grid-template-columns:auto auto"><span>They held one</span><span class="no">They get it</span><span>You mixed up who</span><span class="no">Nobody gets it</span></div>`,['If the other team holds any card of the set, <b>they</b> win it.','If your team had all six but you got the holders wrong, <b>nobody</b> wins it.','Either way, the turn goes to the other team. After all 8 sets, most sets wins. It can be a draw.']],
@@ -2173,13 +2178,14 @@ function boardL(big=''){const u=V.seat%2,say=LE.SETS.filter(id=>id in V.sets).ma
 function handL(){return handBox(handParts(false))}
 function litFrame(o){ // one layout for the whole game, so your hand never leaves the screen
   const P=V.players,u=V.seat%2,us=teamIds(u).slice(0,3),op=teamIds(1-u).slice(0,3);
-  const seats=()=>P.map((p,i)=>{const h=seatHTML(i,i===V.seat?'':p.count,'',side(i)+(p.count?'':' out')+(o.ev&&i===o.ev.from?' frm':''));return o.ev?h.replace(' turn ',' '):h}).join('');
+  const seats=()=>P.map((p,i)=>{const foe=o.ask&&p.count&&i%2!==u,h=seatHTML(i,i===V.seat?'':p.count,'',side(i)+(p.count?'':' out')+(o.ev&&i===o.ev.from?' frm':'')+(foe?' pick':o.who&&i!==V.seat&&i%2===u?' dim':''));return foe?h.replace('<div class="seat','<div role="button" tabindex="0" data-a="lwho" data-i="'+i+'" aria-label="Ask '+esc(p.name)+', '+p.count+' cards" class="seat'):o.ev?h.replace(' turn ',' '):h}).join('');
   return frame({t:'Literature',l:'Sets left',v:8-Object.keys(V.sets).length,felt:!o.body,score:sc(V.score[u],mini(us,'us'))+`<div class="lx">${boardL()}</div>`+sc(V.score[1-u],mini(op,'op'),'rt')+'<div class="sc2">Us</div><div class="sc2 rt">Them</div>',table:o.body||seats()+(o.mid||''),msg:o.msg,info:o.info||'',hand:handL(),btns:o.btns||''})}
-function litTable(){
+function litTable(who){
   const u=V.seat%2,l=V.last,mine=mineAct();
   const last=!l?'':l.k==='ask'?askMid(l):`<div class="ctr"><span>${whoL(l.by)} claimed</span><p class="wintxt" style="margin:4px 0">${cap1(setName(l.id))}</p><span>${l.win<0?'Nobody got it':l.win===u?'Your team got it':'The other team got it'}</span></div>`;
-  return litFrame({mid:last,msg:mine?'Your turn':V.phase==='choose'?`${whoL(V.turn)} is choosing who goes next`:`${whoL(V.turn)} to ask`,
-    btns:mine?Bt('Claim a set','data-a="lopen" data-k="claim"')+Bt(V.asks.length?'Ask for a card':'Nothing to ask for','data-a="lopen" data-k="ask"'+(V.asks.length?'':' disabled'),'m'):''});
+  const can=mine&&V.asks.length>0;
+  return litFrame({ask:can,who,mid:who?'<div class="ctr"><p class="wintxt" style="margin:0">Tap who<br>to ask</p></div>':last,msg:mine?who?'Who from?':'Your turn':V.phase==='choose'?`${whoL(V.turn)} is choosing who goes next`:`${whoL(V.turn)} to ask`,info:can&&!who?'Tap a player to ask them':'',
+    btns:who?Bt('Back','data-a="lback"'):mine?Bt('Claim a set','data-a="lopen" data-k="claim"')+Bt(can?'Ask for a card':'Nothing to ask for','data-a="lopen" data-k="ask"'+(can?'':' disabled'),'m'):''});
 }
 function endL(){const u=V.seat%2,nil=8-V.score[0]-V.score[1],w=V.winner,c=t=>t===u?'us':'op',big=t=>`<div class="c-${c(t)}">${mini(teamIds(t),c(t))}<b>${V.score[t]}</b></div>`;
   return endScreen({t:'Literature',v:'Game over',l:'8 sets',tone:w<0?'flat':w===u?'win':'lose',word:w<0?'A draw':w===u?'Won':'Lost',s2:`<div class="vs2">${big(u)}${big(1-u)}</div>`,rest:`<div style="display:grid;justify-items:center;gap:12px;padding:10px 0">${boardL('big')}${nil?`<p class="why" style="margin:0">${nil} set${nil===1?'':'s'} went to nobody</p>`:''}</div>`,...feet(true)})}
@@ -2230,10 +2236,10 @@ function gameKHTML(){
   if(V.phase==='roundEnd'||V.phase==='over')return endKHTML();
   const P=V.players,my=V.seat,ph=V.phase,mine=mineAct(),bidding=ph==='bid',calling=ph==='call',early=bidding||calling,o=V.opts;
   if(calling&&mine)return callK();
-  const out=new Set(early?[]:[V.holder].concat(V.named.filter(x=>x.by>=0).map(x=>x.by))),t=ph==='trickEnd'&&V.lastTrick?V.lastTrick.trick:V.trick,on=KS.sum(t);
-  const seats=P.map((p,i)=>{const b=bidding?p.did==='pass'?'Pass':p.did||'':calling||p.pts===null?'':p.pts;return seatHTML(i,b,bidding&&i===V.holder?'h':'',out.has(i)||i===my&&V.onSide&&!early?'gs2':'')}).join('');
+  const kn=V.named.every(x=>x.by>=0),sd=i=>early?'':i===my?'us':out.has(i)?V.onSide?'us':'op':kn?V.onSide?'op':'us':'',bs=V.onSide?'us':'op',out=new Set(early?[]:[V.holder].concat(V.named.filter(x=>x.by>=0).map(x=>x.by))),t=ph==='trickEnd'&&V.lastTrick?V.lastTrick.trick:V.trick,on=KS.sum(t);
+  const seats=P.map((p,i)=>{const b=bidding?p.did==='pass'?'Pass':p.did||'':calling||p.pts===null?'':p.pts;return seatHTML(i,b,bidding&&i===V.holder?'h':'',sd(i))}).join('');
   const ctr=bidding?V.bid?`<div class="ctr"><b class="us">${V.bid}</b><p>${whoV(V.holder)}</p></div>`:'':calling?`<div class="ctr"><b class="us">${V.bid}</b><p>${whoV(V.holder)} won the bid</p></div>`:'';
-  const sp=V.sidePts,score=early?sc(V.totals[my],'<small>You</small>'):sc(`${sp===null?'':sp}<i>${sp===null?'':'/'}${V.bid}</i>`,mini([V.holder],'us'))+`<div class="sc rt"><div class="kst">${V.named.map(x=>`<span>${cardHTML(x.card)}</span>`).join('')}</div><small>${V.named.map(x=>x.by<0?'?':whoV(x.by)).join(', ')}</small></div>`+(sp===null?'':`<div class="b28"><i style="width:${Math.min(100,sp/250*100)}%"></i><i style="background:none"></i><u style="left:${V.bid/250*100}%"></u></div>`);
+  const sp=V.sidePts,score=early?sc(V.totals[my],'<small>You</small>'):sc(`${sp===null?'':sp}<i>${sp===null?'':'/'}${V.bid}</i>`,mini([V.holder],bs),bs==='op'?'opb':'')+`<div class="sc rt"><div class="kst">${V.named.map(x=>`<span>${cardHTML(x.card)}</span>`).join('')}</div><small>${V.named.map(x=>x.by<0?'?':whoV(x.by)).join(', ')}</small></div>`+(sp===null?'':`<div class="b28 ${bs==='op'?'opb':''}"><i style="width:${Math.min(100,sp/250*100)}%"></i><i style="background:none"></i><u style="left:${V.bid/250*100}%"></u></div>`);
   let msg=turnMsg(bidding?'is bidding':calling?'is choosing a partner':'to play'),info=(!early&&t.length&&on?`<b class="ptw">+${on}</b>`:'')+ledH(),btns='';
   if(bidding){info='';if(mine){const v=Math.max(o.min,Math.min(o.max,bidSel||0));msg='Your bid';info=o.pass?'Out of 250 points':'Everyone else passed';btns=(o.pass?Bt('Pass','data-a="mv" data-k="pass" data-v=""'):'')+Bt('−',`data-a="ksstep" data-v="-5" ${v<=o.min?'disabled':''} aria-label="5 less"`,'sq')+Bt('Bid '+v,`data-a="mv" data-k="bid" data-v="${v}"`,'m')+Bt('+',`data-a="ksstep" data-v="5" ${v>=o.max?'disabled':''} aria-label="5 more"`,'sq')}}
   else if(!calling){const hit=V.named.find(x=>t.some(y=>y.card===x.card));
@@ -2269,7 +2275,7 @@ const GUIDEK=[
  ['2. Trump and partners',()=>`<div class="gcs">${gCard('S14','Named','win')}${gCard('D13','Named','win')}</div><p class="gl">Whoever holds these is on the bidder’s side</p>`,['Whoever wins the bid picks the trump and <b>names a card</b> they don’t hold. With 6 players they name two.','If you hold a named card, you are their <b>secret partner</b>. Only your screen says so.','If one person holds both cards, the bidder gets just one partner.']],
  ['3. Play a card',()=>`<div class="gcs">${gCard('S12','Led')}<span style="width:14px"></span>${gCard('S14','OK')}${gCard('S9','OK')}${gCard('H11','No','dim')}</div><p class="gl">Spades were led, so you must play a Spade</p>`,['The bidder leads first. After that, the winner of a trick leads the next one.','Play the <b>same suit</b> as the first card if you have it. If you don’t, play anything.','The <b>highest trump</b> wins. If nobody played one, the highest card of the suit that was led wins. Aces are high, and the 3♠ is still a low card.']],
  ['4. Score',()=>`<div class="gsc" style="grid-template-columns:auto auto"><small>Bid 170, side took</small><small>Each of them</small><span>185</span><span class="plus">+170</span><span>160</span><span class="no">−170</span></div>`,['The bidder and every partner <b>gain the bid</b> if their side reaches it, or <b>lose it</b> if they fall short.','Everyone else’s score stays the same.','The highest total after the last hand wins. The host picks how many rounds.']],
- ['Using the screen',()=>`<div class="row" style="gap:20px"><div class="sc"><b>65<i>/170</i></b></div><div class="kst">${cardHTML('S14')}</div></div><p class="gl">The bidder\'s side has 65 of 170. The partner card</p>`,['A <b>bright ring</b> means on the bidder\'s side. The number under each name is the points they have won. The host can hide these.','If you are the secret partner, a <b>lock</b> says so above your cards. Only you can see it.','<b>Tap</b> a card, then tap the big button to play it. Or tap the card twice, or drag it up. Greyed-out cards can\'t be played.','The top right has <b>chat</b>, this guide and the <b>menu</b>. The menu changes the table, the cards and their size, on your phone only.']]
+ ['Using the screen',()=>`<div class="row" style="gap:20px"><div class="sc"><b>65<i>/170</i></b></div><div class="kst">${cardHTML('S14')}</div></div><p class="gl">The bidder\'s side has 65 of 170. The partner card</p>`,['Your side has the <b>same colour as you</b> and the other side has the other colour, as soon as you know who is who. The number under each name is the points they have won. The host can hide these.','If you are the secret partner, a <b>lock</b> says so above your cards. Only you can see it.','<b>Tap</b> a card, then tap the big button to play it. Or tap the card twice, or drag it up. Greyed-out cards can\'t be played.','The top right has <b>chat</b>, this guide and the <b>menu</b>. The menu changes the table, the cards and their size, on your phone only.']]
 ];
 function drawGuide(){
   if(gPage<0){guideEl.innerHTML='';return}
