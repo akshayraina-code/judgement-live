@@ -308,6 +308,8 @@ button.card:disabled:after{content:"";position:absolute;inset:0;background:var(-
 @media (max-height:700px){.ctr.ask1{display:flex;align-items:center;gap:8px}.av2{--av:34px;gap:3px}.av2>div{width:46px;font-size:12px}.av2>div>span{max-width:46px}.av2 .av{font-size:12px}.av2>svg{width:20px;margin-top:13px}.ask1 .askc{margin:0}.ask1 .askc .card,.ask1.ev .askc .card{--w:44px}.ask1 .askc .hit{width:34px;height:34px;margin-left:-17px}.ask1 .askc .hit svg{width:22px;height:22px}.ask1 .askc{padding-bottom:14px}}
 .seat.pick{cursor:pointer}.seat.pick .av{box-shadow:0 0 0 4px var(--g),0 0 0 6px var(--o);animation:pk 1.8s ease-in-out infinite}@keyframes pk{50%{box-shadow:0 0 0 4px var(--g),0 0 0 10px color-mix(in srgb,var(--o) 35%,transparent)}}.seat.pick:active .av{transform:scale(.93)}.seat.pick:before{content:"";position:absolute;inset:-6px -2px -4px}.seat.dim{opacity:.4}.tpb{flex:none;color:var(--o);margin-left:-4px;height:64px}.tpc{display:block;flex:none}.lo .tpc{color:#fdfaf1}.lo.pick.on .tpc{color:var(--ai)}.lo.pick{gap:7px}
 .sc.opb>b{color:var(--o)}.b28.opb i:first-child{background:var(--o)}.lrow .lo.pick,.lev .lo.pick{padding:4px 3px;gap:5px}@media (max-width:375px){.lrow .lo.pick b,.lev .lo.pick b{font-size:13.500px}}@media (prefers-reduced-motion:reduce){.seat.pick .av{animation:none}}
+.mst{position:absolute;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;gap:40px;opacity:0;pointer-events:none;margin:0!important}.mw{position:relative;display:grid;place-items:center}.mw>*{grid-area:1/1}.mc{transform:rotate(-4deg)}.mc .card{--w:150px;box-shadow:0 0 0 4px var(--a),0 26px 44px -12px rgba(0,0,0,.7)}.mr{width:190px;height:190px;border-radius:50%;border:5px solid var(--a);opacity:0}.ms{width:0;height:0;position:relative}.ms i{position:absolute;left:-14px;top:-14px;font-size:28px;line-height:1;opacity:0;color:#fdfaf1}.ms i.r{color:#ff8a94}.mx{position:relative;left:78px;top:-96px;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#d23744;color:#fff;font:700 40px/1 Besley,Georgia,serif;box-shadow:0 0 0 4px #fdfaf1,0 12px 22px rgba(0,0,0,.5);transform:rotate(10deg)}.mt{margin:0;text-align:center;font:700 38px/1.1 Besley,Georgia,serif;color:#f9cf73}.mt small{display:block;margin-top:8px;font:600 17px/1.3 var(--body);color:#fdfaf1}
+.x2b{background:#d23744;color:#fff;border-radius:8px;padding:2px 8px;font-weight:700;white-space:nowrap}.x2s{display:flex;align-items:center;gap:6px;font:600 26px/1 Besley,Georgia,serif;color:var(--m)}.x2s b{background:#d23744;color:#fff;border-radius:8px;padding:4px 7px;font-size:18px}
 /* teen patti */
 .my3{display:flex;justify-content:center;gap:6px;padding-top:16px;position:relative}.my3>:nth-child(1){rotate:-3deg;translate:0 4px}.my3>:nth-child(3){rotate:3deg;translate:0 4px}.see{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:44px;padding:0 20px;border-radius:99px;background:#fdfaf1;color:#1b1f1c;font-weight:700;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.5);z-index:3;white-space:nowrap}
 .stk{background:var(--g);border-radius:6px;padding:1px 6px;font-size:12px;font-weight:600;color:var(--m);line-height:1}.pot3{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);width:150px}.ctr.tp{top:auto;bottom:27%;transform:translateX(-50%)}.pk3{display:flex;justify-content:center;gap:5px;margin-top:6px}.pk3 .card{--w:38px}
@@ -590,8 +592,9 @@ function applyPass(G,seat){
 function isOver(G){const e=G.end,byR=G.r+1>=e.rounds,byS=Math.max(...G.totals)>=e.target;return e.end==='rounds'?byR:e.end==='score'?byS:byR||byS}
 function resolveTrick(G){
   if(G.phase!=='trickEnd')return false;
-  const left=G.players.map((p,i)=>G.hands[i].slice()),p=left.map(points);p.forEach((x,i)=>G.totals[i]+=x);
-  G.history.push({dealer:G.dealer,winner:G.winner,left,pts:p});G.phase=isOver(G)?'over':'roundEnd';G.turn=-1;G.seq++;return true;
+  const dbl=G.last&&G.last.card&&rk(G.last.card)===7?G.last.card:null; // house rule: going out on a 7 doubles everyone's points
+  const left=G.players.map((p,i)=>G.hands[i].slice()),p=left.map(h=>points(h)*(dbl?2:1));p.forEach((x,i)=>G.totals[i]+=x);
+  G.history.push({dealer:G.dealer,winner:G.winner,left,pts:p,dbl});G.phase=isOver(G)?'over':'roundEnd';G.turn=-1;G.seq++;return true;
 }
 function nextRound(G,rnd){if(G.phase!=='roundEnd')return false;startRound(G,rnd);return true}
 /* bots: see only their own hand, the table, card counts and who passed when */
@@ -611,13 +614,13 @@ function guess(G,seat,rnd){
   out[seat]=mine.slice();return out;
 }
 function rollout(hands,board,seat,first){
-  const n=hands.length,h=hands.map(x=>x.slice()),b={S:board.S,H:board.H,C:board.C,D:board.D};let t=seat,c=first,g=0;
+  const n=hands.length,h=hands.map(x=>x.slice()),b={S:board.S,H:board.H,C:board.C,D:board.D};let t=seat,c=first,g=0,x2=1;
   while(g++<600){
     if(!c){const L=h[t].filter(x=>fits(b,x));if(L.length)c=L.length===1?L[0]:greedy(b,h[t],L)}
-    if(c){const s=su(c),r=rk(c),q=b[s];b[s]=q?[Math.min(q[0],r),Math.max(q[1],r)]:[7,7];h[t].splice(h[t].indexOf(c),1);if(!h[t].length)break;c=null}
+    if(c){const s=su(c),r=rk(c),q=b[s];b[s]=q?[Math.min(q[0],r),Math.max(q[1],r)]:[7,7];h[t].splice(h[t].indexOf(c),1);if(!h[t].length){if(r===7)x2=2;break}c=null}
     t=(t+1)%n;
   }
-  const p=h.map(points),all=p.reduce((a,x)=>a+x,0);return p[seat]-0.3*(all-p[seat])/(n-1);
+  const p=h.map(x=>points(x)*x2),all=p.reduce((a,x)=>a+x,0);return p[seat]-0.3*(all-p[seat])/(n-1);
 }
 function botPlay(G,seat,level,rnd=Math.random){
   const L=legalCards(G,seat);if(!L.length)return null;if(L.length===1)return L[0];
@@ -1543,7 +1546,7 @@ function relayNudge(fromSeat){if(!G||isL(G)||G.turn<0||demo)return;const target=
 function afterMove(){
   G.turnAt=Date.now();
   if(G.phase==='trickEnd'){clearTimeout(trickTimer);trickTimer=setTimeout(()=>{if(!G)return;eng().resolveTrick(G);afterMove()},1900)}
-  if(G.phase==='roundEnd'){clearTimeout(dealTimer);G.dealAt=0;const dealMs=18000;if(G.game!=='teenpatti'||TE.canDeal(G)){G.dealAt=Date.now()+dealMs;dealTimer=setTimeout(()=>{if(G&&G.phase==='roundEnd'){eng().nextRound(G);afterMove()}},dealMs)}}
+  if(G.phase==='roundEnd'){clearTimeout(dealTimer);G.dealAt=0;const lh=G.history&&G.history[G.history.length-1],dealMs=lh&&lh.dbl?21000:18000;if(G.game!=='teenpatti'||TE.canDeal(G)){G.dealAt=Date.now()+dealMs;dealTimer=setTimeout(()=>{if(G&&G.phase==='roundEnd'){eng().nextRound(G);afterMove()}},dealMs)}}
   hostSave();hostBroadcast();render();
 }
 function viewFor(seat){const v=eng().view(G,seat);v.theme=cfg.theme;v.turnAt=G.turnAt||0;v.dealIn=G.dealAt?Math.max(0,G.dealAt-Date.now()):0;return v}
@@ -1626,6 +1629,7 @@ function setV(v){
   if(prevV&&V.seq!==prevV.seq){
     if(V.turn===V.seat&&prevV.turn!==V.seat&&ACT(V.phase)){buzz(35);beep([660])}
     if(V.phase==='trickEnd'&&prevV.phase!=='trickEnd'&&V.lastTrick&&V.lastTrick.winner===V.seat||V.phase==='trickEnd'&&prevV.phase!=='trickEnd'&&V.game==='sevens'&&V.winner===V.seat||V.game==='teenpatti'&&prevV.phase==='trickEnd'&&V.phase!=='trickEnd'&&V.end&&V.end.winners.includes(V.seat)){buzz([25,40,25]);beep([523,784])}
+    if(V.game==='sevens'&&prevV.phase==='trickEnd'&&V.phase!=='trickEnd'&&V.history.length&&V.history[V.history.length-1].dbl)setTimeout(()=>{buzz([90,60,40,40,160]);beep([392,523,659,784,1047])},650);
   }
 }
 
@@ -1714,15 +1718,15 @@ const ARW='<svg viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-wid
 const HC=[[-52,0,20],[-30,0,-20],[30,0,20],[52,0,-20],[0,-30,90],[-11,-50,20],[11,-50,-20]],LAND=[[-62,10,78],[-30,16,-64],[16,12,102],[62,8,-50],[-90,20,18],[16,58,96],[72,62,-28]];
 const house=()=>`<div class="house" aria-hidden="true">${HC.map(([x,y],i)=>{const s='HSCD'[i%4],L=LAND[i];return `<i class="${i%3?'bk':rc(s)}" style="left:${x-14}px;top:${y+20}px;transform:translate(${L[0]}px,${L[1]}px) rotate(${L[2]}deg)">${i%3?'':sy(s)}</i>`}).join('')}</div>`;
 function endScreen(o){ // tone: win, lose or flat. s2 = how it happened, s3 = what it does to the score, rest = everyone
-  const k=[V.startedAt,V.r,V.phase,V.seat,o.key||''].join(),T=[2300].concat(o.s2?2200:0,o.s3?2200:0);
+  const k=[V.startedAt,V.r,V.phase,V.seat,o.key||''].join(),T=[2300].concat(o.s2?2200:0,o.s3?2200:0),P=o.pre?2900:0;
   if(endAt.k!==k)Object.assign(endAt,{k,t:Date.now(),off:reduce()||!Element.prototype.animate});
-  endAt.T=T;endAt.len=T.reduce((a,b)=>a+b);const left=endAt.t+endAt.len-Date.now(),busy=!endAt.off&&left>0;
+  endAt.T=T;endAt.P=P;endAt.len=P+T.reduce((a,b)=>a+b);const left=endAt.t+endAt.len-Date.now(),busy=!endAt.off&&left>0;
   clearTimeout(endT);if(busy)endT=setTimeout(()=>{if(mode==='game'&&V)document.querySelector('.skp')?.remove()},left+60);
-  const size=Math.min(SH()<700?58:72,(SW()-50)/(o.word.length*.62)),wd=`<div class="wrd ${o.tone} in">${o.tone==='lose'?house():''}<div class="wd" style="font-size:${size.toFixed(0)}px">${esc(o.word)}</div>${o.tone==='win'?'<div class="crown"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#aK"/></svg></div>':''}</div>`;
+  const size=Math.min(SH()<700?58:72,(SW()-50)/(o.word.length*.67)),wd=`<div class="wrd ${o.tone} in">${o.tone==='lose'?house():''}<div class="wd" style="font-size:${size.toFixed(0)}px">${esc(o.word)}</div>${o.tone==='win'?'<div class="crown"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#aK"/></svg></div>':''}</div>`;
   const g=(n,h)=>h?`<div class="grp" data-st="${n}"><div class="in">${h}</div></div>`:'';
-  return `${gsOpen('end')}${hdrHTML(o.t,o.v,o.l)}<div class="e-b" id="endb">${g(0,wd)}${g(1,o.s2)}${g(2,o.s3)}<div data-st="9">${o.rest||''}</div>${o.tone==='win'&&busy?`<div class="pets" aria-hidden="true">${Array.from({length:34},(_,i)=>`<img alt="" src="art/petal${i%8+1}.webp">`).join('')}</div>`:''}</div>
+  return `${gsOpen('end')}${hdrHTML(o.t,o.v,o.l)}<div class="e-b" id="endb">${g(0,wd)}${g(1,o.s2)}${g(2,o.s3)}<div data-st="9">${o.rest||''}</div>${busy&&o.pre?`<div class="mst" id="mst">${o.pre}</div>`:''}${o.tone==='win'&&busy?`<div class="pets" aria-hidden="true">${Array.from({length:34},(_,i)=>`<img alt="" src="art/petal${i%8+1}.webp">`).join('')}</div>`:''}</div>
   <div class="g-m" data-st="9">${o.foot}</div><div class="g-b" data-st="9">${o.btns}</div>${busy?'<button class="skp" data-a="skipend">Tap to skip</button>':''}${gameTop()}</div>`}
-function animateEnd(){const box=document.getElementById('endb');if(!box||endAt.off)return;const now=Date.now()-endAt.t,END=endAt.len,D=END+450,[T0,T1,T2]=endAt.T;if(now>D+1500)return;
+function animateEnd(){const box=document.getElementById('endb');if(!box||endAt.off)return;const P=endAt.P||0,now=Date.now()-endAt.t-P,END=endAt.len-P,D=END+450,[T0,T1,T2]=endAt.T;if(now>D+1500)return;
   const A=(el,kf,o)=>{if(!el)return;const a=el.animate(kf,{fill:'backwards',easing:'ease-out',...o});a.currentTime=now};
   const TL=(el,pts)=>A(el,pts.map(([t,p,e])=>({offset:Math.min(1,Math.max(0,t/D)),easing:e||'ease-out',...p})),{duration:D,easing:'linear'});
   const R=box.getBoundingClientRect(),W=R.width,mid=R.top+R.height*.44,foc=(el,mx)=>{const r=el.getBoundingClientRect(),i=el.firstElementChild.getBoundingClientRect(),s=Math.max(1,Math.min(mx,(W-24)/Math.max(1,i.width)));return `translateY(${(mid-(r.top+r.height/2)).toFixed(0)}px) scale(${s.toFixed(2)})`};
@@ -1732,6 +1736,13 @@ function animateEnd(){const box=document.getElementById('endb');if(!box||endAt.o
     TL(el,[[0,hid],[s,hid],[s+300,{opacity:1,transform:f}],[e-(last?0:150),{opacity:1,transform:f},mv]].concat(last?[[D,{opacity:1,transform:'none'}]]:[[e+50,{opacity:0,transform:f}],[e+60,{opacity:0,transform:'none'}],[END+50,{opacity:0,transform:'none'}],[D,{opacity:1,transform:'none'}]]))};
   stage(g1,s1,1.25);stage(g2,s2,1.5);
   document.querySelectorAll('.end [data-st="9"]').forEach(el=>A(el,[{opacity:0},{opacity:1}],{delay:END,duration:400}));
+  const ms=q('#mst');if(ms&&now<0){const B=(e,kf,o)=>{const l=ms.querySelectorAll(e);l.forEach((el,i)=>{const a=el.animate(typeof kf==='function'?kf(i):kf,{fill:'backwards',easing:'ease-out',...o,delay:(o.delay||0)+i*(o.gap||0)});a.currentTime=now+P})};
+    const a=ms.animate([{opacity:1},{opacity:1,offset:.93},{opacity:0}],{duration:P});a.currentTime=now+P;
+    B('.mc',[{transform:'translateY(-520px) rotate(-200deg) scale(1.5)'},{transform:'scale(1.9) rotate(8deg)',offset:.6},{transform:'scale(.93) rotate(-5deg)',offset:.8},{transform:'rotate(-4deg)'}],{duration:850,easing:'cubic-bezier(.4,0,.7,1)'});
+    B('.mr',[{transform:'scale(.3)',opacity:0},{transform:'scale(.5)',opacity:.9,offset:.02},{transform:'scale(2.6)',opacity:0}],{delay:660,gap:170,duration:900});
+    B('.ms i',i=>{const g=i*Math.PI/6+.2,d=150+(i%3)*26;return [{transform:'translate(0,0) scale(.3)',opacity:0},{opacity:1,offset:.05},{transform:`translate(${Math.cos(g)*d}px,${Math.sin(g)*d}px) rotate(${i*50}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(g)*d*1.15}px,${Math.sin(g)*d*1.15+40}px) rotate(${i*70}deg)`,opacity:0}]},{delay:680,duration:1500,easing:'cubic-bezier(.1,.8,.3,1)'});
+    B('.mx',[{transform:'scale(4) rotate(30deg)',opacity:0},{transform:'scale(.85) rotate(6deg)',opacity:1,offset:.6},{transform:'scale(1.12) rotate(12deg)',offset:.8},{transform:'rotate(10deg)'}],{delay:1150,duration:520,easing:'ease-in'});
+    B('.mt',[{transform:'translateY(16px)',opacity:0},{transform:'none',opacity:1}],{delay:1450,duration:350})}
   const win=q('.wrd.win'),lose=q('.wrd.lose');
   if(win){A(q('.wd'),[{transform:'scale(.2) rotate(-8deg)',opacity:0},{transform:'scale(1.16) rotate(2deg)',opacity:1,offset:.55},{transform:'none'}],{duration:800,easing:'cubic-bezier(.2,1.1,.3,1)'});
     A(q('.crown'),[{transform:'translateY(-460px) rotate(26deg)'},{transform:'translateY(0) rotate(-7deg)',offset:.62},{transform:'translateY(-18px) rotate(-12deg)',offset:.78},{transform:'rotate(-4deg)'}],{delay:450,duration:750,easing:'cubic-bezier(.4,0,.6,1)'});
@@ -1744,7 +1755,7 @@ function animateEnd(){const box=document.getElementById('endb');if(!box||endAt.o
   box.querySelectorAll('.new6').forEach(el=>A(el,[{transform:'perspective(600px) rotateY(-180deg)',opacity:0},{transform:'perspective(600px) rotateY(0)',opacity:1}],{delay:s2+650,duration:600}));
   box.querySelectorAll('.bigp i,.hands2>div,.cds .card').forEach(el=>{if(!g1||!g1.contains(el))return;const j=[...el.parentNode.children].indexOf(el);A(el,[{scale:0,opacity:0},{scale:1.15,opacity:1,offset:.7},{scale:1}],{delay:s1+300+Math.min(j*110,1100),duration:320})});
   const num=(x,f)=>f==='cash'?cash(x):x<0?'−'+-x:f==='sg'&&x>0?'+'+x:String(x);
-  box.querySelectorAll('[data-cnt]').forEach(el=>{const to=+el.dataset.cnt,fr=+el.dataset.from||0,f=el.dataset.f,st=(el.closest('[data-st="1"]')?s1+450:s2+900),du=el.closest('[data-st="1"]')?1100:700,t0=endAt.t;
+  box.querySelectorAll('[data-cnt]').forEach(el=>{const to=+el.dataset.cnt,fr=+el.dataset.from||0,f=el.dataset.f,st=(el.closest('[data-st="1"]')?s1+450:s2+900),du=el.closest('[data-st="1"]')?1100:700,t0=endAt.t+P;
     const go=()=>{if(!el.isConnected)return;const p=endAt.off?1:Math.max(0,Math.min(1,(Date.now()-t0-st)/du));el.textContent=num(Math.round(fr+(to-fr)*p),f);if(p<1)requestAnimationFrame(go)};go()});
   box.querySelectorAll('[data-fill]').forEach(el=>A(el,[{width:0},{}],{delay:s1+450,duration:1100,easing:'linear'}));
   box.querySelectorAll('[data-slide]').forEach(el=>A(el,[{left:0},{}],{delay:s1+450,duration:1100,easing:'linear'}));
@@ -1877,7 +1888,7 @@ function game7HTML(){
   const P=V.players,my=V.seat,n=V.n,mine=V.turn===my&&V.phase==='play',e=V.end,low=Math.min(...P.map(p=>p.total)),lead=P.findIndex(p=>p.total===low),g=geo(),rows=n>7?2:1,avh=rows>1||g.T<300?32:42;
   const sh=rows*(avh+(g.T<300?34:40))+10,w=Math.floor(Math.min(74,(g.T-sh-8)/2.95,(g.W-40-42)/4));
   const seats=P.map((_,k)=>{const i=(my+k)%n,p=P[i];return `<div class="seat ${i===my?'me':''} ${i===V.turn?'turn':''} ${p.connected?'':'off'}" data-seat="${i}">${avS(i)}${i===my?'':`<span class="snm">${esc(p.name)}</span>`}<span class="bd ${p.passed?'over':''}" aria-label="${p.count} cards left${p.passed?', passed':''}">${p.passed?'Pass ':''}${p.count}</span></div>`}).join('');
-  const l=V.last,say=V.phase==='trickEnd'?`${whoV(V.winner)} ${V.winner===my?'are':'is'} out!`:!l?'7♥\uFE0E starts':`${whoV(l.seat)} ${l.pass?'passed':'played '+cname(l.card)}`;
+  const l=V.last,say=V.phase==='trickEnd'?`${whoV(V.winner)} ${V.winner===my?'are':'is'} out${l&&l.card&&l.card.slice(1)==='7'?' on a 7':''}!`:!l?'7♥\uFE0E starts':`${whoV(l.seat)} ${l.pass?'passed':'played '+cname(l.card)}`;
   const s1=canSel()?sel:null,gap=Math.round(w*.74),pile=s=>{const b=V.board[s],sr=s1&&s1[0]===s?+s1.slice(1):0,hi=sr>7?sr:b&&b[1]>7?b[1]:8,lo=sr&&sr<7?sr:b&&b[0]<7?b[0]:6;
     const pc=(r,k)=>{const on=b&&r>=b[0]&&r<=b[1],to=s1===s+r,st=`top:${k*gap}px;z-index:${k+1}`;return on||to?cardHTML(s+r,to?'to':'',`${on?`data-pc="${s+r}"`:''} style="${st}"`,true):`<div class="gh" style="${st}">${b||r===7?RN(r):''}${sy(s)}</div>`};
     return `<div class="pile" role="img" aria-label="${SNAME[s]}: ${b?RN(b[0])+' to '+RN(b[1]):'not started'}">${pc(hi,0)}${pc(7,1)}${pc(lo,2)}</div>`};
@@ -1887,10 +1898,11 @@ function game7HTML(){
     msg:V.phase==='trickEnd'?'Round over':mine&&V.mustPass?'Nothing fits':turnMsg(),info:say,hand:handBox(handParts(mine)),btns:!mine?'':V.mustPass?Bt('Pass','data-a="pass"','m'):playBt()});
 }
 function end7HTML(){
-  const h=V.history[V.history.length-1],P=V.players,my=V.seat,over=V.phase==='over',e=V.end,order=P.map((p,i)=>i).sort((a,b)=>P[a].total-P[b].total),low=P[order[0]].total,top=order.filter(i=>P[i].total===low);
+  const h=V.history[V.history.length-1],P=V.players,my=V.seat,over=V.phase==='over',e=V.end,order=P.map((p,i)=>i).sort((a,b)=>P[a].total-P[b].total),low=P[order[0]].total,top=order.filter(i=>P[i].total===low),x2=h.dbl;
   const w=over?top.includes(my):h.winner===my,word=over?top.length>1?w?'You share it':'A tie':w?'You win!':P[top[0]].name+' wins':w?'Won':P[h.winner].name+' won',L=h.left[my],nd=(V.dealer+1)%V.n;
   return endScreen({t:'Sevens',v:over?'Game over':roundV(e.end==='score'?0:e.rounds),l:over?V.history.length+' rounds':'Round',tone:w?'win':'flat',word,s2:L.length?cds(L):tick(),
-    s3:d3('',h.pts[my]?'+'+h.pts[my]:'0',h.pts[my]?'dn':'up',P[my].total-h.pts[my],P[my].total),rest:prs(order.map(i=>prow(i,h.left[i].length?h.left[i].length>5?`<span class="why">${h.left[i].length} cards left</span>`:cds(h.left[i]):tick('sm'),h.pts[i]?'+'+h.pts[i]:'0',h.pts[i]?'dn':'up',P[i].total)),`<span>Lowest ${over?'wins':'leads'}</span><span style="margin-left:auto">${e.end!=='rounds'?'Ends at '+e.target:''}</span>`),
+    pre:x2?`<div class="mw">${[0,1].map(()=>'<span class="mr"></span>').join('')}<div class="ms">${Array.from({length:12},(_,i)=>`<i class="${rc('SHCD'[i%4])}">${sy('SHCD'[i%4])}</i>`).join('')}</div><div class="mc">${cardHTML(x2)}</div><b class="mx">×2</b></div><p class="mt">Out on a 7!<small>Double points for everyone</small></p>`:'',
+    s3:d3(x2&&h.pts[my]?`<span class="x2s">${h.pts[my]/2}<b>×2</b></span>`:'',h.pts[my]?'+'+h.pts[my]:'0',h.pts[my]?'dn':'up',P[my].total-h.pts[my],P[my].total),rest:prs(order.map(i=>prow(i,h.left[i].length?h.left[i].length>5?`<span class="why">${h.left[i].length} cards left</span>`:cds(h.left[i]):tick('sm'),h.pts[i]?'+'+h.pts[i]:'0',h.pts[i]?'dn':'up',P[i].total)),`<span>Lowest ${over?'wins':'leads'}</span><span style="margin-left:auto;display:flex;align-items:center;gap:8px">${e.end!=='rounds'?'Ends at '+e.target:''}${x2?`<b class="x2b">Out on ${cname(x2)} ×2</b>`:''}</span>`),
     ...feet(over)});
 }
 /* ---------- 28 ---------- */
@@ -2110,8 +2122,8 @@ function phraseModal(){return `<div class="modal" data-a="closephr"><div class="
   ${phraseGroups().map(([t,l])=>`<h3>${esc(t)}</h3><div class="pl">${l.map(x=>`<button data-a="react" data-e="${esc(x)}">${esc(x)}</button>`).join('')}</div>`).join('')}</div></div>`}
 function sheetModal(){
   const P=V.players;if(isL(V))return sheetL();if(isN(V))return V.game==='ks'?sheetK():sheet325();if(V.game==='teenpatti')return tpSheet();
-  if(V.game==='sevens')return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Score sheet</h2><button class="btn ghost small" data-a="closesheet">Close</button></div><p class="mute" style="margin:0">Penalty points. Lowest total wins.</p>
-  <div class="scroll"><table><thead><tr><th>Rnd</th>${P.map((p,i)=>`<th>${esc(i===V.seat?'You':p.name)}</th>`).join('')}</tr></thead><tbody>${V.history.map((h,r)=>`<tr><td>${r+1}</td>${h.pts.map(x=>`<td>${x?x:'<b class="plus">0</b>'}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${P.length+1}" class="mute">No rounds finished yet</td></tr>`}</tbody><tfoot><tr><td><b>Total</b></td>${P.map(p=>`<td><b>${p.total}</b></td>`).join('')}</tr></tfoot></table></div></div></div>`;
+  if(V.game==='sevens')return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Score sheet</h2><button class="btn ghost small" data-a="closesheet">Close</button></div><p class="mute" style="margin:0">Penalty points. Lowest total wins.${V.history.some(h=>h.dbl)?' ×2 means someone went out on a 7.':''}</p>
+  <div class="scroll"><table><thead><tr><th>Rnd</th>${P.map((p,i)=>`<th>${esc(i===V.seat?'You':p.name)}</th>`).join('')}</tr></thead><tbody>${V.history.map((h,r)=>`<tr><td>${r+1}${h.dbl?' <b class="x2b">×2</b>':''}</td>${h.pts.map(x=>`<td>${x?x:'<b class="plus">0</b>'}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${P.length+1}" class="mute">No rounds finished yet</td></tr>`}</tbody><tfoot><tr><td><b>Total</b></td>${P.map(p=>`<td><b>${p.total}</b></td>`).join('')}</tr></tfoot></table></div></div></div>`;
   if(is8(V))return sheet28();
   if(V.game==='court'){const u=V.seat%2,T=[u,1-u];return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Score sheet</h2><button class="btn ghost small" data-a="closesheet">Close</button></div><p class="mute" style="margin:0">1 point for a round, 2 for a court. ★ marks a court.</p>
   <div class="scroll"><table><thead><tr><th>Rnd</th><th>Called</th><th>Tricks</th>${T.map(t=>`<th style="white-space:normal">${pairName(t).map(esc).join(' &amp; ')}</th>`).join('')}</tr></thead><tbody>${V.history.map((h,r)=>`<tr><td>${r+1}</td><td>${esc(h.caller===V.seat?'You':P[h.caller].name)} ${SYM[h.trump]}</td><td>${h.won[u]}–${h.won[1-u]}</td>${T.map(t=>`<td>${h.pts[t]?`<b class="plus">${h.pts[t]}${h.court?' ★':''}</b>`:'0'}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="5" class="mute">No rounds finished yet</td></tr>'}</tbody><tfoot><tr><td><b>Total</b></td><td></td><td></td>${T.map(t=>`<td><b>${V.totals[t]}</b></td>`).join('')}</tr></tfoot></table></div></div></div>`}
@@ -2142,6 +2154,7 @@ const GUIDE7=[
  ['2. Your turn',()=>`<div class="gcs">${gCard('S10','On table')}<span style="width:14px"></span>${gCard('S11','OK')}${gCard('D7','OK')}${gCard('S13','No','dim')}</div><p class="gl">The K♠ has to wait for the Q♠</p>`,['Play <b>one card</b>: a 7 to start a suit, or the next card up or down in a suit already on the table.','Aces are low, so each suit runs from A up to K.']],
  ['3. Passing',()=>`<span class="bd over" style="font-size:18px;padding:6px 16px">Pass · 6</span><p class="gl">Passed on their last turn, 6 cards left</p>`,['If nothing in your hand fits, you <b>pass</b>.','If you can play, you <b>must</b> play. You can\'t choose to pass.']],
  ['4. Score',()=>`<div class="gcs">${gCard('S1','1')}${gCard('D5','5')}${gCard('C11','11')}${gCard('H13','13')}</div><p class="gl">1 + 5 + 11 + 13 = 30 penalty points</p>`,['The round stops as soon as someone runs out. Cards left in your hand count at <b>face value</b>: A is 1, J 11, Q 12, K 13.','The game ends after a set number of rounds, when someone reaches the score limit, or whichever comes first. The host picks.']],
+ ['5. Out on a 7',()=>`<div class="gcs">${gCard('S7','Last card','win')}<b class="x2b" style="font-size:26px;padding:6px 14px">×2</b></div>`,['If the card that ends the round is a <b>7 of any suit</b>, everyone\'s penalty points for that round are <b>doubled</b>.','It\'s rare, so it gets its own moment on screen.']],
  ['Using the screen',()=>`<div class="gcs">${gCard('S6','Fits','win')}${gCard('H13','Doesn\'t','dim')}</div>`,['Cards you can play get a <b>bright edge</b> on your turn. Tap one to see where it goes, then tap the big button.','The number under each name is how many cards they have left. <b>D</b> marks the dealer. Your score is top left, the lowest score is top right.','The top right has <b>chat</b>, this guide and the <b>menu</b>. The menu changes the table, the cards and their size, on your phone only.']]
 ];
 const GUIDET=[
