@@ -49,18 +49,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 .sw{width:34px;height:34px;border-radius:50%;flex:none;border:3px solid}
 /* game */
 .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 2px}
-.btot{flex:none;min-width:62px;background:var(--acc);color:var(--accInk);border-radius:12px;padding:5px 10px 6px;text-align:center}
-.btot small{display:block;font-size:11px;font-weight:800;line-height:1.1}
-.btot b{font-size:23px;font-weight:800;line-height:1;white-space:nowrap}.btot i{font-style:normal;font-size:16px}
-.prog{display:flex;gap:2px;margin-top:5px;max-width:170px}
-.prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
-.prog i.d{background:var(--acc)}.prog i.c{background:#fff}
-.trump{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.22);border-radius:99px;padding:4px 12px 4px 4px;font-size:13px;font-weight:700}
-.trump b{width:30px;height:30px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:19px;color:var(--cardInk)}
-.trump b.r{color:var(--red)}
+.rdl{flex:1}.rdl b{display:block;font:700 21px/1.15 var(--title)}.rdl small{font-size:13px;opacity:.85}
+.ob{position:absolute;bottom:4px;width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;line-height:1.1;z-index:2}.ob.tr{left:6px}.ob.bt{right:6px}
+.tcd{width:40px;height:54px;border-radius:7px;background:#fff;color:#14201b;display:grid;place-items:center;font-size:33px;line-height:1;box-shadow:0 3px 8px rgba(0,0,0,.35)}.tcd.r{color:#c8202f}
+.chip{width:56px;height:56px;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center;font-size:20px;font-weight:800;border:4px dashed rgba(255,255,255,.75);box-shadow:0 3px 8px rgba(0,0,0,.35);white-space:nowrap}.chip i{font-style:normal;font-size:14px;opacity:.8}
+.many .ob{width:46px;gap:3px;font-size:11px;bottom:2px}.many .ob.tr{left:0}.many .ob.bt{right:0}.many .tcd{width:31px;height:40px;font-size:25px;border-radius:6px}.many .chip{width:44px;height:44px;font-size:15px;border-width:3px}.many .chip i{font-size:11px}
+@media (max-height:740px){.ob{width:46px;gap:3px;font-size:11px;bottom:2px}.ob.tr{left:0}.ob.bt{right:0}.tcd{width:31px;height:40px;font-size:25px;border-radius:6px}.chip{width:44px;height:44px;font-size:15px;border-width:3px}.chip i{font-size:11px}}
 .iconbtn{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;display:grid;place-items:center;font-size:20px;color:#fff}
 .table{position:relative;flex:1;min-height:300px;margin:2px 6px}
-.table.short{min-height:236px}
+.table.short{min-height:262px}
 .felt{position:absolute;left:12%;right:12%;top:13%;bottom:15%;border-radius:50%;background:var(--felt);border:var(--rimW) solid var(--rim)}
 .seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;width:88px;text-align:center;z-index:2}
 .av{width:48px;height:48px;border-radius:50%;background:var(--seat);color:var(--seatInk);display:grid;place-items:center;font-weight:800;font-size:15px;position:relative;border:3px solid transparent}
@@ -452,7 +449,7 @@ const RN=r=>({1:'A',11:'J',12:'Q',13:'K',14:'A'}[r]||String(r));
 const cardHTML=(c,extra='',attrs='')=>{const s=c[0],r=+c.slice(1);const tag=attrs?'button':'div';return `<${tag} class="card ${RED[s]?'r':''} ${extra}" ${attrs} aria-label="${RN(r)} of ${SNAME[s]}"><span class="ix"><span>${RN(r)}</span><i>${SYM[s]}</i></span><span class="s">${SYM[s]}</span></${tag}>`};
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const me=LS.get('jl-me')||{cid:'c'+Math.random().toString(36).slice(2,10),name:''};LS.set('jl-me',me);
-const prefs=Object.assign({sound:false,buzz:true,size:'m',bidtot:true},LS.get('jl-prefs')||{});
+const prefs=Object.assign({sound:false,buzz:true,size:'m'},LS.get('jl-prefs')||{});
 const newCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
 const REACTS=['😂','👏','😱','🔥','🙈','😤'];
 const PHRASE_GROUPS=[['Banter and praise',['Shabash! 👏','Well played','Nice bid','Lucky! 🍀','Oof 😬','Sorry! 🙈','Saw that coming']],
@@ -624,7 +621,7 @@ function setV(v){
 }
 
 /* ---------- geometry ---------- */
-function seatPos(i){const n=V.n,k=(i-V.seat+n)%n,a=Math.PI/2+k*2*Math.PI/n;return {x:50+40*Math.cos(a),y:50+38*Math.sin(a),a}}
+function seatPos(i){const n=V.n,k=(i-V.seat+n)%n,a=Math.PI/2+k*2*Math.PI/n;return {x:50+40*Math.cos(a),y:50+(k&&Math.sin(a)>0?28:38)*Math.sin(a),a}}
 function cardPos(i){const p=seatPos(i);return {x:50+20*Math.cos(p.a),y:50+15*Math.sin(p.a)}}
 const initials=n=>{const w=String(n).trim().split(/\s+/);return (w.length>1?w[0][0]+w[1][0]:String(n).slice(0,2)).toUpperCase()};
 
@@ -764,12 +761,11 @@ function gameHTML(){
   if(demo&&(V.phase==='bid'||V.phase==='play'))top=`<div class="banner warn">Demo · now playing as ${esc(P[my].cid===me.cid?'you ('+P[my].name+')':P[my].name)}</div>`;
   else if(nudgedMsg)top=`<div class="banner warn">${esc(nudgedMsg)}</div>`;
   else if(off||idle)top=`<div class="banner warn" id="slow"><span>${esc(P[V.turn].name)} ${off?'has dropped out':'is taking a while'}</span>${!off?'<button data-a="nudge">Nudge</button>':''}${G&&(off||Date.now()-turnSince>60000)?`<button data-a="autoplay">Play for ${esc(P[V.turn].name)}</button>`:''}</div>`;
-  const prog=V.rounds.map((c,i)=>`<i class="${i<V.r?'d':i===V.r?'c':''}"></i>`).join('');
   const seats=P.map((p,i)=>{const s=seatPos(i);return `<div class="seat ${i===my?'me':''} ${i===V.turn&&V.phase!=='trickEnd'?'turn':''} ${p.connected?'':'off'}" data-seat="${i}" style="left:${s.x}%;top:${s.y}%"><div class="av">${i===my?'You':p.bot?'🤖':esc(initials(p.name))}${i===V.dealer?'<span class="dl">D</span>':''}</div>${i===my?'':`<span class="snm">${esc(p.name)}</span>`}${badge(i)}</div>`}).join('');
   const t=V.phase==='trickEnd'&&V.lastTrick?V.lastTrick.trick:V.trick,w=V.phase==='trickEnd'&&V.lastTrick?V.lastTrick.winner:-1;
   const tcs=t.map(x=>{const c=cardPos(x.seat);return `<div class="tc ${x.seat===w?'win':''}" data-tc="${x.card}" data-from="${x.seat}" style="left:${c.x}%;top:${c.y}%">${cardHTML(x.card)}</div>`}).join('');
   let center='';const bidTot=P.reduce((a,p)=>a+(p.bid||0),0);
-  if(V.phase==='bid'){const sum=P.reduce((a,p)=>a+(p.bid||0),0);center=`<div class="big">${sum} <span style="font-size:18px;opacity:.8">of ${V.cards}</span></div><p class="cap">bids so far</p>`}
+  if(V.phase==='bid')center=`<p class="cap" style="font-size:13px">${V.turn===my?'Your bid':esc(turnName)+' to bid'}</p>`;
   else if(V.phase==='trickEnd')center=`<div class="wintxt">${w===my?'You win':esc(P[w].name)+' wins'}<br>the trick</div>`;
   else if(!t.length)center=`<p class="cap" style="font-size:13px">${V.turn===my?'You lead':esc(turnName)+' leads'}</p>`;
   const myTurn=V.turn===my&&(V.phase==='bid'||V.phase==='play');
@@ -781,9 +777,9 @@ function gameHTML(){
   else{const line=V.phase==='play'&&myTurn?'Your turn':V.phase==='trickEnd'?'':V.phase==='bid'?esc(turnName)+' is bidding…':esc(turnName)+' to play…';
     const mine=P[my];panelTop=`<div class="pline"><b>${line}</b>${V.phase!=='bid'||mine.bid!==null?`<span class="mute">You: ${mine.won} won${mine.bid!==null?' of '+mine.bid+' bid':''}</span>`:''}</div>`}
   const {hand,Z,ix,ixp,rowsN}=handParts(myTurn&&V.phase==='play');
-  return `${top}<div class="bar"><div class="row" style="flex:1">${prefs.bidtot?`<div class="btot" role="status" aria-label="Total bids ${bidTot} of ${V.cards}"><small>Bids</small><b>${bidTot}<i>/${V.cards}</i></b></div>`:''}<div style="flex:1"><p class="cap" style="font-size:13px;line-height:1.25">Round ${V.r+1} of ${V.rounds.length} <span style="white-space:nowrap">· ${V.cards} card${V.cards>1?'s':''}</span></p><div class="prog">${prog}</div></div></div>
-    <div class="row"><div class="trump"><b class="${RED[V.trump]?'r':''}">${SYM[V.trump]}</b>Trump</div><button class="iconbtn" data-a="menu" aria-label="Menu">≡</button></div></div>
-  <div class="table ${rowsN>1&&V.phase==='bid'&&myTurn?'short':''} ${prefs.size==='l'?'bigc':''}" id="table"><div class="felt"></div>${seats}<div class="center">${center}</div>${tcs}${reactBubbles()}</div>
+  return `${top}<div class="bar"><div class="rdl"><b>Round ${V.r+1}/${V.rounds.length}</b><small>${52-V.cards*V.n} cards unused</small></div><button class="iconbtn" data-a="menu" aria-label="Menu">≡</button></div>
+  <div class="table ${V.n>6?'many':''} ${rowsN>1&&V.phase==='bid'&&myTurn?'short':''} ${prefs.size==='l'?'bigc':''}" id="table"><div class="felt"></div>${seats}<div class="center">${center}</div>
+    <div class="ob tr" role="img" aria-label="Trump is ${SNAME[V.trump]}"><span class="tcd ${RED[V.trump]?'r':''}">${SYM[V.trump]}</span>Trump</div><div class="ob bt" role="img" aria-label="Total bids ${bidTot} of ${V.cards} cards"><span class="chip"><span>${bidTot}<i>/${V.cards}</i></span></span>Bids</div>${tcs}${reactBubbles()}</div>
   <div class="panel">${panelTop}
     <div class="hand" id="hand" style="--ix:${ix}px;--ixp:${ixp}px;--cw:${Z.w}px;--ch:${Z.h}px;--pip:${Z.pip}px;--lap:${Math.round(ix*2.15+14-Z.h)}px">${hand||'<p class="mute">No cards left</p>'}</div>
     ${rowsN>1&&V.phase==='bid'&&myTurn?'':reactsHTML()}</div>`;
@@ -833,11 +829,11 @@ const GUIDE=[
  ['2. Play a card',()=>`<div class="gcs">${gCard('H9','Led')}<span style="width:14px"></span>${gCard('H13','OK')}${gCard('H3','OK')}${gCard('S14','No','dim')}</div><p class="gl">Hearts were led, so you must play a heart</p>`,
   ['The player after the dealer leads first. After that, whoever wins a trick leads the next one.','You must play the <b>same suit</b> as the first card if you have it. If you don\'t, play anything.']],
  ['3. Who wins the trick',()=>`<div class="gcs">${gCard('H9','Led')}${gCard('H13','&nbsp;')}${gCard('S2','Wins','win')}${gCard('C14','&nbsp;')}</div><p class="gl">Trump is ♠, so even the 2♠ beats the K♥ and A♣</p>`,
-  ['The <b>highest trump</b> wins. The trump suit is shown at the top of the screen and changes every round.','If nobody played a trump, the highest card of the suit that was led wins.','Aces are high.']],
+  ['The <b>highest trump</b> wins. The trump suit is shown on the small card beside your seat and changes every round.','If nobody played a trump, the highest card of the suit that was led wins.','Aces are high.']],
  ['4. Score',()=>`<div class="gsc"><small>Bid</small><small>Won</small><small>Points</small><span>2</span><span>2</span><span class="plus">22</span><span>0</span><span>0</span><span class="plus">10</span><span>2</span><span>3</span><span class="no">0</span><span>2</span><span>1</span><span class="no">0</span></div>`,
   ['Win exactly what you bid: <b>11 points for each trick</b>. Bid 0 and win none: <b>10 points</b>.','One too many or one too few scores 0.','The highest total after the last round wins.']],
- ['Using the screen',()=>`<div class="row" style="gap:18px"><div class="btot"><small>Bids</small><b>4<i>/6</i></b></div><span class="bd ok" style="font-size:16px;padding:4px 12px">1/1 ✓</span><span class="bd" style="font-size:16px;padding:4px 12px">0/2</span></div><p class="gl">Total bids / cards · tricks won / tricks bid</p>`,
-  ['<b>Tap</b> a card to lift it, then tap again to play it. Or drag it up.','Greyed-out cards can\'t be played on this trick.','Under each name: tricks won / tricks bid. <b>D</b> marks the dealer.','Tap <b>≡</b> for card size, the score sheet and this guide.']]
+ ['Using the screen',()=>`<div class="row" style="gap:18px"><span class="chip"><span>4<i>/6</i></span></span><span class="bd ok" style="font-size:16px;padding:4px 12px">1/1 ✓</span><span class="bd" style="font-size:16px;padding:4px 12px">0/2</span></div><p class="gl">Total bids / cards · tricks won / tricks bid</p>`,
+  ['<b>Tap</b> a card to lift it, then tap again to play it. Or drag it up.','Greyed-out cards can\'t be played on this trick.','The gold chip shows everyone\'s bids added up / cards each. Top left: the round, and how many cards are not in play.','Under each name: tricks won / tricks bid. <b>D</b> marks the dealer.','Tap <b>≡</b> for card size, the score sheet and this guide.']]
 ];
 const g7=(t,a)=>`<div style="display:grid;gap:5px">${a.map(([s,lo,hi])=>`<div style="display:flex;gap:4px;align-items:center"><span style="width:22px;font-size:20px;color:${RED[s]?'#ff9aa4':'#fff'}">${SYM[s]}</span><span class="minis" style="margin:0">${Array.from({length:hi-lo+1},(_,i)=>`<span class="${RED[s]?'r':''}">${RN(lo+i)}</span>`).join('')||'<small>not started</small>'}</span></div>`).join('')}</div><p class="gl">${t}</p>`;
 const GUIDE7=[
@@ -868,7 +864,7 @@ function menuModal(){
   <button data-a="sheet"><span>Score sheet</span><span>›</span></button>
   <button data-a="guide"><span>How to play</span><span>›</span></button>
   <div><p style="font-weight:700;margin:6px 0 8px">Card size <span class="mute" style="font-weight:400">· only on this phone</span></p><div class="szs" role="radiogroup" aria-label="Card size">${Object.entries(SIZES).map(([k,z])=>`<button data-a="size" data-k="${k}" role="radio" aria-checked="${prefs.size===k}" class="${prefs.size===k?'on':''}"><span class="card" style="width:${z.w*.7}px;height:${z.h*.7}px;font-size:${z.ix*.75}px"><span class="ix"><span>A</span><i>♠</i></span></span><span>${z.n}</span></button>`).join('')}</div></div>
-  ${V.game==='sevens'?'':tog('bidtot','Show total bids')}${tog('buzz','Buzz on my turn')}${tog('sound','Sounds')}
+  ${tog('buzz','Buzz on my turn')}${tog('sound','Sounds')}
   ${G?'<button data-a="newgame"><span>New game</span><span>›</span></button>':''}
   <button data-a="leave"><span>Leave table</span><span>›</span></button></div></div>`;
 }
