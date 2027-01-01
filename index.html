@@ -182,6 +182,34 @@ th:first-child,td:first-child{text-align:left}
 .minis{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .minis span{background:var(--card);color:var(--cardInk);border-radius:5px;min-width:31px;height:25px;padding:0 4px;display:grid;place-items:center;font-size:14px;font-weight:800}.minis span.r{color:var(--red)}
 .pen{background:var(--badBg);color:var(--badInk);border-radius:8px;padding:3px 9px;font-weight:800}.pen.z{background:var(--okBg);color:var(--okInk)}
+/* teen patti */
+.tiles .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;padding:10px 14px}.tile.wide .tpic{height:84px;flex:none;width:128px}.tile.wide .back{width:44px;height:62px}.tile.wide .tx{display:flex;flex-direction:column;gap:4px}
+.back{display:block;border-radius:var(--crad);border:4px solid #fff;background:#8a1520 repeating-linear-gradient(45deg,transparent 0 5px,rgba(242,193,78,.55) 5px 6.5px);box-shadow:inset 0 0 0 1.5px #f2c14e,0 3px 8px rgba(0,0,0,.3)}
+:root[data-theme=night] .back{background-color:#5b2a86}
+.tpic .back:nth-child(1){transform:rotate(-12deg)}.tpic .back:nth-child(2){transform:translateY(-6px);margin:0 -14px}.tpic .back:nth-child(3){transform:rotate(12deg)}
+.hbtn{min-height:42px;padding:0 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;font-size:15px}
+.ttp{min-height:270px}
+.ttp .felt{left:13%;right:13%;top:13%;bottom:7%}
+.ttp .seat{width:96px}.ttp .snm{max-width:96px;font-size:13px}.ttp .stk{font-size:13px;color:var(--soft);line-height:1.2}
+.ttp .seat.out{opacity:.5}.bd.sn{background:var(--okBg);color:var(--okInk)}
+.nl{display:flex;flex-direction:column;align-items:center;max-width:100%}.ttp.many .nl{flex-direction:row;gap:4px;justify-content:center}.ttp.many .snm{max-width:58px}.ttp .center{width:52%}.ttp .big{font-size:42px;color:var(--acc)}
+.ttp.many .av{width:38px;height:38px;font-size:13px}.ttp.many .snm{font-size:12px}.ttp.many .stk{font-size:12px}.ttp.many .center{width:40%}.ttp.many .big{font-size:34px}
+.ptp{gap:12px;padding-top:14px}
+.hl{display:flex;justify-content:space-between;gap:10px;min-height:48px}.hl b{display:block;font-size:18px;line-height:1.25}.hl>:last-child{text-align:right;white-space:nowrap}
+.my3{display:flex;justify-content:center;gap:8px;min-height:var(--mh,112px)}
+.my3 .card,.my3 .back{width:var(--mw,78px);height:var(--mh,112px);font-size:28px;padding:8px 9px}.my3 .card .s{font-size:38px}.my3 .card{border:1px solid rgba(0,0,0,.1)}.my3 .card .ix i{display:none}
+.acts{display:grid;gap:8px;min-height:112px;align-content:start}.acts .btn{font-size:16px;padding:0 6px}.btn.gold{background:var(--acc);color:var(--accInk)}:root[data-theme=night] .btn.gold{background:#f2c14e;color:#3a2a00}.btn.pk{color:var(--red)}:root[data-theme=night] .btn.pk{color:#ff9ab0}
+.peek{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--chip);border-radius:12px;padding:6px 12px;font-size:14px}.peek .minis{margin:0;flex-wrap:nowrap}
+@media (max-height:740px){.my3{--mw:62px;--mh:88px}.my3 .card{font-size:24px;padding:6px 7px}.my3 .card .s{font-size:30px}.ptp{gap:8px;padding-top:10px}.acts .btn{min-height:46px}.acts{min-height:100px}.ttp{min-height:250px}.ttp .nl{flex-direction:row;gap:4px;justify-content:center}.ttp .snm{max-width:58px}.ttp .av{width:40px;height:40px;font-size:13px}}
+.hrk{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;border:2px solid transparent;background:var(--chip)}.hrk.on{border-color:var(--acc);box-shadow:inset 0 0 0 99px rgba(242,193,78,.16)}
+.hrk>div:nth-child(2){flex:1}.hrk small{display:block;font-size:13px;line-height:1.3;color:var(--mute)}.hrk b{font-size:16px}
+.c3{display:flex;gap:4px}.c3 .card{width:36px;height:50px;font-size:15px;padding:4px 5px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.25)}.c3 .card .s{font-size:18px}.c3 .card .ix i{display:none}
+.sh{background:var(--felt);border:3px solid var(--seat);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}.sh.w{border-color:var(--acc)}.sh .row{justify-content:space-between}
+.sh .c3{justify-content:center;gap:8px}.shs.few .c3 .card{width:74px;height:104px;font-size:25px;padding:8px 9px;border-radius:8px}.shs.few .c3 .card .s{font-size:34px}
+.shs{display:grid;gap:10px;padding:0 14px 14px}.shs.lots .sh{flex-direction:row;align-items:center;justify-content:space-between;padding:9px 12px}
+.stks{display:grid;gap:8px 4px;text-align:center}.stks b{display:block;font-size:17px}.stks .mute{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cost{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.cost div{background:var(--chip);border-radius:12px;padding:9px 3px;font-size:13px;line-height:1.3}.cost b{display:block;font-size:17px}
+.up{color:var(--okInk)}.dn2{color:var(--badInk)}:root[data-theme=night] .up{color:#3ee0a1}:root[data-theme=night] .dn2{color:#ff8fa3}
 @media (prefers-reduced-motion:reduce){.seat.turn .av{animation:none}.bub{animation:none}.hand .card{transition:none}}
 </style>
 </head>
@@ -438,6 +466,157 @@ root.SE={MIN,deck,points,endCfg,newGame,startRound,fits,legalCards,mustPass,appl
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 
+<script id="enginet">
+/* ---------- Teen Patti engine (host only). Virtual chips, whole units. Same shape as the other engines. ---------- */
+(function(root){
+const SUITS=['S','H','C','D'],MIN=3,MAX=7;
+const su=c=>c[0],rk=c=>+c.slice(1),shuffle=root.JE.shuffle;
+const deck=()=>SUITS.flatMap(s=>Array.from({length:13},(_,i)=>s+(i+2)));
+const clamp=(v,d,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(+v||d)));
+function norm(c){c=c||{};const boot=clamp(c.boot,2,2,20)&~1;
+  return {cur:['GBP','USD','INR'].includes(c.cur)?c.cur:'GBP',boot,stack:clamp(c.stack,100,Math.max(50,Math.ceil(boot/10)*100),1000),limit:clamp(c.limit,200,Math.max(50,boot*10),2000),rounds:clamp(c.rounds,20,1,50)}}
+/* hand value: higher wins. Sequences rank A-K-Q, then A-2-3, then K-Q-J down */
+const SEQ_ORDER=['14,13,12','14,3,2'].concat(Array.from({length:10},(_,i)=>[13-i,12-i,11-i].join()));
+const CATS=['High card','Pair','Colour','Sequence','Pure sequence','Trail'];
+function rate(h){
+  const r=h.map(rk).sort((a,b)=>b-a),fl=su(h[0])===su(h[1])&&su(h[1])===su(h[2]),q=SEQ_ORDER.indexOf(r.join());
+  let cat,k;
+  if(r[0]===r[2]){cat=5;k=[r[0]]}
+  else if(q>=0){cat=fl?4:3;k=[SEQ_ORDER.length-q]}
+  else if(fl){cat=2;k=r}
+  else if(r[0]===r[1]||r[1]===r[2]){cat=1;k=[r[1],r[0]===r[1]?r[2]:r[0]]}
+  else{cat=0;k=r}
+  return {cat,k,v:cat*1e6+(k[0]||0)*1e4+(k[1]||0)*100+(k[2]||0)};
+}
+const RN=r=>({11:'Jack',12:'Queen',13:'King',14:'Ace'}[r]||String(r)),SH=r=>({11:'J',12:'Q',13:'K',14:'A'}[r]||String(r));
+function handName(h){const {cat,k}=rate(h),r=h.map(rk).sort((a,b)=>b-a),run=(r[0]===14&&r[1]===3?[14,2,3]:r).map(SH).join('-');
+  return cat===5?`Trail of ${RN(k[0])}s`:cat>=3?`${CATS[cat]}, ${run}`:cat===1?`Pair of ${RN(k[0])}s`:`${CATS[cat]}, ${RN(k[0])} high`.replace('High card, ','')}
+function newGame(code,players,firstDealer,rnd=Math.random,cfg={}){
+  const n=players.length,c=norm(cfg.tp);
+  return {game:'teenpatti',code,phase:'lobby',players:players.map(p=>p.bot?{cid:p.cid,name:p.name,bot:p.bot}:{cid:p.cid,name:p.name}),firstDealer:firstDealer||0,cfg:c,autoBuy:!!cfg.autoBuy,
+    r:-1,dealer:-1,hands:{},stacks:Array(n).fill(c.stack),bought:Array(n).fill(c.stack),inn:Array(n).fill(false),dealt:Array(n).fill(false),seen:Array(n).fill(false),put:Array(n).fill(0),did:Array(n).fill(null),
+    pot:0,stake:c.boot,turn:-1,ask:null,ss:null,end:null,history:[],seq:0};
+}
+const autoBuys=(G,i)=>G.autoBuy||!!G.players[i].bot;
+const canDeal=G=>G.players.filter((p,i)=>G.stacks[i]>0||autoBuys(G,i)).length>=2;
+const nextIn=(G,from)=>{const n=G.players.length;for(let k=1;k<=n;k++){const i=(from+k)%n;if(G.inn[i])return i}return -1};
+const prevIn=(G,from)=>{const n=G.players.length;for(let k=1;k<n;k++){const i=(from-k+n)%n;if(G.inn[i])return i}return -1};
+const active=G=>G.inn.reduce((a,x)=>a+(x?1:0),0);
+function pay(G,i,x){const p=Math.min(x,G.stacks[i]);G.stacks[i]-=p;G.put[i]+=p;G.pot+=p;return p}
+function buy(G,i){G.stacks[i]+=G.cfg.stack;G.bought[i]+=G.cfg.stack}
+function startRound(G,rnd=Math.random){
+  const n=G.players.length;G.r++;
+  for(let i=0;i<n;i++)if(G.stacks[i]<=0&&autoBuys(G,i))buy(G,i);
+  G.inn=G.stacks.map(s=>s>0);G.dealt=G.inn.slice();G.seen=Array(n).fill(false);G.put=Array(n).fill(0);G.did=Array(n).fill(null);
+  G.pot=0;G.stake=G.cfg.boot;G.ask=null;G.ss=null;G.end=null;G.laps=Array(n).fill(0);
+  G.dealer=nextIn(G,G.r===0?(G.firstDealer-1+n)%n:G.dealer);
+  const d=shuffle(deck(),rnd);G.hands={};let o=0;for(let i=0;i<n;i++)G.hands[i]=G.inn[i]?d.slice(o,o+=3).sort((a,b)=>rk(b)-rk(a)):[];
+  const big=nextIn(G,G.dealer);
+  G.did[G.dealer]={t:'boot',x:pay(G,G.dealer,G.cfg.boot/2)};G.did[big]={t:'boot',x:pay(G,big,G.cfg.boot)};
+  G.turn=nextIn(G,big);G.phase='play';G.seq++;return G;
+}
+/* everything this seat may do now, with what it costs */
+function options(G,i){
+  const o={};if(G.phase==='lobby'||G.phase==='over')return o;
+  if(G.stacks[i]<=0&&!autoBuys(G,i)&&(G.phase==='roundEnd'||!G.dealt[i]))o.rebuy=G.cfg.stack;
+  if(G.phase!=='play'||!G.inn[i])return o;
+  if(!G.seen[i])o.see=0;
+  if(G.turn!==i)return o;
+  if(G.ask){if(G.ask.to===i){o.yes=0;o.no=0}return o}
+  const c=G.seen[i]?G.stake*2:G.stake,s=G.stacks[i],a=active(G);
+  o.pack=0;
+  if(c>=s)o.allin=s;
+  else{o.play=c;if(c*2<s&&G.pot+c*2<=G.cfg.limit)o.raise=c*2}
+  if(a===2&&c<s)o.show=c;
+  if(a>2&&G.seen[i]&&c<s){const p=prevIn(G,i);if(p>=0&&G.seen[p])o.side=c}
+  return o;
+}
+function finish(G,how,by){
+  const live=G.inn.map((x,i)=>x?i:-1).filter(i=>i>=0);let w=live;
+  if(how!=='fold'){const v=live.map(i=>rate(G.hands[i]).v),m=Math.max(...v);w=live.filter((_,k)=>v[k]===m);
+    if(w.length>1&&how==='show')w=w.filter(i=>i!==by)} // equal hands: whoever paid for the show loses
+  G.end={how,by,live,winners:w};G.phase='trickEnd';G.turn=-1;G.ask=null;
+}
+function after(G,i){ // money is in: has the pot hit its limit, or is it the next player's turn?
+  if(G.pot>=G.cfg.limit)finish(G,'limit',i);else G.turn=nextIn(G,i);
+}
+/* one door for every action. cost = the price the player saw, so a late tap can never pay a different amount */
+function act(G,i,a,cost){
+  const o=options(G,i);if(!Object.prototype.hasOwnProperty.call(o,a))return false;
+  if(cost!==undefined&&cost!==null&&+cost!==o[a])return false;
+  if(a==='rebuy')buy(G,i);
+  else if(a==='see')G.seen[i]=true;
+  else if(a==='pack'){G.inn[i]=false;G.did[i]={t:'pack'};if(active(G)===1)finish(G,'fold',i);else G.turn=nextIn(G,i)}
+  else if(a==='yes'||a==='no'){
+    const {from,to}=G.ask;G.ask=null;
+    if(a==='no')G.ss={from,to,loser:-1};
+    else{const loser=rate(G.hands[from]).v>rate(G.hands[to]).v?to:from;G.ss={from,to,loser};G.inn[loser]=false;G.did[loser]={t:'pack'}}
+    G.turn=nextIn(G,from);
+  }else{
+    const x=pay(G,i,o[a]);G.laps[i]++;G.ss=null;
+    G.did[i]={t:a==='play'||a==='side'||a==='show'?(G.seen[i]?'seen':'blind'):a,x};
+    if(a==='raise'){G.stake*=2;after(G,i)}
+    else if(a==='allin')finish(G,'allin',i);
+    else if(a==='show')finish(G,'show',i);
+    else if(a==='side'&&G.pot<G.cfg.limit){G.ask={from:i,to:prevIn(G,i)};G.turn=G.ask.to}
+    else after(G,i);
+  }
+  G.seq++;return true;
+}
+function resolveTrick(G){
+  if(G.phase!=='trickEnd')return false;
+  const w=G.end.winners,won=G.players.map(()=>0),each=Math.floor(G.pot/w.length);let odd=G.pot-each*w.length;
+  w.forEach(i=>{won[i]=each+(odd>0?1:0);odd--;G.stacks[i]+=won[i]});
+  G.history.push({pot:G.pot,winners:w.slice(),how:G.end.how,net:won.map((x,i)=>x-G.put[i])});
+  G.phase=G.r+1>=G.cfg.rounds?'over':'roundEnd';G.turn=-1;G.seq++;return true;
+}
+function nextRound(G,rnd){if(G.phase!=='roundEnd')return false;if(!canDeal(G)){G.phase='over';G.seq++;return true}startRound(G,rnd);return true}
+/* ---------- bots: know only their own cards (once seen), the bets and who has looked ---------- */
+let ALL=null;
+function pct(h){ // share of all hands this one beats
+  if(!ALL){ALL=[];const d=deck();for(let a=0;a<50;a++)for(let b=a+1;b<51;b++)for(let c=b+1;c<52;c++)ALL.push(rate([d[a],d[b],d[c]]).v);ALL.sort((x,y)=>x-y)}
+  const v=rate(h).v;let lo=0,hi=ALL.length;while(lo<hi){const m=(lo+hi)>>1;if(ALL[m]<v)lo=m+1;else hi=m}return lo/ALL.length}
+function botAct(G,i,level,rnd=Math.random){
+  const o=options(G,i),has=a=>a in o,lap=G.laps[i],others=G.inn.map((x,k)=>x&&k!==i?k:-1).filter(k=>k>=0),hot=G.stake/G.cfg.boot;
+  if(!G.seen[i]&&!has('yes')){
+    const look=level==='easy'?0.45:level==='medium'?(lap>=1?0.75:0.3):(hot>1||lap>=2?0.9:lap===1?0.5:0.15);
+    if(rnd()<look||has('allin'))return 'see';
+    if(has('raise')&&rnd()<(level==='hard'?0.18:0.08))return 'raise';
+    return has('play')?'play':'see';
+  }
+  const q=pct(G.hands[i]);
+  if(has('yes'))return rnd()<(q>0.6?0.85:0.4)?'yes':'no';
+  // others who have looked and stayed in tend to hold better cards, more so as the stake climbs
+  let p=1;others.forEach(k=>{const t=level==='easy'||!G.seen[k]?0:level==='medium'?0.25:Math.min(0.6,0.3+0.08*Math.log2(hot)+0.03*G.laps[k]);p*=Math.max(0.02,(q-t)/(1-t))});
+  if(level==='easy')p=Math.max(0,Math.min(1,p+(rnd()-0.5)*0.5));
+  const c=has('allin')?o.allin:o.play,odds=c/(G.pot+c);
+  if(has('allin'))return p>=odds?'allin':'pack';
+  if(others.length===1){
+    if(p>0.82&&has('raise')&&rnd()<0.75)return 'raise';
+    if(p>0.72)return rnd()<0.6?'play':'show';
+    if(p>=odds*(level==='easy'?0.7:1))return 'show';
+    return level!=='medium'&&has('raise')&&rnd()<0.06?'raise':'pack';
+  }
+  if(p>0.6&&has('raise')&&rnd()<(level==='hard'?0.6:0.35))return 'raise';
+  if(level!=='easy'&&has('side')&&q>0.6&&q<0.93&&rnd()<0.45)return 'side';
+  if(p>=odds*(level==='hard'?1.25:level==='medium'?1.05:0.6))return 'play';
+  return level==='hard'&&has('raise')&&rnd()<0.04?'raise':'pack';
+}
+/* what one seat may know. Unseen cards never leave the host's phone, not even to their owner */
+function view(G,seat){
+  const done=G.phase==='roundEnd'||G.phase==='over',open=done&&G.end&&G.end.how!=='fold'?G.end.live:[],h=G.hands[seat]||[],mine=h.length===3&&(G.seen[seat]||open.includes(seat));
+  const s=G.ss,pal=s&&s.loser>=0&&(s.from===seat?s.to:s.to===seat?s.from:-1);
+  return {game:'teenpatti',code:G.code,phase:G.phase,seat,n:G.players.length,cfg:G.cfg,r:G.r,dealer:G.dealer,turn:G.turn,pot:G.pot,stake:G.stake,ask:G.ask,ss:s,
+    players:G.players.map((p,i)=>({name:p.name,cid:p.cid,connected:p.connected!==false,bot:p.bot||null,stack:G.stacks[i],bought:G.bought[i],inn:G.inn[i],dealt:G.dealt[i],seen:G.seen[i],did:G.did[i],broke:G.stacks[i]<=0&&!autoBuys(G,i),
+      cards:open.includes(i)?G.hands[i]:null,hand:open.includes(i)?handName(G.hands[i]):''})),
+    peek:s&&pal>=0&&pal!==false?{seat:pal,cards:G.hands[pal]}:null,
+    hand:mine?h:[],handName:mine?handName(h):'',cat:mine?rate(h).cat:-1,opts:options(G,seat),
+    end:G.end?(done?G.end:{how:G.end.how,by:G.end.by,live:G.end.live,winners:G.end.how==='fold'?G.end.winners:[]}):null,canDeal:canDeal(G),history:G.history,seq:G.seq,startedAt:G.startedAt||0};
+}
+root.TE={MIN,MAX,CATS,norm,rate,handName,deck,newGame,startRound,options,act,resolveTrick,nextRound,canDeal,botAct,pct,view,applyPlay:()=>false};
+})(typeof window!=='undefined'?window:globalThis);
+</script>
+
 <script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
 
 <script>
@@ -457,16 +636,16 @@ const PHRASE_GROUPS=[['Banter and praise',['Shabash! 👏','Well played','Nice b
   ['Pace',['Jaldi karo ⏳','Thinking… 🤔','Your turn!','One sec']],
   ['Wrapping up',['Good game 🤝','Rematch?','Chai break ☕']]];
 const PHRASES7=['Blocking',["Who's holding it? 👀",'Release it, please 🙏',"Sorry, I'm blocking 😇",'Pass again 😩','Stuck with a King 💀','Last card! 🔥']];
-const phraseGroups=()=>V&&V.game==='sevens'?PHRASE_GROUPS.map((g,i)=>i===1?PHRASES7:i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):PHRASE_GROUPS;
+const phraseGroups=()=>V&&V.game==='teenpatti'?PHRASE_GROUPS.filter((g,i)=>i!==1).map((g,i)=>i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):V&&V.game==='sevens'?PHRASE_GROUPS.map((g,i)=>i===1?PHRASES7:i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):PHRASE_GROUPS;
 const PHRASES=PHRASE_GROUPS.concat([PHRASES7]).flatMap(g=>g[1]);
 const okReact=e=>REACTS.includes(e)||PHRASES.includes(e);
 const LVL={easy:'Easy',medium:'Medium',hard:'Hard'};
 const reduce=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-const GAMES={judgment:{n:'Judgment',d:'Bid your tricks, then win exactly that many',min:2},sevens:{n:'Sevens',d:'Build out from the 7s and empty your hand first',min:3}};
-const eng=()=>G&&G.game==='sevens'?SE:JE;
-const baseCfg=()=>({game:'judgment',peak:0,down:true,theme:'felt',sv:{end:'rounds',rounds:0,target:100}});
-let cfg=Object.assign(baseCfg(),{game:LS.get('jl-game')==='sevens'?'sevens':'judgment'}),jcVal='',confirmNew=false,startedAt=0,mode='home',err='',amHost=false,G=null,V=null,prevV=null,code='',sel=null,bidSel=null,showSheet=false,showMenu=false,status='',confirmLeave=false,lobby=[],trickTimer=null,dealTimer=null,firstDealer=0,showPhrases=false,botTimer=null,botKey='';
+const GAMES={judgment:{n:'Judgment',d:'Bid your tricks, then win exactly that many',min:2},sevens:{n:'Sevens',d:'Build out from the 7s and empty your hand first',min:3},teenpatti:{n:'Teen Patti',d:'Three cards, blind or seen. Take the pot',min:3,max:7}};
+const ENG={judgment:JE,sevens:SE,teenpatti:TE},eng=()=>G&&ENG[G.game]||JE;
+const baseCfg=()=>({game:'judgment',peak:0,down:true,theme:'felt',sv:{end:'rounds',rounds:0,target:100},tp:{}});
+let cfg=Object.assign(baseCfg(),{game:GAMES[LS.get('jl-game')]?LS.get('jl-game'):'judgment'}),jcVal='',confirmNew=false,startedAt=0,mode='home',err='',amHost=false,G=null,V=null,prevV=null,code='',sel=null,bidSel=null,showSheet=false,showMenu=false,status='',confirmLeave=false,lobby=[],trickTimer=null,dealTimer=null,firstDealer=0,showPhrases=false,showHands=false,tpFinal=false,botTimer=null,botKey='';
 let demo=false,demoSeat=0,turnSince=0,lastTurnKey='',nudgedMsg='',nudgeAt=0,reactAt=0,lastNudgeSent={};
 let hashCode=(location.hash.match(/join=([A-Z0-9]{5})/i)||[])[1];
 const setTheme=t=>{document.documentElement.dataset.theme=t==='night'?'night':'';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='night'?'#1c1326':'#0f5b3f'};
@@ -531,9 +710,10 @@ function hostOnData(d){
   if(!G)return;const seat=G.players.findIndex(p=>p.cid===cid);if(seat<0)return;
   if(d.t==='react'){relayReact(seat,d.e);return}
   if(d.t==='nudge'){relayNudge(seat);return}
-  if(d.t==='bid'&&G.game!=='sevens'&&JE.applyBid(G,seat,+d.v))afterMove();
+  if(d.t==='bid'&&!G.game&&JE.applyBid(G,seat,+d.v))afterMove();
   else if(d.t==='play'&&eng().applyPlay(G,seat,String(d.card)))afterMove();
   else if(d.t==='pass'&&G.game==='sevens'&&SE.applyPass(G,seat))afterMove();
+  else if(d.t==='tp'&&G.game==='teenpatti'&&TE.act(G,seat,String(d.a),+d.c))afterMove();
   else sendTo(seat);
 }
 const reactLimit={};
@@ -545,7 +725,7 @@ function relayNudge(fromSeat){if(!G||G.turn<0||demo)return;const target=G.turn;i
 function afterMove(){
   G.turnAt=Date.now();
   if(G.phase==='trickEnd'){clearTimeout(trickTimer);trickTimer=setTimeout(()=>{if(!G)return;eng().resolveTrick(G);afterMove()},1900)}
-  if(G.phase==='roundEnd'){clearTimeout(dealTimer);const dealMs=G.game==='sevens'?15000:9000;G.dealAt=Date.now()+dealMs;dealTimer=setTimeout(()=>{if(G&&G.phase==='roundEnd'){eng().nextRound(G);afterMove()}},dealMs)}
+  if(G.phase==='roundEnd'){clearTimeout(dealTimer);G.dealAt=0;const dealMs=G.game?15000:9000;if(G.game!=='teenpatti'||TE.canDeal(G)){G.dealAt=Date.now()+dealMs;dealTimer=setTimeout(()=>{if(G&&G.phase==='roundEnd'){eng().nextRound(G);afterMove()}},dealMs)}}
   hostSave();hostBroadcast();render();
 }
 function viewFor(seat){const v=eng().view(G,seat);v.theme=cfg.theme;v.turnAt=G.turnAt||0;v.dealIn=G.dealAt?Math.max(0,G.dealAt-Date.now()):0;return v}
@@ -561,15 +741,16 @@ function hostBroadcast(){
 function botTick(){if(!G||!amHost)return;const s=G.turn;if(!(G.phase==='bid'||G.phase==='play')||s<0||!G.players[s]||!G.players[s].bot){clearTimeout(botTimer);botKey='';return}
   const key=G.seq+':'+s;if(botKey===key)return;clearTimeout(botTimer);botKey=key;
   botTimer=setTimeout(()=>{botKey='';if(!G||G.seq+':'+G.turn!==key)return;const lv=G.players[s].bot;
-    const ok=G.game==='sevens'?seven(s,lv):G.phase==='bid'?JE.applyBid(G,s,JE.botBid(G,s,lv)):JE.applyPlay(G,s,JE.botPlay(G,s,lv));if(ok)afterMove()},G.phase==='bid'?900+Math.random()*800:700+Math.random()*700)}
+    const ok=G.game==='teenpatti'?TE.act(G,s,TE.botAct(G,s,lv)):G.game==='sevens'?seven(s,lv):G.phase==='bid'?JE.applyBid(G,s,JE.botBid(G,s,lv)):JE.applyPlay(G,s,JE.botPlay(G,s,lv));if(ok)afterMove()},G.game==='teenpatti'?1200+Math.random()*900:G.phase==='bid'?900+Math.random()*800:700+Math.random()*700)}
 const seven=(s,lv)=>SE.mustPass(G,s)?SE.applyPass(G,s):SE.applyPlay(G,s,SE.botPlay(G,s,lv));
 function hostEndGame(){
   clearTimeout(trickTimer);clearTimeout(dealTimer);clearTimeout(botTimer);botKey='';const players=G.players.map(p=>({cid:p.cid,name:p.name,connected:p.connected,...(p.bot?{bot:p.bot}:{})}));
   players.forEach(p=>{if(p.cid!==me.cid&&!p.bot)send(NB()+'/c/'+p.cid,{t:'reset'},true)});
-  lobby=players;G=null;setV(null);sel=null;bidSel=null;showSheet=false;showMenu=false;mode='lobby';hostSave();hostBroadcast();render();
+  lobby=players;G=null;setV(null);sel=null;bidSel=null;showSheet=false;showMenu=false;showHands=false;mode='lobby';hostSave();hostBroadcast();render();
 }
-function hostMove(t,v){if(!G)return;const ms=demo?demoSeat:0;const ok=t==='bid'?JE.applyBid(G,ms,v):t==='pass'?G.game==='sevens'&&SE.applyPass(G,ms):eng().applyPlay(G,ms,v);if(ok){sel=null;bidSel=null;afterMove()}}
+function hostMove(t,v,c){if(!G)return;const ms=demo?demoSeat:0;const ok=t==='tp'?G.game==='teenpatti'&&TE.act(G,ms,v,c):t==='bid'?JE.applyBid(G,ms,v):t==='pass'?G.game==='sevens'&&SE.applyPass(G,ms):eng().applyPlay(G,ms,v);if(ok){sel=null;bidSel=null;afterMove()}}
 function hostAutoPlay(){if(!G||G.turn<=0)return;const s=G.turn;
+  if(G.game==='teenpatti'){if(TE.act(G,s,G.ask?'no':'pack'))afterMove();return}
   if(G.game==='sevens'){if(seven(s,'medium'))afterMove();return}
   if(G.phase==='bid'){const L=JE.legalBids(G,s);if(L.length&&JE.applyBid(G,s,L[0]))afterMove()}
   else if(G.phase==='play'){const L=JE.legalCards(G,s).slice().sort((a,b)=>+a.slice(1)-+b.slice(1));if(L.length&&JE.applyPlay(G,s,L[0]))afterMove()}}
@@ -586,7 +767,7 @@ async function joinGame(c){
     if(m.t==='hb'){if(status&&/isn't responding/.test(status)){status='';render()}return}
     if(m.t==='reject'){err=m.msg;mode='home';LS.del('jl-join');netClose();render();return}
     if(m.t==='nudge'){gotNudge(m.from);return}
-    if(m.t==='lobby'){if(m.at&&m.at<startedAt)return;setV(null);sel=null;bidSel=null;showSheet=false;showMenu=false;const inList=m.players.some(p=>p.cid===me.cid);if(inList)gotReply=true;mode='lobby';lobby=m.players;firstDealer=m.firstDealer;cfg=Object.assign(cfg,m.cfg||{});setTheme(cfg.theme);status=inList?'':'Joining…';render();return}
+    if(m.t==='lobby'){if(m.at&&m.at<startedAt)return;setV(null);sel=null;bidSel=null;showSheet=false;showMenu=false;showHands=false;const inList=m.players.some(p=>p.cid===me.cid);if(inList)gotReply=true;mode='lobby';lobby=m.players;firstDealer=m.firstDealer;cfg=Object.assign(cfg,m.cfg||{});setTheme(cfg.theme);status=inList?'':'Joining…';render();return}
     if(m.t==='started'){startedAt=Math.max(startedAt,m.at||0);return}
     if(m.t==='reset'){return}
     if(m.t==='state'){if(V&&m.v.seq<V.seq&&m.v.code===V.code&&m.v.startedAt===V.startedAt)return;if((m.v.startedAt||0)<startedAt)return;startedAt=Math.max(startedAt,m.v.startedAt||0);gotReply=true;mode='game';if(m.v.theme)setTheme(m.v.theme);m.v.dealAt=m.v.dealIn?Date.now()+m.v.dealIn:0;setV(m.v);status='';if(sel&&!V.hand.includes(sel))sel=null;if(V.phase!=='bid')bidSel=null;render()}
@@ -598,8 +779,8 @@ async function joinGame(c){
   pingTimer=setInterval(()=>{if(!netUp())return;if(gotReply)send(NB()+'/h',{t:'ping',cid:me.cid});
     if(gotReply&&hostSeen&&Date.now()-hostSeen>25000){status='The host\'s game isn\'t responding (their screen may be locked). Waiting…';render()}},8000);
 }
-function clientMove(t,v){if(netUp()){send(NB()+'/h',t==='bid'?{t:'bid',v,cid:me.cid}:t==='pass'?{t:'pass',cid:me.cid}:{t:'play',card:v,cid:me.cid});sel=null;bidSel=null;render()}else{status='Not connected. Your move wasn\'t sent. Retrying connection…';render()}}
-const move=(t,v)=>G?hostMove(t,v):clientMove(t,v);
+function clientMove(t,v,c){if(netUp()){send(NB()+'/h',t==='tp'?{t:'tp',a:v,c,cid:me.cid}:t==='bid'?{t:'bid',v,cid:me.cid}:t==='pass'?{t:'pass',cid:me.cid}:{t:'play',card:v,cid:me.cid});sel=null;bidSel=null;render()}else{status='Not connected. Your move wasn\'t sent. Retrying connection…';render()}}
+const move=(t,v,c)=>G?hostMove(t,v,c):clientMove(t,v,c);
 function sendReact(e){const now=Date.now();if(now-reactAt<1200)return;reactAt=now;if(G)relayReact(demo?demoSeat:0,e);else if(netUp())send(NB()+'/h',{t:'react',e,cid:me.cid})}
 function sendNudge(){if(!V)return;const k=V.turn+':'+V.seq;if(lastNudgeSent[k])return;lastNudgeSent[k]=1;if(G)relayNudge(0);else send(NB()+'/h',{t:'nudge',cid:me.cid});status='Nudge sent.';render();setTimeout(()=>{if(status==='Nudge sent.'){status='';render()}},2000)}
 function gotNudge(from){nudgedMsg=from+' nudged you: your turn!';nudgeAt=Date.now();buzz([80,60,80]);beep([880,880]);render();setTimeout(()=>{if(Date.now()-nudgeAt>=3900){nudgedMsg='';render()}},4000)}
@@ -611,12 +792,12 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
 
 /* ---------- state changes: buzz, sound, turn timers ---------- */
 function setV(v){
-  prevV=V;V=v;if(!V)return;
+  prevV=V;V=v;if(!V)return;if(V.phase!=='over')tpFinal=false;if(V.phase==='roundEnd'||V.phase==='over')showHands=false;
   const key=V.turn+':'+V.phase+':'+V.r;
   if(key!==lastTurnKey){lastTurnKey=key;turnSince=Date.now()}
   if(prevV&&V.seq!==prevV.seq){
     if(V.turn===V.seat&&prevV.turn!==V.seat&&(V.phase==='bid'||V.phase==='play')){buzz(35);beep([660])}
-    if(V.phase==='trickEnd'&&prevV.phase!=='trickEnd'&&V.lastTrick&&V.lastTrick.winner===V.seat||V.phase==='trickEnd'&&prevV.phase!=='trickEnd'&&V.game==='sevens'&&V.winner===V.seat){buzz([25,40,25]);beep([523,784])}
+    if(V.phase==='trickEnd'&&prevV.phase!=='trickEnd'&&V.lastTrick&&V.lastTrick.winner===V.seat||V.phase==='trickEnd'&&prevV.phase!=='trickEnd'&&V.game==='sevens'&&V.winner===V.seat||V.game==='teenpatti'&&prevV.phase==='trickEnd'&&V.phase!=='trickEnd'&&V.end&&V.end.winners.includes(V.seat)){buzz([25,40,25]);beep([523,784])}
   }
 }
 
@@ -634,12 +815,12 @@ function render(){
   else if(mode==='connecting')h=`<div class="top"><p class="cap">Card Night</p><h1>Connecting</h1></div><div class="sheet"><p class="mute">${esc(status)}</p><button class="btn ghost" data-a="cancel">Cancel</button></div>`;
   else if(mode==='lobby')h=lobbyHTML();
   else if(mode==='game'&&V)h=gameHTML();
-  app.innerHTML=ban+h+(showSheet&&V?sheetModal():'')+(showMenu&&V?menuModal():'')+(confirmLeave?leaveModal():'')+(confirmNew?newModal():'')+(showPhrases&&V?phraseModal():'');
+  app.innerHTML=ban+h+(showSheet&&V?sheetModal():'')+(showMenu&&V?menuModal():'')+(confirmLeave?leaveModal():'')+(confirmNew?newModal():'')+(showPhrases&&V?phraseModal():'')+(showHands&&V&&V.game==='teenpatti'?handsModal():'');
   if(mode==='game'&&V)animate();
   scheduleTick();
 }
 let tickT=null;
-function scheduleTick(){clearTimeout(tickT);if(mode!=='game'||!V)return;tickT=setTimeout(()=>{if(showMenu||showSheet||confirmNew||confirmLeave){scheduleTick();return}const el=document.getElementById('slow');const dl=document.getElementById('dealin');
+function scheduleTick(){clearTimeout(tickT);if(mode!=='game'||!V)return;tickT=setTimeout(()=>{if(showMenu||showSheet||showHands||showPhrases||confirmNew||confirmLeave){scheduleTick();return}const el=document.getElementById('slow');const dl=document.getElementById('dealin');
   const idleMs=Date.now()-turnSince,active=(V.phase==='bid'||V.phase==='play')&&V.turn>=0&&V.turn!==V.seat;const need=active&&((idleMs>30000&&!el)||(G&&idleMs>60000&&!document.querySelector('[data-a=autoplay]')));
   if(need||dl)render();else scheduleTick()},1000)}
 function homeHTML(){
@@ -647,19 +828,19 @@ function homeHTML(){
   const canResume=saved&&saved.G&&saved.G.phase!=='over'&&Date.now()-saved.at<12*3600e3;
   const canRejoin=join&&Date.now()-join.at<12*3600e3;
   const nameBox=`<div><label for="nm">Your name</label><input id="nm" maxlength="16" autocomplete="nickname" placeholder="e.g. Papa" value="${esc(me.name)}"></div>`,errBox=err?`<div class="err">${esc(err)}</div>`:'';
-  const back=`${canResume?`<button class="btn" data-a="resume">Resume your ${saved.G.game==='sevens'?'Sevens':'Judgment'} table ${esc(saved.code)}</button>`:''}${canRejoin&&!canResume&&join.code!==hashCode?`<button class="btn" data-a="rejoin">Rejoin table ${esc(join.code)}</button>`:''}`;
+  const back=`${canResume?`<button class="btn" data-a="resume">Resume your ${GAMES[saved.G.game||'judgment'].n} table ${esc(saved.code)}</button>`:''}${canRejoin&&!canResume&&join.code!==hashCode?`<button class="btn" data-a="rejoin">Rejoin table ${esc(join.code)}</button>`:''}`;
   if(hashCode&&!canResume)return `<div class="top"><p class="cap">You're invited to table</p><div class="codebig" style="margin-top:8px">${esc(hashCode.toUpperCase())}</div></div>
   <div class="sheet">${errBox}${nameBox}
   <input type="hidden" id="jc" value="${esc(hashCode.toUpperCase())}"><button class="btn" data-a="join">Join table</button>
   <p class="mute">You'll play whichever game the host picks. You don't need an account.</p>
   <button class="btn ghost" data-a="hub" style="margin-top:auto">Host my own table instead</button></div>`;
   return `<div class="top"><p class="cap">Card night, from every phone</p><h1>What are we playing?</h1></div>
-  <div class="tiles">${Object.entries(GAMES).map(([k,g])=>`<button class="tile ${cfg.game===k?'on':''}" data-a="game" data-k="${k}" aria-pressed="${cfg.game===k}"><span class="tpic">${k==='sevens'?miniHTML():cardHTML('S14')+cardHTML('H13')+cardHTML('C12')}</span><b>${g.n}</b><small>${g.d}</small></button>`).join('')}</div>
+  <div class="tiles">${Object.entries(GAMES).map(([k,g])=>`<button class="tile ${k==='teenpatti'?'wide':''} ${cfg.game===k?'on':''}" data-a="game" data-k="${k}" aria-pressed="${cfg.game===k}"><span class="tpic">${k==='teenpatti'?BACK.repeat(3):k==='sevens'?miniHTML():cardHTML('S14')+cardHTML('H13')+cardHTML('C12')}</span>${k==='teenpatti'?`<span class="tx"><b>${g.n}</b><small>${g.d}</small></span>`:`<b>${g.n}</b><small>${g.d}</small>`}</button>`).join('')}</div>
   <div class="sheet">${errBox}${nameBox}${back}
   <button class="btn ${canResume||canRejoin?'ghost':''}" data-a="host">Host ${GAMES[cfg.game].n}</button>
   <div class="or">or join a friend</div>
-  <div><label for="jc">Table code, for either game</label><div class="row"><input id="jc" class="code" style="flex:1" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="ABCDE" value="${esc(jcVal||hashCode||'')}"><button class="btn ghost" style="width:auto;padding:0 22px" data-a="join">Join</button></div></div>
-  <div class="row"><button class="btn ghost small" style="flex:1" data-a="guide">How to play ${GAMES[cfg.game].n}</button><button class="btn ghost small" style="flex:1" data-a="demo">Try a demo</button></div>
+  <div><label for="jc">Table code, for any game</label><div class="row"><input id="jc" class="code" style="flex:1" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="ABCDE" value="${esc(jcVal||hashCode||'')}"><button class="btn ghost" style="width:auto;padding:0 22px" data-a="join">Join</button></div></div>
+  <div class="row"><button class="btn ghost small" style="flex:1" data-a="guide">How to play${cfg.game==='teenpatti'?'':' '+GAMES[cfg.game].n}</button><button class="btn ghost small" style="flex:1" data-a="demo">Try a demo</button></div>
   <p class="mute" style="margin-top:auto">The host's phone runs the game, so the host should keep this page open until the game ends. Nobody needs an account.</p>
   </div>`;
 }
@@ -667,7 +848,7 @@ const miniHTML=()=>`<span class="mini">${[[7,9,''],[5,8,'r'],[7,7,''],[6,7,'r']]
 function lobbyHTML(){
   const host=amHost&&!G;
   const n=lobby.length,m=n>=2?JE.maxCards(n):0,rem=n>=2?JE.removedCards(n):[],pk=m?Math.min(m,cfg.peak||m):0,seq=m?JE.roundSeq(n,pk,cfg.down!==false):[];
-  const sv=cfg.game==='sevens',minP=GAMES[cfg.game].min;
+  const sv=cfg.game==='sevens',tp=cfg.game==='teenpatti',minP=GAMES[cfg.game].min,maxP=GAMES[cfg.game].max||13,tc=TE.norm(cfg.tp);
   const T=[['felt','Card table','#0c4a33','#f2c14e'],['night','Late night','#2a1c3a','#ff7a59']];
   const head=demo?`<div class="top"><p class="cap">Demo table · only on this phone</p><h1>Practice game</h1><p class="cap" style="margin-top:6px">You play all three seats. The screen switches to whoever's turn it is.</p></div>`:`<div class="top"><p class="cap">Table code</p><div class="codebig">${esc(code)}</div><p class="cap" style="margin-top:6px">${host?(netUp()?'● Table open. Keep this screen on: if you switch apps, friends can\'t join.':'Reconnecting your table…'):'Waiting for the host to start'}</p></div>`;
   return head+`
@@ -679,14 +860,14 @@ function lobbyHTML(){
     ${p.bot?(host?`<button class="lvl" data-a="botlvl" data-i="${i}" aria-label="Change difficulty">🤖 ${LVL[p.bot]}</button><button class="mv" data-a="botrm" data-i="${i}" aria-label="Remove ${esc(p.name)}">✕</button>`:`<span class="tag">🤖 ${LVL[p.bot]}</span>`):''}
     ${p.connected===false&&!p.bot?'<span class="dot off">● Away</span>':''}
     ${host&&i>0?`<button class="mv" data-a="up" data-i="${i}" ${i<2?'disabled':''} aria-label="Move ${esc(p.name)} up">↑</button><button class="mv" data-a="down" data-i="${i}" ${i===n-1?'disabled':''} aria-label="Move ${esc(p.name)} down">↓</button>`:''}</div>`).join('')}
-  ${host&&n<13?`<div><label>Add a bot</label><div class="addbots">${JE.BOT_LEVELS.map(k=>`<button class="btn ghost small" data-a="addbot" data-k="${k}">+ ${LVL[k]}</button>`).join('')}</div></div>`:''}
-  ${sv&&n>=minP?`<p class="mute">${n} players · ${Math.floor(52/n)}${52%n?' or '+(Math.floor(52/n)+1):''} cards each · ${endText(SE.endCfg(cfg.sv,n))} · ${cfg.theme==='night'?'Late night':'Card table'} look</p>`:sv?`<p class="mute">Sevens needs 3 or more players.${host?' You can add a bot.':''}</p>`:n>=2?`<p class="mute">${n} players · up to ${pk} cards · ${seq.length} rounds (${seq.length>1?'1→'+pk+(cfg.down!==false?'→1':''):'1 card'})${rem.length?` · remove ${rem.map(c=>RN(+c.slice(1))+SYM[c[0]]).join(' ')}`:''} · ${cfg.theme==='night'?'Late night':'Card table'} look</p>`:'<p class="mute">Waiting for at least one more player…</p>'}
-  ${host&&sv?endBox(n):''}${host&&!sv&&n>=2?`<div><label>Highest round</label><div class="row"><button class="mv" data-a="pk-" ${pk<=1?'disabled':''} aria-label="Fewer cards">−</button><b style="flex:1;text-align:center;font-size:18px">${pk} card${pk>1?'s':''}${pk===m?' (max)':''}</b><button class="mv" data-a="pk+" ${pk>=m?'disabled':''} aria-label="More cards">+</button></div>
+  ${host&&n<maxP?`<div><label>Add a bot</label><div class="addbots">${JE.BOT_LEVELS.map(k=>`<button class="btn ghost small" data-a="addbot" data-k="${k}">+ ${LVL[k]}</button>`).join('')}</div></div>`:''}
+  ${tp?`<p class="mute">${n<minP?'Teen Patti needs 3 or more players.'+(host?' You can add a bot.':''):n>maxP?'Teen Patti takes up to 7 players. '+(n-maxP)+' too many at the table.':`${n} players · ${cash(tc.stack,tc.cur)} each · boot ${cash(tc.boot/2,tc.cur)} and ${cash(tc.boot,tc.cur)} · pot limit ${cash(tc.limit,tc.cur)} · ${tc.rounds} rounds · virtual money, for score only`}</p>`:sv&&n>=minP?`<p class="mute">${n} players · ${Math.floor(52/n)}${52%n?' or '+(Math.floor(52/n)+1):''} cards each · ${endText(SE.endCfg(cfg.sv,n))} · ${cfg.theme==='night'?'Late night':'Card table'} look</p>`:sv?`<p class="mute">Sevens needs 3 or more players.${host?' You can add a bot.':''}</p>`:n>=2?`<p class="mute">${n} players · up to ${pk} cards · ${seq.length} rounds (${seq.length>1?'1→'+pk+(cfg.down!==false?'→1':''):'1 card'})${rem.length?` · remove ${rem.map(c=>RN(+c.slice(1))+SYM[c[0]]).join(' ')}`:''} · ${cfg.theme==='night'?'Late night':'Card table'} look</p>`:'<p class="mute">Waiting for at least one more player…</p>'}
+  ${host&&tp?tpBox():''}${host&&sv?endBox(n):''}${host&&!sv&&!tp&&n>=2?`<div><label>Highest round</label><div class="row"><button class="mv" data-a="pk-" ${pk<=1?'disabled':''} aria-label="Fewer cards">−</button><b style="flex:1;text-align:center;font-size:18px">${pk} card${pk>1?'s':''}${pk===m?' (max)':''}</b><button class="mv" data-a="pk+" ${pk>=m?'disabled':''} aria-label="More cards">+</button></div>
   <label style="display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:600"><input type="checkbox" id="down" ${cfg.down!==false?'checked':''} style="width:22px;height:22px">Come back down to 1 card</label></div>`:''}
   ${host?`<div><label>Look</label><div class="themes">${T.map(([k,l,a,b])=>`<button class="th ${cfg.theme===k?'on':''}" data-a="theme" data-k="${k}" aria-pressed="${cfg.theme===k}"><span class="sw" style="background:${a};border-color:${b}"></span><b>${l}</b></button>`).join('')}</div></div>
   <div><label for="fd">First dealer</label><select id="fd" style="font:16px var(--body);width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:0 10px;background:#fff;color:#14201b">${lobby.map((p,i)=>`<option value="${i}" ${i===firstDealer?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
   ${demo?'':'<button class="btn ghost" data-a="share" style="margin-top:auto">Share invite</button>'}
-  <button class="btn" data-a="start" ${n<minP?'disabled':''}>Start ${GAMES[cfg.game].n}</button>`:`<p class="mute" style="margin-top:auto">The host picks the game, when it ends and the look.</p>`}
+  <button class="btn" data-a="start" ${n<minP||n>maxP?'disabled':''}>Start ${GAMES[cfg.game].n}</button>`:`<p class="mute" style="margin-top:auto">The host picks the game, when it ends and the look.</p>`}
   <div class="row" style="justify-content:center"><button class="btn ghost small" data-a="guide">How to play</button><button class="btn ghost small" data-a="leave">Leave</button></div>
   </div>`;
 }
@@ -717,7 +898,7 @@ function gameTop(){ // demo, nudge and slow-player banners, shared by both games
   const P=V.players,my=V.seat,idle=(V.phase==='bid'||V.phase==='play')&&V.turn>=0&&V.turn!==my&&Date.now()-turnSince>30000,off=V.turn>=0&&!P[V.turn].connected;
   if(demo&&(V.phase==='bid'||V.phase==='play'))return `<div class="banner warn">Demo · now playing as ${esc(P[my].cid===me.cid?'you ('+P[my].name+')':P[my].name)}</div>`;
   if(nudgedMsg)return `<div class="banner warn">${esc(nudgedMsg)}</div>`;
-  if(off||idle)return `<div class="banner warn" id="slow"><span>${esc(P[V.turn].name)} ${off?'has dropped out':'is taking a while'}</span>${!off?'<button data-a="nudge">Nudge</button>':''}${G&&(off||Date.now()-turnSince>60000)?`<button data-a="autoplay">Play for ${esc(P[V.turn].name)}</button>`:''}</div>`;
+  if(off||idle)return `<div class="banner warn" id="slow"><span>${esc(P[V.turn].name)} ${off?'has dropped out':'is taking a while'}</span>${!off?'<button data-a="nudge">Nudge</button>':''}${G&&(off||Date.now()-turnSince>60000)?`<button data-a="autoplay">${V.game==='teenpatti'&&!V.ask?'Pack':'Play'} for ${esc(P[V.turn].name)}</button>`:''}</div>`;
   return '';
 }
 function game7HTML(){
@@ -751,6 +932,7 @@ function end7HTML(){
     :`<p class="mute" style="background:var(--chip);border-radius:12px;padding:10px 12px;margin:0;color:var(--panelInk)">Next: round ${V.r+2} · ${who(nd)} deal${nd===my?'':'s'}${e.end!=='rounds'?` · highest so far ${max}, game ends at ${e.target}`:''}</p>${reactsHTML()}<p class="mute" style="margin:auto 0 0;text-align:center" id="dealin">${dealIn?`Next round deals in ${dealIn}s`:'Dealing…'}</p>${host?'<button class="btn" data-a="next">Deal now</button>':''}`}</div>`;
 }
 function gameHTML(){
+  if(V.game==='teenpatti')return tpHTML();
   if(V.game==='sevens')return game7HTML();
   const P=V.players,my=V.seat,nm=i=>i===my?'You':esc(P[i].name);
   if(V.phase==='roundEnd'||V.phase==='over')return endHTML();
@@ -807,11 +989,94 @@ function endHTML(){
   ${host?'<button class="btn" data-a="next">Deal now</button>':''}
   </div>`;
 }
+/* ---------- Teen Patti screens ---------- */
+const CUR={GBP:['£',1,'£ GBP'],USD:['$',1,'$ USD'],INR:['₹',10,'₹ INR']}; // rupee tables show every amount x10
+const cash=(x,c)=>{const [s,k]=CUR[c||V.cfg.cur]||CUR.GBP;return s+(x*k).toLocaleString('en-IN')};
+const upDown=x=>x>0?'+'+cash(x):x<0?'−'+cash(-x):cash(0);
+const udCls=x=>x>0?'up':x<0?'dn2':'';
+const BACK='<span class="back"></span>';
+const three=h=>`<span class="c3">${h.map(c=>cardHTML(c)).join('')}</span>`;
+const tpPos=i=>{const m=V.n-1,k=(i-V.seat+V.n)%V.n;if(!k)return {x:50,y:96};const a=(m===1?270:158+(k-1)/(m-1)*224)*Math.PI/180;return {x:50+37*Math.cos(a),y:50+(m>4?37:34)*Math.sin(a)}};
+function tpBadge(p,i){
+  if(!p.dealt)return '<span class="bd">Sitting out</span>';if(!p.inn)return '<span class="bd">Packed</span>';
+  if(i===V.turn)return '<span class="bd wait">'+(V.ask?'Deciding':'Playing now')+'</span>';
+  const d=p.did,x=d&&d.x!==undefined?' '+cash(d.x):'';
+  if(d&&d.t==='raise')return `<span class="bd ${p.seen?'sn':''}">Raised${x}</span>`;
+  return p.seen?`<span class="bd sn">Seen${d&&d.t==='seen'?x:''}</span>`:`<span class="bd">${d&&d.t==='boot'?'Boot':'Blind'}${x}</span>`}
+function tpHTML(){
+  if(V.phase==='roundEnd'||V.phase==='over')return tpEndHTML();
+  const P=V.players,my=V.seat,me_=P[my],o=V.opts,has=a=>a in o,who=i=>i===my?'You':esc(P[i].name),mine=V.turn===my&&V.phase==='play',E=V.end;
+  const seats=P.map((p,i)=>{if(i===my)return '';const s=tpPos(i);return `<div class="seat ${i===V.turn?'turn':''} ${p.connected?'':'off'} ${p.inn?'':'out'}" data-seat="${i}" style="left:${s.x}%;top:${s.y}%"><div class="av">${p.bot?'🤖':esc(initials(p.name))}${i===V.dealer?'<span class="dl">D</span>':''}</div><span class="nl"><span class="snm">${esc(p.name)}</span><span class="stk">${cash(p.stack)}</span></span>${tpBadge(p,i)}</div>`}).join('');
+  const center=E?`<div class="wintxt">${E.how==='fold'?(E.winners[0]===my?'You take':who(E.winners[0])+' takes')+' the pot':E.how==='limit'?'Pot limit reached.<br>Everyone shows':E.how==='allin'?who(E.by)+(E.by===my?' are':' is')+' all in.<br>Everyone shows':who(E.by)+(E.by===my?' ask':' asks')+' for a show'}</div>`
+    :V.ask&&!mine?`<p class="cap" style="font-size:14px;margin:0">${who(V.ask.from)} ask${V.ask.from===my?'':'s'} ${who(V.ask.to)} for a sideshow</p>`:'';
+  const ss=V.ss,ssTxt=ss&&!V.ask?(ss.loser<0?`${who(ss.to)} said no to the sideshow`:`Sideshow: ${who(ss.loser)} packed`):'';
+  let head,sub;
+  if(!me_.dealt){head='Sitting out';sub=has('rebuy')?'You are out of chips':'You join the next deal'}
+  else if(!me_.inn){head='You packed';sub=V.turn>=0?esc(P[V.turn].name)+' to play…':'Round over'}
+  else{head=me_.seen?esc(V.handName):mine?'Your turn':V.turn>=0?esc(P[V.turn].name)+' to play…':'Showing cards…';sub=mine?(V.ask?esc(P[V.ask.from].name)+' asks for a sideshow':me_.seen?'Your turn, playing seen':'You are playing blind'):me_.seen?(V.turn>=0?esc(P[V.turn].name)+' to play…':'Showing cards…'):'You are playing blind';}
+  if(my===V.dealer&&me_.dealt)sub+=' · dealer';
+  const B=(a,l,c='ghost')=>`<button class="btn ${c}" data-a="tp" data-k="${a}" data-v="${o[a]}">${l}</button>`,R=(...x)=>{x=x.filter(Boolean);return x.length?`<div class="row">${x.join('')}</div>`:''};
+  let acts='';
+  if(has('rebuy'))acts=B('rebuy','Take another '+cash(o.rebuy),'');
+  else if(has('yes'))acts=`<p class="mute" style="margin:0">You two compare cards privately. The lower hand packs.</p>`+R(B('yes','Accept',''),B('no','Decline'));
+  else if(mine)acts=R(has('allin')?B('allin',o.allin?'All in '+cash(o.allin):'Show, no chips left',''):B('play',(me_.seen?'Play ':'Play blind ')+cash(o.play),''),has('raise')?B('raise','Raise '+cash(o.raise),'gold'):has('allin')?'':'<button class="btn gold" disabled>Raise</button>')
+    +R(has('see')?B('see','See cards'):'',has('show')?B('show','Show '+cash(o.show)):'',has('side')?B('side','Sideshow '+cash(o.side)):'',B('pack','Pack','ghost pk'));
+  else if(has('see'))acts=B('see','See cards');
+  const pk=V.peek?`<div class="peek"><span>${who(V.peek.seat)} had</span><span class="minis">${V.peek.cards.map(c=>`<span class="${RED[c[0]]?'r':''}">${cname(c)}</span>`).join('')}</span></div>`:'';
+  const cards=!me_.dealt?'':V.hand.length?V.hand.map(c=>cardHTML(c)).join(''):BACK.repeat(3);
+  return `${gameTop()}<div class="bar"><div class="rdl"><b>Teen Patti</b><small>Round ${V.r+1} of ${V.cfg.rounds}</small></div><button class="hbtn" data-a="hands">Hands</button><button class="iconbtn" data-a="phrases" aria-label="React or say something">💬</button><button class="iconbtn" data-a="menu" aria-label="Menu">≡</button></div>
+  <div class="table ttp ${V.n>5?'many':''}" id="table"><div class="felt"></div>${seats}<div class="center"><p class="cap" style="margin:0">Pot</p><div class="big" id="pot">${cash(V.pot)}</div><p class="cap">Limit ${cash(V.cfg.limit)}</p>${center}${ssTxt?`<p class="cap" style="font-size:13px">${ssTxt}</p>`:''}</div>${reactBubbles()}</div>
+  <div class="panel ptp"><div class="hl" aria-live="polite"><div><b>${head}</b><span class="mute">${sub}</span></div><div><b>${cash(me_.stack)}</b><span class="mute">Your stack</span></div></div>
+  <div class="my3" id="my3" style="${me_.dealt&&!me_.inn?'opacity:.45':''}">${cards}</div>${pk}<div class="acts">${acts}</div></div>`;
+}
+const andList=a=>a.length>1?a.slice(0,-1).join(', ')+' & '+a[a.length-1]:a[0];
+function tpEndHTML(){
+  const P=V.players,my=V.seat,host=!!G,over=V.phase==='over',who=i=>i===my?'You':esc(P[i].name),h=V.history[V.history.length-1],E=V.end,net=P.map(p=>p.stack-p.bought);
+  const W=h.winners,won=W.map(i=>who(i)),one=W.length===1;
+  const live=E&&E.live||[],show=E&&E.how!=='fold';
+  const title=one?`${won[0]} ${W[0]===my?'win':'wins'} ${cash(h.pot)}`:`${andList(won)} split ${cash(h.pot)}`;
+  const why=!show?'Everyone else packed':E.how==='show'?`${who(E.by)} paid for a show`:E.how==='limit'?'The pot reached its limit':`${who(E.by)} went all in`;
+  if(over&&tpFinal){
+    const ord=P.map((_,i)=>i).sort((a,b)=>net[b]-net[a]),top=ord.filter(i=>net[i]===net[ord[0]]);
+    const extra=P.map((p,i)=>({i,x:p.bought/V.cfg.stack-1})).filter(e=>e.x>0);
+    return `<div class="top" style="text-align:center;padding:24px 18px 20px"><p class="cap">Game over · ${V.history.length} round${V.history.length>1?'s':''}</p><h1 style="margin-top:4px">${top.length>1?andList(top.map(who))+' share the win':top[0]===my?'You win':who(top[0])+' wins'}</h1><div class="big" style="color:var(--acc);font-size:46px;margin-top:6px">${upDown(net[ord[0]])}</div></div>
+    <div class="sheet"><div class="scroll"><table><thead><tr><th>Player</th><th>Started</th><th>Finished</th><th>Up or down</th></tr></thead><tbody>${ord.map(i=>`<tr><td><b>${who(i)}</b></td><td>${cash(P[i].bought)}</td><td>${cash(P[i].stack)}</td><td class="${udCls(net[i])}"><b>${upDown(net[i])}</b></td></tr>`).join('')}</tbody></table></div>
+    ${extra.length?`<p class="mute" style="margin:0">Started includes extra stacks taken: ${extra.map(e=>who(e.i)+(e.x>1?' ×'+e.x:'')).join(', ')}.</p>`:''}
+    ${host?'<button class="btn" data-a="again" style="margin-top:auto">Play again, same table</button><button class="btn ghost" data-a="newyes">Change game or settings</button>':'<p class="mute" style="margin-top:auto">The host can start another game.</p>'}
+    <div class="row"><button class="btn ghost small" style="flex:1" data-a="sheet">Score sheet</button><button class="btn ghost small" style="flex:1" data-a="copy">Copy results</button></div>${reactsHTML()}<button class="btn ghost small" data-a="leave" style="align-self:center">Leave</button></div>`}
+  const few=live.length<=2,ord=live.slice().sort((a,b)=>W.includes(b)-W.includes(a));
+  const shown=show?`<div class="shs ${few?'few':'lots'}">${ord.map(i=>{const w=W.includes(i);return `<div class="sh ${w?'w':''}"><div class="row"><div><b>${who(i)}</b>${few?'<span class="cap">, ':'<br><span class="cap">'}${esc(P[i].hand)}</span></div>${few?`<span class="bd ${w?'wait':''}">${w?(one?'Wins':'Splits'):'Loses'}</span>`:''}</div>${three(P[i].cards)}</div>`}).join('')}</div>`:'';
+  const dealIn=V.dealAt?Math.max(0,Math.ceil((V.dealAt-Date.now())/1000)):(G&&G.dealAt?Math.max(0,Math.ceil((G.dealAt-Date.now())/1000)):0),o=V.opts;
+  const broke=P.map((p,i)=>p.broke?i:-1).filter(i=>i>=0&&i!==my);
+  return `<div class="top" style="text-align:center"><p class="cap">Round ${V.r+1} of ${V.cfg.rounds} · ${why}</p><h2 style="font-size:32px;margin-top:4px;color:var(--acc)">${title}</h2></div>${shown}
+  <div class="sheet"><div class="stks" style="grid-template-columns:repeat(${V.n>5?4:V.n},minmax(0,1fr))">${P.map((p,i)=>`<div><span class="mute">${who(i)}</span><b>${cash(p.stack)}</b></div>`).join('')}</div>
+  ${over?'<button class="btn" data-a="tpfinal" style="margin-top:auto">See final standings</button>':`${'rebuy' in o?`<button class="btn gold" data-a="tp" data-k="rebuy" data-v="${o.rebuy}">You're out. Take another ${cash(o.rebuy)}</button><p class="mute" style="margin:0">Or do nothing and sit out.</p>`:''}${broke.length?`<p class="mute" style="margin:0">${andList(broke.map(who))} ${broke.length>1?'are':'is'} out of chips.</p>`:''}
+  ${reactsHTML()}<p class="mute" style="margin:auto 0 0;text-align:center" ${V.canDeal?'id="dealin"':''}>${!V.canDeal?'Waiting for someone to take another stack':dealIn?`Next round deals in ${dealIn}s`:'Dealing…'}</p>${host?`<button class="btn" data-a="next">${V.canDeal?'Deal now':'Finish the game'}</button>`:''}`}</div>`;
+}
+const HANDS=[['Trail','Three of the same card','S14 H14 C14'],['Pure sequence','In a row, same suit. A-K-Q, then A-2-3, then K-Q-J','D14 D13 D12'],['Sequence','In a row, mixed suits','S14 H13 D12'],['Colour','Same suit, not in a row','C14 C13 C10'],['Pair','Two of the same card','C14 D14 S13'],['High card','None of these, so your top card counts','S14 C13 H11']];
+function handsModal(){return `<div class="modal" data-a="closehands"><div class="sheet" data-stop="1" style="gap:6px;padding-top:14px"><div class="row" style="justify-content:space-between"><div><h2>Hands, best first</h2><p class="mute" style="margin:2px 0 4px">${V.cat>=0?'Yours is highlighted. Only you see this.':'See your cards to find yours here.'}</p></div><button class="btn ghost small" data-a="closehands">Close</button></div>
+  ${HANDS.map(([n,d,c],k)=>`<div class="hrk ${V.cat===5-k?'on':''}"><b>${k+1}</b><div><b>${n}</b><small>${d}</small></div>${three(c.split(' '))}</div>`).join('')}</div></div>`}
+function tpBox(){const c=TE.norm(cfg.tp),m=x=>cash(x,c.cur);
+  const st=(k,t,d,v,lo,hi)=>`<div class="step"><div><b>${t}</b><div class="mute">${d}</div></div><button class="mv" data-a="tpset" data-k="${k}" data-d="-1" ${lo?'disabled':''} aria-label="Lower ${t}">−</button><b style="min-width:66px">${v}</b><button class="mv" data-a="tpset" data-k="${k}" data-d="1" ${hi?'disabled':''} aria-label="Raise ${t}">+</button></div>`;
+  return `<div style="display:grid;gap:12px"><div><label>Virtual currency</label><div class="seg">${Object.entries(CUR).map(([k,x])=>`<button data-a="tpcur" data-k="${k}" class="${c.cur===k?'on':''}" aria-pressed="${c.cur===k}">${x[2]}</button>`).join('')}</div><p class="mute" style="margin:6px 0 0">For keeping score only. Nothing is paid in or out.</p></div>
+  ${st('stack','Starting stack','Everyone gets the same',m(c.stack),TE.norm({...c,stack:c.stack-50}).stack===c.stack,c.stack>=1000)}${st('boot','Big boot','Small boot is half of this',m(c.boot),c.boot<=2,c.boot>=20)}${st('limit','Pot limit','Everyone still in shows at this point',m(c.limit),TE.norm({...c,limit:c.limit-50}).limit===c.limit,c.limit>=2000)}${st('rounds','Rounds','',c.rounds,c.rounds<=5,c.rounds>=50)}
+  <div><label>What each turn costs</label><div class="cost"><div><b>${m(c.boot/2)}</b>Dealer boot</div><div><b>${m(c.boot)}</b>Left of dealer</div><div><b>${m(c.boot)}</b>Playing blind</div><div><b>${m(c.boot*2)}</b>Playing seen</div></div></div></div>`}
+function tpSheet(){const P=V.players;return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Score sheet</h2><button class="btn ghost small" data-a="closesheet">Close</button></div><p class="mute" style="margin:0">Won or lost each round.</p>
+  <div class="scroll"><table><thead><tr><th>Rnd</th>${P.map((p,i)=>`<th>${esc(i===V.seat?'You':p.name)}</th>`).join('')}</tr></thead><tbody>${V.history.map((h,r)=>`<tr><td>${r+1}</td>${h.net.map(x=>`<td class="${udCls(x)}">${upDown(x)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${P.length+1}" class="mute">No rounds finished yet</td></tr>`}</tbody><tfoot><tr><td><b>Total</b></td>${P.map((p,i)=>{const t=V.history.reduce((a,h)=>a+h.net[i],0);return `<td class="${udCls(t)}"><b>${upDown(t)}</b></td>`}).join('')}</tr></tfoot></table></div></div></div>`}
+function animateTP(tbl){
+  const k=V.startedAt+':tp:'+V.r,my3=document.getElementById('my3');
+  if(tpAnim.deal!==k){tpAnim.deal=k;tpAnim.seen=false;tpAnim.pot=V.pot;const f=centerOf(tbl);my3.querySelectorAll('.back,.card').forEach((el,j)=>{const b=centerOf(el);el.animate([{translate:`${f.x-b.x}px ${f.y-b.y}px`,scale:.4,opacity:0},{translate:'0 0',scale:1,opacity:1}],{duration:320,delay:j*90,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})}
+  const seenKey=V.seat+':'+(V.hand.length>0);
+  if(V.hand.length&&tpAnim.seen!==seenKey)my3.querySelectorAll('.card').forEach((el,j)=>el.animate([{transform:'rotateY(90deg)'},{transform:'rotateY(0)'}],{duration:260,delay:j*110,easing:'ease-out',fill:'backwards'}));
+  tpAnim.seen=seenKey;
+  if(V.pot!==tpAnim.pot){tpAnim.pot=V.pot;const el=document.getElementById('pot');if(el)el.animate([{scale:1},{scale:1.16},{scale:1}],{duration:320,easing:'ease-out'})}
+}
+const tpAnim={};
 function reactsHTML(){return `<div class="reacts">${REACTS.map(e=>`<button data-a="react" data-e="${e}" aria-label="React ${e}">${e}</button>`).join('')}<button data-a="phrases" aria-label="Send a phrase">💬</button></div>`}
-function phraseModal(){return `<div class="modal" data-a="closephr"><div class="sheet phr" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Say something</h2><button class="btn ghost small" data-a="closephr">Close</button></div>
+function phraseModal(){return `<div class="modal" data-a="closephr"><div class="sheet phr" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Say something</h2><button class="btn ghost small" data-a="closephr">Close</button></div>${V.game==='teenpatti'?`<div class="reacts">${REACTS.map(e=>`<button data-a="react" data-e="${e}" aria-label="React ${e}">${e}</button>`).join('')}</div>`:''}
   ${phraseGroups().map(([t,l])=>`<h3>${esc(t)}</h3><div class="pl">${l.map(x=>`<button data-a="react" data-e="${esc(x)}">${esc(x)}</button>`).join('')}</div>`).join('')}</div></div>`}
 function sheetModal(){
-  const P=V.players;
+  const P=V.players;if(V.game==='teenpatti')return tpSheet();
   if(V.game==='sevens')return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Score sheet</h2><button class="btn ghost small" data-a="closesheet">Close</button></div><p class="mute" style="margin:0">Penalty points. Lowest total wins.</p>
   <div class="scroll"><table><thead><tr><th>Rnd</th>${P.map((p,i)=>`<th>${esc(i===V.seat?'You':p.name)}</th>`).join('')}</tr></thead><tbody>${V.history.map((h,r)=>`<tr><td>${r+1}</td>${h.pts.map(x=>`<td>${x?x:'<b class="plus">0</b>'}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${P.length+1}" class="mute">No rounds finished yet</td></tr>`}</tbody><tfoot><tr><td><b>Total</b></td>${P.map(p=>`<td><b>${p.total}</b></td>`).join('')}</tr></tfoot></table></div></div></div>`;
   return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Score sheet</h2><button class="btn ghost small" data-a="closesheet">Close</button></div>
@@ -844,12 +1109,21 @@ const GUIDE7=[
  ['4. Score',()=>`<div class="gcs">${gCard('S1','1')}${gCard('D5','5')}${gCard('C11','11')}${gCard('H13','13')}</div><p class="gl">1 + 5 + 11 + 13 = 30 penalty points</p>`,['The round stops as soon as someone runs out. Cards left in your hand count at <b>face value</b>: A is 1, J 11, Q 12, K 13.','The game ends after a set number of rounds, when someone reaches the score limit, or whichever comes first. The host picks.']],
  ['Using the screen',()=>`<div class="gcs">${gCard('S6','Fits','win')}${gCard('H13','Doesn\'t','dim')}</div>`,['Cards you can play <b>light up</b> on your turn. Tap one to see where it goes, then tap <b>Play</b>. Or drag it up.','The number under each name is how many cards they have left. <b>D</b> marks the dealer.','Tap <b>≡</b> for card size, the score sheet and this guide.']]
 ];
-const guideSet=()=>(mode==='game'&&V?V.game==='sevens':cfg.game==='sevens')?GUIDE7:GUIDE;
+const GUIDET=[
+ ['The idea',()=>`<div class="c3" style="gap:8px">${BACK.repeat(3).replace(/class="back"/g,'class="back" style="width:56px;height:80px"')}</div><p class="gl">Three cards each, one pot</p>`,['Everyone gets <b>3 cards</b>, face down. Stay in by paying your turn, or <b>pack</b> and drop out.','Take the pot by being the last one in, or by having the best hand at a <b>show</b>.','All money is virtual and only keeps score.']],
+ ['1. The boot',()=>`<div class="gbid"><div>Dealer<b>1</b></div><div class="d">On the left<b>2</b></div></div><p class="gl">Small boot and big boot</p>`,['Before the cards, the <b>dealer</b> pays the small boot and the player on their left pays the <b>big boot</b>.','The next player goes first. The deal moves round every round.']],
+ ['2. Blind or seen',()=>`<div class="gbid"><div>Blind<b>2</b></div><div class="d">Seen<b>4</b></div></div><p class="gl">Once you look, every turn costs double</p>`,['Play <b>blind</b> and pay the stake, which starts at the big boot. Look at your cards and you are <b>seen</b>: you pay double.','You can look at any time, even when it isn\'t your turn. There\'s no going back.','A <b>raise</b> doubles the stake for everyone after you.']],
+ ['3. Show',()=>`<div class="gbid"><div>Blind show<b>2</b></div><div class="d">Seen show<b>4</b></div></div><p class="gl">Only when two players are left</p>`,['With <b>two players left</b>, either can pay for a show on their turn. Both hands turn over and the best one wins.','If the hands are exactly equal, whoever paid for the show loses.','When the pot reaches its <b>limit</b>, everyone still in shows. Equal hands split the pot.']],
+ ['4. Sideshow',()=>`<div class="gbid"><div>Papa<b>Seen</b></div><div class="d">You<b>Seen</b></div></div><p class="gl">Compare with the player before you</p>`,['With three or more in, if you and the player before you have <b>both seen</b>, you can pay your turn and ask for a sideshow.','They can say no. If they accept, only you two see the cards and the <b>lower hand packs</b>. If equal, whoever asked packs.']],
+ ['Running out',()=>`<div class="gsc"><small>Started</small><small>Finished</small><small>Up or down</small><span>100</span><span>168</span><span class="plus">+68</span><span>200</span><span>36</span><span class="no">−164</span></div>`,['If you can\'t cover your turn, go <b>all in</b> with what you have. Everyone still in shows, and the best hand takes the whole pot.','Out of chips? Take another stack between rounds, or sit out. Extra stacks count against you at the end.']],
+ ['Using the screen',()=>`<span class="bd sn" style="font-size:16px;padding:4px 12px">Seen ${'4'}</span><span class="bd" style="font-size:16px;padding:4px 12px">Blind 2</span><p class="gl">What each player last paid</p>`,['Tap <b>Hands</b> at any time to check which hand beats which.','Tap <b>💬</b> to react or say something. <b>D</b> marks the dealer.','Tap <b>≡</b> for the score sheet and this guide.']]
+];
+const guideSet=()=>({sevens:GUIDE7,teenpatti:GUIDET})[mode==='game'&&V?V.game:cfg.game]||GUIDE;
 let gPage=-1;const guideEl=document.getElementById('guide');
 function drawGuide(){
   if(gPage<0){guideEl.innerHTML='';return}
   const GD=guideSet(),[t,pic,pts]=GD[gPage],last=gPage===GD.length-1;
-  guideEl.innerHTML=`<div class="modal guide" data-g="close"><div class="sheet" role="dialog" aria-modal="true" aria-label="How to play"><div class="row" style="justify-content:space-between"><div><p class="mute" style="margin:0">How to play ${GD===GUIDE7?'Sevens':'Judgment'}</p><h2>${t}</h2></div><button class="btn ghost small" data-g="close">Close</button></div>
+  guideEl.innerHTML=`<div class="modal guide" data-g="close"><div class="sheet" role="dialog" aria-modal="true" aria-label="How to play"><div class="row" style="justify-content:space-between"><div><p class="mute" style="margin:0">How to play ${GD===GUIDET?'Teen Patti':GD===GUIDE7?'Sevens':'Judgment'}</p><h2>${t}</h2></div><button class="btn ghost small" data-g="close">Close</button></div>
   <div class="gpic">${pic()}</div><ul>${pts.map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="gdots" aria-label="Page ${gPage+1} of ${GD.length}">${GD.map((_,i)=>`<i class="${i===gPage?'on':''}"></i>`).join('')}</div>
   <div class="row">${gPage?'<button class="btn ghost" data-g="back">Back</button>':''}<button class="btn" data-g="${last?'close':'next'}">${last?'Got it':'Next'}</button></div></div></div>`;
@@ -863,7 +1137,7 @@ function menuModal(){
   return `<div class="modal" data-a="closemenu"><div class="sheet menu" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Menu</h2><button class="btn ghost small" data-a="closemenu">Close</button></div>
   <button data-a="sheet"><span>Score sheet</span><span>›</span></button>
   <button data-a="guide"><span>How to play</span><span>›</span></button>
-  <div><p style="font-weight:700;margin:6px 0 8px">Card size <span class="mute" style="font-weight:400">· only on this phone</span></p><div class="szs" role="radiogroup" aria-label="Card size">${Object.entries(SIZES).map(([k,z])=>`<button data-a="size" data-k="${k}" role="radio" aria-checked="${prefs.size===k}" class="${prefs.size===k?'on':''}"><span class="card" style="width:${z.w*.7}px;height:${z.h*.7}px;font-size:${z.ix*.75}px"><span class="ix"><span>A</span><i>♠</i></span></span><span>${z.n}</span></button>`).join('')}</div></div>
+  ${V.game==='teenpatti'?'<button data-a="hands"><span>Hands, best first</span><span>›</span></button>':`<div><p style="font-weight:700;margin:6px 0 8px">Card size <span class="mute" style="font-weight:400">· only on this phone</span></p><div class="szs" role="radiogroup" aria-label="Card size">${Object.entries(SIZES).map(([k,z])=>`<button data-a="size" data-k="${k}" role="radio" aria-checked="${prefs.size===k}" class="${prefs.size===k?'on':''}"><span class="card" style="width:${z.w*.7}px;height:${z.h*.7}px;font-size:${z.ix*.75}px"><span class="ix"><span>A</span><i>♠</i></span></span><span>${z.n}</span></button>`).join('')}</div></div>`}
   ${tog('buzz','Buzz on my turn')}${tog('sound','Sounds')}
   ${G?'<button data-a="newgame"><span>New game</span><span>›</span></button>':''}
   <button data-a="leave"><span>Leave table</span><span>›</span></button></div></div>`;
@@ -877,7 +1151,8 @@ function centerOf(el){const r=el.getBoundingClientRect();return {x:r.left+r.widt
 function animate(){
   if(reduce()||!Element.prototype.animate)return;
   const tbl=document.getElementById('table');
-  if(tbl&&V.game==='sevens')animate7(tbl);
+  if(tbl&&V.game==='teenpatti')animateTP(tbl);
+  else if(tbl&&V.game==='sevens')animate7(tbl);
   else if(tbl){
     const roundKey=V.startedAt+':'+V.r;
     tbl.querySelectorAll('.tc').forEach(el=>{const k=roundKey+':'+el.dataset.tc;if(flown.has(k))return;flown.add(k);
@@ -904,7 +1179,7 @@ function animate7(tbl){
   const el=tbl.querySelector(`[data-pc="${l.card}"]`);if(!el)return;const a=centerOf(seat),b=centerOf(el);el.style.zIndex=5;el.style.position='relative';
   el.animate([{transform:`translate(${a.x-b.x}px,${a.y-b.y}px) scale(.55)`,opacity:.4},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
-function bubAt(seat){if(V.game!=='sevens'){const p=seatPos(seat);return {c:'',l:p.x+'%',t:(p.y-9)+'%'}}
+function bubAt(seat){if(V.game!=='sevens'){const p=V.game==='teenpatti'?tpPos(seat):seatPos(seat);return {c:'',l:p.x+'%',t:(p.y-9)+'%'}}
   const k=(seat-V.seat+V.n)%V.n,c=cols7(V.n);return {c:' dn',l:`clamp(84px,${((k%c)+.5)/c*100}%,calc(100% - 84px))`,t:(50+Math.floor(k/c)*88)+'px'}}
 let liveReacts=[];
 function reactBubbles(){const now=Date.now();liveReacts=liveReacts.filter(r=>now-r.at<2600);return liveReacts.map(r=>{const s=bubAt(r.seat);return `<div class="bub${PHRASES.includes(r.e)?' txt':''}${s.c}" style="left:${s.l};top:${s.t};animation-delay:-${now-r.at}ms">${r.e}</div>`}).join('')}
@@ -923,9 +1198,9 @@ app.addEventListener('pointercancel',()=>{if(drag){drag.el.style.transform=drag.
 
 /* ---------- actions ---------- */
 function needName(){const el=document.getElementById('nm');const v=(el?el.value:me.name).trim().slice(0,16);if(!v){err='Enter your name first.';render();setTimeout(()=>document.getElementById('nm')?.focus());return false}me.name=v;LS.set('jl-me',me);err='';return true}
-function resetNet(){netClose();clearTimeout(trickTimer);clearTimeout(dealTimer);clearTimeout(botTimer);botKey='';showPhrases=false;amHost=false;demo=false;demoSeat=0}
+function resetNet(){netClose();clearTimeout(trickTimer);clearTimeout(dealTimer);clearTimeout(botTimer);botKey='';showPhrases=false;showHands=false;amHost=false;demo=false;demoSeat=0}
 function startGameHost(){
-  const E=cfg.game==='sevens'?SE:JE;if(lobby.length<GAMES[cfg.game].min)return;sel=null;bidSel=null;G=E.newGame(code,lobby,firstDealer,Math.random,cfg);G.startedAt=Date.now();G.players.forEach(p=>p.connected=demo||!!p.bot||p.cid===me.cid||Date.now()-(lastSeen[p.cid]||0)<25000);E.startRound(G);mode='game';afterMove();
+  const E=ENG[cfg.game]||JE;if(lobby.length<GAMES[cfg.game].min||lobby.length>(GAMES[cfg.game].max||13))return;sel=null;bidSel=null;G=E.newGame(code,lobby,firstDealer,Math.random,cfg);if(demo)G.autoBuy=true;G.startedAt=Date.now();G.players.forEach(p=>p.connected=demo||!!p.bot||p.cid===me.cid||Date.now()-(lastSeen[p.cid]||0)<25000);E.startRound(G);mode='game';afterMove();
 }
 app.addEventListener('input',e=>{if(e.target.id==='nm')me.name=e.target.value;if(e.target.id==='jc')jcVal=e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
 app.addEventListener('change',e=>{if(e.target.id==='fd'){firstDealer=+e.target.value;hostSave();hostBroadcast()}if(e.target.id==='down'){cfg.down=e.target.checked;hostSave();hostBroadcast();render()}});
@@ -954,6 +1229,11 @@ app.addEventListener('click',async e=>{
   if(a==='play7'){if(sel)move('play',sel);return}
   if(a==='pass'){move('pass');return}
   if(a==='start'){startGameHost();return}
+  if(a==='tp'){move('tp',b.dataset.k,+b.dataset.v);return}
+  if(a==='tpfinal'){tpFinal=true;render();return}
+  if(a==='hands'){showMenu=false;showHands=true;render();return}
+  if(a==='closehands'){if(e.target.closest('[data-stop]')&&!e.target.closest('button'))return;showHands=false;render();return}
+  if((a==='tpcur'||a==='tpset')&&amHost&&!G){const c=TE.norm(cfg.tp),k=b.dataset.k;if(a==='tpcur')c.cur=k;else c[k]+=({stack:50,boot:2,limit:50,rounds:5})[k]*+b.dataset.d;cfg.tp=TE.norm(c);hostSave();hostBroadcast();render();return}
   if(a==='pickbid'){bidSel=+b.dataset.v;render();return}
   if(a==='bid'){if(bidSel!==null)move('bid',bidSel);return}
   if(a==='card'){if(b.dataset.dragged){delete b.dataset.dragged;return}const c=b.dataset.c;if(!V||V.turn!==V.seat||V.phase!=='play')return;if(sel===c)move('play',c);else{sel=c;render()}return}
@@ -977,6 +1257,8 @@ app.addEventListener('click',async e=>{
   if(a==='newno'){confirmNew=false;render();return}
   if(a==='newyes'&&G){confirmNew=false;hostEndGame();return}
   if(a==='again'&&G){lobby=G.players.map(p=>({cid:p.cid,name:p.name,connected:p.connected,...(p.bot?{bot:p.bot}:{})}));firstDealer=(G.firstDealer+1)%lobby.length;G=null;V=null;startGameHost();return}
+  if(a==='copy'&&V&&V.game==='teenpatti'){const P=V.players,net=i=>P[i].stack-P[i].bought,t=[`Teen Patti ${new Date().toLocaleDateString()} · ${V.history.length} rounds · virtual money`].concat(P.map((p,i)=>i).sort((x,y)=>net(y)-net(x)).map((i,k)=>`${k+1}. ${P[i].name}${P[i].bot?' (bot)':''} ${upDown(net(i))}`)).join('\n');
+    try{await navigator.clipboard.writeText(t);status='Results copied.'}catch(x){status='Copy did not work on this phone.'}render();setTimeout(()=>{status='';render()},2500);return}
   if(a==='copy'&&V&&V.game==='sevens'){const P=V.players,t=[`Sevens ${new Date().toLocaleDateString()} · ${P.length} players · lowest wins`].concat(P.map((p,i)=>i).sort((x,y)=>P[x].total-P[y].total).map(i=>`${1+P.filter(p=>p.total<P[i].total).length}. ${P[i].name}${P[i].bot?' (bot)':''} ${P[i].total}`)).join('\n');
     try{await navigator.clipboard.writeText(t);status='Results copied.'}catch(x){status='Copy did not work on this phone.'}render();setTimeout(()=>{status='';render()},2500);return}
   if(a==='copy'&&V){const P=V.players,lines=[`Judgment ${new Date().toLocaleDateString()} · ${P.length} players`].concat(P.map((p,i)=>i).sort((x,y)=>P[y].total-P[x].total).map((i,k)=>`${k+1}. ${P[i].name}${P[i].bot?' (bot)':''} ${P[i].total}`));
