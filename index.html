@@ -210,6 +210,33 @@ th:first-child,td:first-child{text-align:left}
 .stks{display:grid;gap:8px 4px;text-align:center}.stks b{display:block;font-size:17px}.stks .mute{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cost{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.cost div{background:var(--chip);border-radius:12px;padding:9px 3px;font-size:13px;line-height:1.3}.cost b{display:block;font-size:17px}
 .up{color:var(--okInk)}.dn2{color:var(--badInk)}:root[data-theme=night] .up{color:#3ee0a1}:root[data-theme=night] .dn2{color:#ff8fa3}
+/* court piece: your team is always the accent colour, the other team always blue */
+:root{--t2:#a9d3f5;--t2Ink:#10304a}
+.tiles{grid-auto-rows:1fr}.tpic .back{width:50px;height:72px}
+.trk{position:relative;width:124px;height:112px}.trk .card{position:absolute;width:40px;height:56px;font-size:14px;padding:4px 5px;border-radius:6px}.trk .card .s{font-size:18px}.tpic .trk .card:nth-child(n){margin:0;transform:none}.tpic .trk .card:nth-child(1){left:42px;top:0}.tpic .trk .card:nth-child(2){left:84px;top:28px}.tpic .trk .card:nth-child(3){left:42px;top:56px}.tpic .trk .card:nth-child(4){left:0;top:28px}.tpic .trk .card:nth-child(1){outline:3px solid var(--acc);z-index:1}
+.seg.g4{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+.seat.us .av{background:var(--acc);color:var(--accInk)}.seat.op .av{background:var(--t2);color:var(--t2Ink)}
+.courtT .seat.turn .av{border-color:transparent;box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(255,255,255,.2);animation:none}
+.courtT .seat{width:62px}.courtT .snm{max-width:62px}.courtT .snm.pt{max-width:none;color:var(--acc)}
+.tk{position:absolute;display:flex;flex-direction:column;gap:4px;z-index:1;font-size:13px;font-weight:700;line-height:1.1}.tk b{font:700 24px/1 var(--title)}
+.tk.op{left:8px;top:8px;color:var(--t2)}.tk.us{right:8px;bottom:4px;align-items:flex-end;color:var(--acc)}.tk small{font-size:12px;color:#fff}
+.slots{display:grid;grid-template-columns:repeat(7,15px);gap:3px}.slots i{height:21px;border-radius:3px;border:1.5px dashed rgba(255,255,255,.45)}
+.slots i.f{border:2px solid #fffdf7;background:#c98f12}.tk.op .slots i.f{background:#3f86bd}:root[data-theme=night] .tk.us .slots i.f{background:#ff7a59}
+.trp{position:absolute;left:8px;bottom:4px;display:flex;align-items:flex-end;gap:8px;font-size:12px;font-weight:700;line-height:1.3;z-index:1}.trp>span:last-child{max-width:76px;overflow-wrap:anywhere}.trp em{font-style:normal;color:var(--acc)}.trp em.op{color:var(--t2)}
+.deckp{width:54px;height:72px;margin:0 auto 10px;border-radius:7px;background:#a32735;border:3px solid #fffdf7;box-shadow:3px 3px 0 -1px #8a1f2b,4px 4px 0 #fffdf7;display:grid;place-items:center;color:#f2c14e;font-size:24px}
+.suits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.suits button{height:66px;padding:0;border-radius:12px;border:2px solid var(--line);background:#fffdf7;color:#14201b;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.suits button span{font-size:30px;line-height:1}.suits button.r span{color:#d6333f}.suits button.on{border:4px solid var(--acc);background:#fdf1cf}
+.fan{position:relative;width:320px;height:152px;margin:8px auto 0}
+.fan i{position:absolute;left:126px;top:20px;width:68px;height:98px;border-radius:9px;background:var(--acc);color:var(--accInk);border:4px solid #fffdf7;box-shadow:0 3px 8px rgba(0,0,0,.35);transform-origin:50% 210%;padding:8px 0 0 7px;font:700 24px/1 var(--title);text-align:left}
+.fan.op i{background:var(--t2);color:var(--t2Ink)}
+.trow{display:grid;grid-template-columns:12px minmax(0,1fr) 54px 54px 50px;gap:8px;align-items:center;background:rgba(0,0,0,.22);border-radius:12px;padding:10px 14px;min-height:64px}
+.trow.h{background:none;min-height:0;padding:0 14px;font-size:13px;color:var(--soft)}.trow>:nth-child(n+3){text-align:center}.trow>:last-child{text-align:right}
+.trow b.t{font:700 28px/1 var(--title)}.tdot{width:12px;height:12px;border-radius:50%;background:var(--acc)}.tdot.op{background:var(--t2)}
+.num.a{background:var(--acc);color:var(--accInk)}.num.b{background:var(--t2);color:var(--t2Ink)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;font-weight:700;font-size:15px}.vs span{border-radius:12px;padding:10px 6px;background:var(--acc);color:var(--accInk);overflow-wrap:anywhere}.vs span:last-child{background:var(--t2);color:var(--t2Ink)}
+@media (max-height:740px){.deckp{display:none}}
+@media (max-width:350px){.tile b{font-size:21px}.trk{flex:none;transform:scale(.86)}.slots{grid-template-columns:repeat(7,12px);gap:2px}}
 @media (prefers-reduced-motion:reduce){.seat.turn .av{animation:none}.bub{animation:none}.hand .card{transition:none}}
 </style>
 </head>
@@ -617,6 +644,131 @@ root.TE={MIN,MAX,CATS,norm,rate,handName,deck,newGame,startRound,options,act,res
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 
+<script id="engineC">
+/* ---------- Court Piece engine (host only). 4 players, two teams: seats 0+2 and 1+3. Aces high. ---------- */
+(function(root){
+const SUITS=['S','H','C','D'],SIDE={S:0,H:1,C:2,D:3},MIN=4,NEED=7;
+const su=c=>c[0],rk=c=>+c.slice(1),team=s=>s%2,JE=root.JE,shuffle=JE.shuffle,winnerOf=JE.trickWinner;
+const DECK=SUITS.flatMap(s=>Array.from({length:13},(_,i)=>s+(i+2)));
+const sortHand=h=>h.slice().sort((a,b)=>SIDE[su(a)]-SIDE[su(b)]||rk(b)-rk(a));
+const endCfg=c=>{c=c||{};return {end:['rounds','courts','both'].includes(c.end)?c.end:'rounds',rounds:Math.max(1,Math.min(40,c.rounds||10)),courts:Math.max(1,Math.min(10,c.courts||1))}};
+function newGame(code,players,firstDealer,rnd=Math.random,cfg={}){
+  return {game:'court',code,phase:'lobby',players:players.map(p=>p.bot?{cid:p.cid,name:p.name,bot:p.bot}:{cid:p.cid,name:p.name}),end:endCfg(cfg.cp),
+    r:-1,dealer:firstDealer||0,caller:0,trump:null,hands:{},rest:{},won:[0,0],turn:0,leader:0,trick:[],lastTrick:null,played:[],totals:[0,0],courts:[0,0],history:[],seq:0};
+}
+function startRound(G,rnd=Math.random){
+  const h=G.history[G.history.length-1];
+  if(h&&h.team!==team(h.caller))G.dealer=(G.dealer+1)%4; // the caller's team lost, so the call moves on one seat
+  G.r++;G.caller=(G.dealer+1)%4;
+  const d=shuffle(DECK,rnd);G.hands={};G.rest={};
+  for(let i=0;i<4;i++){const c=d.slice(i*13,i*13+13);G.hands[i]=sortHand(c.slice(0,5));G.rest[i]=c.slice(5)}
+  G.trump=null;G.won=[0,0];G.trick=[];G.lastTrick=null;G.played=[];G.turn=G.leader=G.caller;G.phase='call';G.seq++;return G;
+}
+function applyCall(G,seat,s){
+  if(G.phase!=='call'||G.turn!==seat||!SUITS.includes(s))return false;
+  G.trump=s;for(let i=0;i<4;i++)G.hands[i]=sortHand(G.hands[i].concat(G.rest[i]));
+  G.rest={};G.phase='play';G.turn=G.leader=G.caller;G.seq++;return true;
+}
+const legalFrom=(h,trick)=>{if(!trick.length)return h.slice();const f=h.filter(c=>su(c)===su(trick[0].card));return f.length?f:h.slice()};
+function legalCards(G,seat){return G.phase==='play'&&G.turn===seat?legalFrom(G.hands[seat]||[],G.trick):[]}
+function applyPlay(G,seat,card){
+  if(!legalCards(G,seat).includes(card))return false;
+  G.played.push({seat,card,led:G.trick.length?su(G.trick[0].card):null});G.hands[seat]=G.hands[seat].filter(c=>c!==card);G.trick.push({seat,card});
+  if(G.trick.length===4){const w=winnerOf(G.trick,G.trump);G.won[team(w)]++;G.lastTrick={trick:G.trick.slice(),winner:w};G.phase='trickEnd';G.turn=-1}
+  else G.turn=(seat+1)%4;
+  G.seq++;return true;
+}
+const byCourts=G=>G.end.end!=='rounds'&&Math.max(...G.courts)>=G.end.courts;
+const isOver=G=>byCourts(G)||(G.end.end!=='courts'&&G.r+1>=G.end.rounds);
+// 7 tricks to nil is a court: the round stops there, so the other team having none means the first 7 in a row
+function resolveTrick(G){
+  if(G.phase!=='trickEnd')return false;
+  const w=G.lastTrick.winner,t=team(w);G.trick=[];
+  if(G.won[t]>=NEED){
+    const court=G.won[1-t]===0,pts=[0,0];pts[t]=court?2:1;G.totals[t]+=pts[t];if(court)G.courts[t]++;
+    G.history.push({dealer:G.dealer,caller:G.caller,trump:G.trump,won:G.won.slice(),team:t,court,pts});
+    G.phase=isOver(G)?'over':'roundEnd';G.turn=-1;
+  }else{G.phase='play';G.leader=G.turn=w}
+  G.seq++;return true;
+}
+function nextRound(G,rnd){if(G.phase!=='roundEnd')return false;startRound(G,rnd);return true}
+// -1 = level on points
+const gameWinner=G=>{const a=byCourts(G)?G.courts:G.totals;return a[0]===a[1]?-1:a[0]>a[1]?0:1};
+const nextCaller=G=>{const h=G.history[G.history.length-1];return h.team===team(h.caller)?h.caller:(h.caller+1)%4};
+/* ---------- bots: see only their own hand, the table, trump and cards already played ---------- */
+function botCall(G,seat,level,rnd=Math.random){
+  const h=G.hands[seat],v=s=>h.filter(c=>su(c)===s).reduce((a,c)=>a+2.2+Math.max(0,rk(c)-9)*0.45,0)+(level==='easy'?rnd()*3:0);
+  return SUITS.slice().sort((a,b)=>v(b)-v(a))[0];
+}
+// plain good habits, used by medium bots and to play out hard bots' guesses. gone = cards already played
+function pick(h,trick,T,gone,seat,callTeam){
+  const L=legalFrom(h,trick);if(L.length===1)return L[0];
+  const cost=c=>rk(c)+(su(c)===T?20:0),low=a=>a.reduce((x,c)=>cost(c)<cost(x)?c:x),high=a=>a.reduce((x,c)=>cost(c)>cost(x)?c:x);
+  const boss=c=>{for(let r=rk(c)+1;r<=14;r++){const k=su(c)+r;if(!gone.has(k)&&!h.includes(k))return false}return true};
+  const len=s=>h.reduce((a,c)=>a+(su(c)===s),0);
+  if(!trick.length){
+    const tr=L.filter(c=>su(c)===T),side=L.filter(c=>su(c)!==T);
+    let out=0;for(let r=2;r<=14;r++)if(!gone.has(T+r)&&!h.includes(T+r))out++;
+    if(out&&tr.length>=(callTeam?3:5)){const b=tr.filter(boss);if(b.length)return high(b)}
+    const sb=side.filter(boss);if(sb.length)return sb.reduce((x,c)=>len(su(c))<len(su(x))?c:x);
+    if(!side.length)return boss(high(tr))?high(tr):low(tr);
+    return side.reduce((x,c)=>{const a=len(su(c)),b=len(su(x));return a>b||(a===b&&rk(c)<rk(x))?c:x});
+  }
+  const w=winnerOf(trick,T),best=trick.find(t=>t.seat===w).card,last=trick.length===3,mate=w%2===seat%2;
+  const beats=c=>su(c)===su(best)?rk(c)>rk(best):su(c)===T;
+  const W=L.filter(beats);
+  if(!W.length)return low(L);
+  if(mate&&(last||boss(best)||(su(best)===T&&rk(best)>=11)||rk(best)>=13))return low(L);
+  if(last)return low(W);
+  const b=W.filter(boss);if(b.length)return low(b);
+  if(mate)return low(L);
+  if(trick.length===1&&su(W[0])!==T)return low(L); // second to play without the top card: wait for partner
+  return su(low(W))===T?low(W):high(W.filter(c=>su(c)!==T));
+}
+// deal the unseen cards at random, never giving a player a suit they have already shown they don't have
+function guess(G,seat,gone,rnd){
+  const mine=G.hands[seat],no=[{},{},{},{}];G.played.forEach(p=>{if(p.led&&su(p.card)!==p.led)no[p.seat][p.led]=1});
+  const unk=shuffle(DECK.filter(c=>!gone.has(c)&&!mine.includes(c)),rnd);
+  for(let tries=0;;tries++){
+    const out=[[],[],[],[]],room=[0,1,2,3].map(i=>i===seat?0:G.hands[i].length);out[seat]=mine.slice();let ok=true;
+    const ways=c=>room.filter((x,i)=>i!==seat&&!no[i][su(c)]).length;
+    for(const c of unk.map(c=>[c,ways(c)+rnd()*.5]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])){
+      let o=[0,1,2,3].filter(i=>room[i]>0&&!no[i][su(c)]);if(!o.length){ok=false;o=[0,1,2,3].filter(i=>room[i]>0)}
+      let t=rnd()*o.reduce((a,i)=>a+room[i],0),p=o[o.length-1];for(const i of o){t-=room[i];if(t<=0){p=i;break}}
+      out[p].push(c);room[p]--;
+    }
+    if(ok||tries>=6)return out;
+  }
+}
+function rollout(G,hands,seat,first){
+  const h=hands.map(x=>x.slice()),won=G.won.slice(),gone=new Set(G.played.map(p=>p.card)),ct=team(G.caller);
+  let trick=G.trick.slice(),t=seat,c=first;
+  for(;;){
+    c=c||pick(h[t],trick,G.trump,gone,t,team(t)===ct);h[t].splice(h[t].indexOf(c),1);gone.add(c);trick.push({seat:t,card:c});c=null;
+    if(trick.length===4){t=winnerOf(trick,G.trump);trick=[];if(++won[t%2]>=NEED)break}else t=(t+1)%4;
+  }
+  const me=team(seat),w=won[me]>=NEED,court=won[w?1-me:me]===0;
+  return (w?1:-1)*(court?2:1)+0.03*(won[me]-won[1-me]);
+}
+function botPlay(G,seat,level,rnd=Math.random){
+  const L=legalCards(G,seat);if(!L.length)return null;if(L.length===1)return L[0];
+  if(level==='easy'&&rnd()<0.35)return L[Math.floor(rnd()*L.length)];
+  const gone=new Set(G.played.map(p=>p.card));
+  if(level!=='hard')return pick(G.hands[seat],G.trick,G.trump,gone,seat,team(seat)===team(G.caller));
+  const sc={};L.forEach(c=>sc[c]=0);const N=60;
+  for(let k=0;k<N;k++){const H=guess(G,seat,gone,rnd);L.forEach(c=>{sc[c]+=rollout(G,H,seat,c)})}
+  return L.slice().sort((a,b)=>sc[b]-sc[a]||rk(a)-rk(b))[0];
+}
+function view(G,seat){
+  return {game:'court',code:G.code,phase:G.phase,seat,n:4,players:G.players.map((p,i)=>({name:p.name,cid:p.cid,connected:p.connected!==false,bot:p.bot||null,count:(G.hands[i]||[]).length})),
+    r:G.r,end:G.end,dealer:G.dealer,caller:G.caller,trump:G.trump,turn:G.turn,leader:G.leader,trick:G.trick,lastTrick:G.lastTrick,won:G.won,totals:G.totals,courts:G.courts,
+    winner:G.phase==='over'?gameWinner(G):-1,nextCaller:G.phase==='roundEnd'?nextCaller(G):-1,
+    hand:G.hands[seat]||[],legalCards:legalCards(G,seat),history:G.history,seq:G.seq,startedAt:G.startedAt||0};
+}
+root.CE={MIN,MAX:4,NEED,SUITS,DECK,endCfg,newGame,startRound,applyCall,legalCards,applyPlay,resolveTrick,nextRound,botCall,botPlay,view};
+})(typeof window!=='undefined'?window:globalThis);
+</script>
+
 <script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
 
 <script>
@@ -636,16 +788,18 @@ const PHRASE_GROUPS=[['Banter and praise',['Shabash! 👏','Well played','Nice b
   ['Pace',['Jaldi karo ⏳','Thinking… 🤔','Your turn!','One sec']],
   ['Wrapping up',['Good game 🤝','Rematch?','Chai break ☕']]];
 const PHRASES7=['Blocking',["Who's holding it? 👀",'Release it, please 🙏',"Sorry, I'm blocking 😇",'Pass again 😩','Stuck with a King 💀','Last card! 🔥']];
-const phraseGroups=()=>V&&V.game==='teenpatti'?PHRASE_GROUPS.filter((g,i)=>i!==1).map((g,i)=>i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):V&&V.game==='sevens'?PHRASE_GROUPS.map((g,i)=>i===1?PHRASES7:i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):PHRASE_GROUPS;
-const PHRASES=PHRASE_GROUPS.concat([PHRASES7]).flatMap(g=>g[1]);
+const PHRASESC=['Teamwork',['Come on, partner! 💪','Well saved!','Leave it to me 😏','Great call 👌','Court incoming 🔥','We need this one']];
+const phraseGroups=()=>V&&V.game==='court'?PHRASE_GROUPS.map((g,i)=>i===1?PHRASESC:i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):V&&V.game==='teenpatti'?PHRASE_GROUPS.filter((g,i)=>i!==1).map((g,i)=>i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):V&&V.game==='sevens'?PHRASE_GROUPS.map((g,i)=>i===1?PHRASES7:i===0?[g[0],g[1].filter(x=>x!=='Nice bid')]:g):PHRASE_GROUPS;
+const PHRASES=PHRASE_GROUPS.concat([PHRASES7,PHRASESC]).flatMap(g=>g[1]);
 const okReact=e=>REACTS.includes(e)||PHRASES.includes(e);
 const LVL={easy:'Easy',medium:'Medium',hard:'Hard'};
 const reduce=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-const GAMES={judgment:{n:'Judgment',d:'Bid your tricks, then win exactly that many',min:2},sevens:{n:'Sevens',d:'Build out from the 7s and empty your hand first',min:3},teenpatti:{n:'Teen Patti',d:'Three cards, blind or seen. Take the pot',min:3,max:7}};
-const ENG={judgment:JE,sevens:SE,teenpatti:TE},eng=()=>G&&ENG[G.game]||JE;
-const baseCfg=()=>({game:'judgment',peak:0,down:true,theme:'felt',sv:{end:'rounds',rounds:0,target:100},tp:{}});
-let cfg=Object.assign(baseCfg(),{game:GAMES[LS.get('jl-game')]?LS.get('jl-game'):'judgment'}),jcVal='',confirmNew=false,startedAt=0,mode='home',err='',amHost=false,G=null,V=null,prevV=null,code='',sel=null,bidSel=null,showSheet=false,showMenu=false,status='',confirmLeave=false,lobby=[],trickTimer=null,dealTimer=null,firstDealer=0,showPhrases=false,showHands=false,tpFinal=false,botTimer=null,botKey='';
+const GAMES={judgment:{n:'Judgment',d:'Bid your tricks, then win exactly that many',min:2},sevens:{n:'Sevens',d:'Build out from the 7s and empty your hand first',min:3},teenpatti:{n:'Teen Patti',d:'Three cards, blind or seen. Take the pot',min:3,max:7},court:{n:'Court Piece',d:'Two teams. Call trump, then take 7 tricks',min:4,max:4}};
+const gmax=()=>GAMES[cfg.game].max||13,ACT=p=>p==='bid'||p==='play'||p==='call',isC=x=>!!x&&x.game==='court',isJ=x=>!!x&&!x.game;
+const ENG={judgment:JE,sevens:SE,teenpatti:TE,court:CE},eng=()=>G&&ENG[G.game]||JE;
+const baseCfg=()=>({game:'judgment',peak:0,down:true,theme:'felt',sv:{end:'rounds',rounds:0,target:100},tp:{},cp:{end:'rounds',rounds:10,courts:1}});
+let cfg=Object.assign(baseCfg(),{game:GAMES[LS.get('jl-game')]?LS.get('jl-game'):'judgment'}),jcVal='',confirmNew=false,startedAt=0,mode='home',err='',amHost=false,G=null,V=null,prevV=null,code='',sel=null,bidSel=null,callSel=null,showSheet=false,showMenu=false,status='',confirmLeave=false,lobby=[],trickTimer=null,dealTimer=null,firstDealer=0,showPhrases=false,showHands=false,tpFinal=false,botTimer=null,botKey='';
 let demo=false,demoSeat=0,turnSince=0,lastTurnKey='',nudgedMsg='',nudgeAt=0,reactAt=0,lastNudgeSent={};
 let hashCode=(location.hash.match(/join=([A-Z0-9]{5})/i)||[])[1];
 const setTheme=t=>{document.documentElement.dataset.theme=t==='night'?'night':'';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='night'?'#1c1326':'#0f5b3f'};
@@ -704,13 +858,14 @@ function hostOnData(d){
     const name=String(d.name||'Player').trim().slice(0,16)||'Player';
     if(G){const i=G.players.findIndex(p=>p.cid===cid);if(i<0){send(NB()+'/c/'+cid,{t:'reject',msg:'This game has already started.'});return}
       G.players[i].connected=true;sendTo(i);hostBroadcast();render();return}
-    let p=lobby.find(x=>x.cid===cid);if(!p){if(lobby.length>=13){send(NB()+'/c/'+cid,{t:'reject',msg:'The table is full.'});return}p={cid,name,connected:true};lobby.push(p)}else{p.name=name;p.connected=true}
+    let p=lobby.find(x=>x.cid===cid);if(!p){if(lobby.length>=gmax()){send(NB()+'/c/'+cid,{t:'reject',msg:'The table is full.'});return}p={cid,name,connected:true};lobby.push(p)}else{p.name=name;p.connected=true}
     hostSave();hostBroadcast();render();return;
   }
   if(!G)return;const seat=G.players.findIndex(p=>p.cid===cid);if(seat<0)return;
   if(d.t==='react'){relayReact(seat,d.e);return}
   if(d.t==='nudge'){relayNudge(seat);return}
-  if(d.t==='bid'&&!G.game&&JE.applyBid(G,seat,+d.v))afterMove();
+  if(d.t==='bid'&&isJ(G)&&JE.applyBid(G,seat,+d.v))afterMove();
+  else if(d.t==='call'&&isC(G)&&CE.applyCall(G,seat,String(d.v)))afterMove();
   else if(d.t==='play'&&eng().applyPlay(G,seat,String(d.card)))afterMove();
   else if(d.t==='pass'&&G.game==='sevens'&&SE.applyPass(G,seat))afterMove();
   else if(d.t==='tp'&&G.game==='teenpatti'&&TE.act(G,seat,String(d.a),+d.c))afterMove();
@@ -734,24 +889,26 @@ function hostBroadcast(){
   if(!net&&!demo)return;
   if(!G){send(NB()+'/lobby',{t:'lobby',code,players:lobby.map(p=>({name:p.name,cid:p.cid,bot:p.bot||null,connected:p.cid===me.cid||!!p.bot||p.connected!==false})),firstDealer,cfg,at:Date.now()},true);setV(null);return}
   botTick();
-  if(demo){if(G.turn>=0&&(G.phase==='bid'||G.phase==='play')&&!G.players[G.turn].bot)demoSeat=G.turn;setV(viewFor(demoSeat));return}
+  if(demo){if(G.turn>=0&&ACT(G.phase)&&!G.players[G.turn].bot)demoSeat=G.turn;setV(viewFor(demoSeat));return}
   send(NB()+'/lobby',{t:'started',at:G.startedAt||0},true);
   G.players.forEach((p,i)=>{if(i>0&&!p.bot)sendTo(i)});setV(viewFor(0));
 }
-function botTick(){if(!G||!amHost)return;const s=G.turn;if(!(G.phase==='bid'||G.phase==='play')||s<0||!G.players[s]||!G.players[s].bot){clearTimeout(botTimer);botKey='';return}
+function botTick(){if(!G||!amHost)return;const s=G.turn;if(!ACT(G.phase)||s<0||!G.players[s]||!G.players[s].bot){clearTimeout(botTimer);botKey='';return}
   const key=G.seq+':'+s;if(botKey===key)return;clearTimeout(botTimer);botKey=key;
   botTimer=setTimeout(()=>{botKey='';if(!G||G.seq+':'+G.turn!==key)return;const lv=G.players[s].bot;
-    const ok=G.game==='teenpatti'?TE.act(G,s,TE.botAct(G,s,lv)):G.game==='sevens'?seven(s,lv):G.phase==='bid'?JE.applyBid(G,s,JE.botBid(G,s,lv)):JE.applyPlay(G,s,JE.botPlay(G,s,lv));if(ok)afterMove()},G.game==='teenpatti'?1200+Math.random()*900:G.phase==='bid'?900+Math.random()*800:700+Math.random()*700)}
+    const ok=G.game==='teenpatti'?TE.act(G,s,TE.botAct(G,s,lv)):G.game==='sevens'?seven(s,lv):isC(G)?courtBot(s,lv):G.phase==='bid'?JE.applyBid(G,s,JE.botBid(G,s,lv)):JE.applyPlay(G,s,JE.botPlay(G,s,lv));if(ok)afterMove()},G.game==='teenpatti'?1200+Math.random()*900:G.phase!=='play'?900+Math.random()*800:700+Math.random()*700)}
 const seven=(s,lv)=>SE.mustPass(G,s)?SE.applyPass(G,s):SE.applyPlay(G,s,SE.botPlay(G,s,lv));
+const courtBot=(s,lv)=>G.phase==='call'?CE.applyCall(G,s,CE.botCall(G,s,lv)):CE.applyPlay(G,s,CE.botPlay(G,s,lv));
 function hostEndGame(){
   clearTimeout(trickTimer);clearTimeout(dealTimer);clearTimeout(botTimer);botKey='';const players=G.players.map(p=>({cid:p.cid,name:p.name,connected:p.connected,...(p.bot?{bot:p.bot}:{})}));
   players.forEach(p=>{if(p.cid!==me.cid&&!p.bot)send(NB()+'/c/'+p.cid,{t:'reset'},true)});
   lobby=players;G=null;setV(null);sel=null;bidSel=null;showSheet=false;showMenu=false;showHands=false;mode='lobby';hostSave();hostBroadcast();render();
 }
-function hostMove(t,v,c){if(!G)return;const ms=demo?demoSeat:0;const ok=t==='tp'?G.game==='teenpatti'&&TE.act(G,ms,v,c):t==='bid'?JE.applyBid(G,ms,v):t==='pass'?G.game==='sevens'&&SE.applyPass(G,ms):eng().applyPlay(G,ms,v);if(ok){sel=null;bidSel=null;afterMove()}}
+function hostMove(t,v,c){if(!G)return;const ms=demo?demoSeat:0;const ok=t==='tp'?G.game==='teenpatti'&&TE.act(G,ms,v,c):t==='bid'?JE.applyBid(G,ms,v):t==='call'?isC(G)&&CE.applyCall(G,ms,v):t==='pass'?G.game==='sevens'&&SE.applyPass(G,ms):eng().applyPlay(G,ms,v);if(ok){sel=null;bidSel=null;callSel=null;afterMove()}}
 function hostAutoPlay(){if(!G||G.turn<=0)return;const s=G.turn;
   if(G.game==='teenpatti'){if(TE.act(G,s,G.ask?'no':'pack'))afterMove();return}
   if(G.game==='sevens'){if(seven(s,'medium'))afterMove();return}
+  if(isC(G)){if(courtBot(s,'medium'))afterMove();return}
   if(G.phase==='bid'){const L=JE.legalBids(G,s);if(L.length&&JE.applyBid(G,s,L[0]))afterMove()}
   else if(G.phase==='play'){const L=JE.legalCards(G,s).slice().sort((a,b)=>+a.slice(1)-+b.slice(1));if(L.length&&JE.applyPlay(G,s,L[0]))afterMove()}}
 
@@ -770,7 +927,7 @@ async function joinGame(c){
     if(m.t==='lobby'){if(m.at&&m.at<startedAt)return;setV(null);sel=null;bidSel=null;showSheet=false;showMenu=false;showHands=false;const inList=m.players.some(p=>p.cid===me.cid);if(inList)gotReply=true;mode='lobby';lobby=m.players;firstDealer=m.firstDealer;cfg=Object.assign(cfg,m.cfg||{});setTheme(cfg.theme);status=inList?'':'Joining…';render();return}
     if(m.t==='started'){startedAt=Math.max(startedAt,m.at||0);return}
     if(m.t==='reset'){return}
-    if(m.t==='state'){if(V&&m.v.seq<V.seq&&m.v.code===V.code&&m.v.startedAt===V.startedAt)return;if((m.v.startedAt||0)<startedAt)return;startedAt=Math.max(startedAt,m.v.startedAt||0);gotReply=true;mode='game';if(m.v.theme)setTheme(m.v.theme);m.v.dealAt=m.v.dealIn?Date.now()+m.v.dealIn:0;setV(m.v);status='';if(sel&&!V.hand.includes(sel))sel=null;if(V.phase!=='bid')bidSel=null;render()}
+    if(m.t==='state'){if(V&&m.v.seq<V.seq&&m.v.code===V.code&&m.v.startedAt===V.startedAt)return;if((m.v.startedAt||0)<startedAt)return;startedAt=Math.max(startedAt,m.v.startedAt||0);gotReply=true;mode='game';if(m.v.theme)setTheme(m.v.theme);m.v.dealAt=m.v.dealIn?Date.now()+m.v.dealIn:0;setV(m.v);status='';if(sel&&!V.hand.includes(sel))sel=null;if(V.phase!=='bid')bidSel=null;if(V.phase!=='call')callSel=null;render()}
   },()=>{if(!gotReply){status='Looking for table '+code+'…';render()}hello()});
   helloTimer=setInterval(()=>{
     if(!netUp()){status='Can\'t reach the game server. Check your internet. Retrying…';render();return}
@@ -779,7 +936,7 @@ async function joinGame(c){
   pingTimer=setInterval(()=>{if(!netUp())return;if(gotReply)send(NB()+'/h',{t:'ping',cid:me.cid});
     if(gotReply&&hostSeen&&Date.now()-hostSeen>25000){status='The host\'s game isn\'t responding (their screen may be locked). Waiting…';render()}},8000);
 }
-function clientMove(t,v,c){if(netUp()){send(NB()+'/h',t==='tp'?{t:'tp',a:v,c,cid:me.cid}:t==='bid'?{t:'bid',v,cid:me.cid}:t==='pass'?{t:'pass',cid:me.cid}:{t:'play',card:v,cid:me.cid});sel=null;bidSel=null;render()}else{status='Not connected. Your move wasn\'t sent. Retrying connection…';render()}}
+function clientMove(t,v,c){if(netUp()){send(NB()+'/h',t==='tp'?{t:'tp',a:v,c,cid:me.cid}:t==='bid'||t==='call'?{t,v,cid:me.cid}:t==='pass'?{t:'pass',cid:me.cid}:{t:'play',card:v,cid:me.cid});sel=null;bidSel=null;render()}else{status='Not connected. Your move wasn\'t sent. Retrying connection…';render()}}
 const move=(t,v,c)=>G?hostMove(t,v,c):clientMove(t,v,c);
 function sendReact(e){const now=Date.now();if(now-reactAt<1200)return;reactAt=now;if(G)relayReact(demo?demoSeat:0,e);else if(netUp())send(NB()+'/h',{t:'react',e,cid:me.cid})}
 function sendNudge(){if(!V)return;const k=V.turn+':'+V.seq;if(lastNudgeSent[k])return;lastNudgeSent[k]=1;if(G)relayNudge(0);else send(NB()+'/h',{t:'nudge',cid:me.cid});status='Nudge sent.';render();setTimeout(()=>{if(status==='Nudge sent.'){status='';render()}},2000)}
@@ -796,7 +953,7 @@ function setV(v){
   const key=V.turn+':'+V.phase+':'+V.r;
   if(key!==lastTurnKey){lastTurnKey=key;turnSince=Date.now()}
   if(prevV&&V.seq!==prevV.seq){
-    if(V.turn===V.seat&&prevV.turn!==V.seat&&(V.phase==='bid'||V.phase==='play')){buzz(35);beep([660])}
+    if(V.turn===V.seat&&prevV.turn!==V.seat&&ACT(V.phase)){buzz(35);beep([660])}
     if(V.phase==='trickEnd'&&prevV.phase!=='trickEnd'&&V.lastTrick&&V.lastTrick.winner===V.seat||V.phase==='trickEnd'&&prevV.phase!=='trickEnd'&&V.game==='sevens'&&V.winner===V.seat||V.game==='teenpatti'&&prevV.phase==='trickEnd'&&V.phase!=='trickEnd'&&V.end&&V.end.winners.includes(V.seat)){buzz([25,40,25]);beep([523,784])}
   }
 }
@@ -821,7 +978,7 @@ function render(){
 }
 let tickT=null;
 function scheduleTick(){clearTimeout(tickT);if(mode!=='game'||!V)return;tickT=setTimeout(()=>{if(showMenu||showSheet||showHands||showPhrases||confirmNew||confirmLeave){scheduleTick();return}const el=document.getElementById('slow');const dl=document.getElementById('dealin');
-  const idleMs=Date.now()-turnSince,active=(V.phase==='bid'||V.phase==='play')&&V.turn>=0&&V.turn!==V.seat;const need=active&&((idleMs>30000&&!el)||(G&&idleMs>60000&&!document.querySelector('[data-a=autoplay]')));
+  const idleMs=Date.now()-turnSince,active=ACT(V.phase)&&V.turn>=0&&V.turn!==V.seat;const need=active&&((idleMs>30000&&!el)||(G&&idleMs>60000&&!document.querySelector('[data-a=autoplay]')));
   if(need||dl)render();else scheduleTick()},1000)}
 function homeHTML(){
   const saved=LS.get('jl-host'),join=LS.get('jl-join');
@@ -835,7 +992,7 @@ function homeHTML(){
   <p class="mute">You'll play whichever game the host picks. You don't need an account.</p>
   <button class="btn ghost" data-a="hub" style="margin-top:auto">Host my own table instead</button></div>`;
   return `<div class="top"><p class="cap">Card night, from every phone</p><h1>What are we playing?</h1></div>
-  <div class="tiles">${Object.entries(GAMES).map(([k,g])=>`<button class="tile ${k==='teenpatti'?'wide':''} ${cfg.game===k?'on':''}" data-a="game" data-k="${k}" aria-pressed="${cfg.game===k}"><span class="tpic">${k==='teenpatti'?BACK.repeat(3):k==='sevens'?miniHTML():cardHTML('S14')+cardHTML('H13')+cardHTML('C12')}</span>${k==='teenpatti'?`<span class="tx"><b>${g.n}</b><small>${g.d}</small></span>`:`<b>${g.n}</b><small>${g.d}</small>`}</button>`).join('')}</div>
+  <div class="tiles">${Object.entries(GAMES).map(([k,g])=>`<button class="tile ${cfg.game===k?'on':''}" data-a="game" data-k="${k}" aria-pressed="${cfg.game===k}"><span class="tpic">${k==='teenpatti'?BACK.repeat(3):k==='sevens'?miniHTML():k==='court'?`<span class="trk">${['H14','C12','C10','C13'].map(c=>cardHTML(c)).join('')}</span>`:cardHTML('S14')+cardHTML('H13')+cardHTML('C12')}</span><b>${g.n}</b><small>${g.d}</small></button>`).join('')}</div>
   <div class="sheet">${errBox}${nameBox}${back}
   <button class="btn ${canResume||canRejoin?'ghost':''}" data-a="host">Host ${GAMES[cfg.game].n}</button>
   <div class="or">or join a friend</div>
@@ -848,24 +1005,24 @@ const miniHTML=()=>`<span class="mini">${[[7,9,''],[5,8,'r'],[7,7,''],[6,7,'r']]
 function lobbyHTML(){
   const host=amHost&&!G;
   const n=lobby.length,m=n>=2?JE.maxCards(n):0,rem=n>=2?JE.removedCards(n):[],pk=m?Math.min(m,cfg.peak||m):0,seq=m?JE.roundSeq(n,pk,cfg.down!==false):[];
-  const sv=cfg.game==='sevens',tp=cfg.game==='teenpatti',minP=GAMES[cfg.game].min,maxP=GAMES[cfg.game].max||13,tc=TE.norm(cfg.tp);
+  const cp=cfg.game==='court',sv=cfg.game==='sevens',tp=cfg.game==='teenpatti',minP=GAMES[cfg.game].min,maxP=GAMES[cfg.game].max||13,tc=TE.norm(cfg.tp);
   const T=[['felt','Card table','#0c4a33','#f2c14e'],['night','Late night','#2a1c3a','#ff7a59']];
-  const head=demo?`<div class="top"><p class="cap">Demo table · only on this phone</p><h1>Practice game</h1><p class="cap" style="margin-top:6px">You play all three seats. The screen switches to whoever's turn it is.</p></div>`:`<div class="top"><p class="cap">Table code</p><div class="codebig">${esc(code)}</div><p class="cap" style="margin-top:6px">${host?(netUp()?'● Table open. Keep this screen on: if you switch apps, friends can\'t join.':'Reconnecting your table…'):'Waiting for the host to start'}</p></div>`;
+  const head=demo?`<div class="top"><p class="cap">Demo table · only on this phone</p><h1>Practice game</h1><p class="cap" style="margin-top:6px">${lobby.filter(p=>!p.bot).length>1?"You play every seat that isn't a bot. The screen switches to whoever's turn it is.":'You play against bots, on this phone only.'}</p></div>`:`<div class="top"><p class="cap">Table code</p><div class="codebig">${esc(code)}</div><p class="cap" style="margin-top:6px">${host?(netUp()?'● Table open. Keep this screen on: if you switch apps, friends can\'t join.':'Reconnecting your table…'):'Waiting for the host to start'}</p></div>`;
   return head+`
   <div class="sheet">
-  ${host?`<div><label>Game</label><div class="seg">${Object.entries(GAMES).map(([k,g])=>`<button data-a="game" data-k="${k}" class="${cfg.game===k?'on':''}" aria-pressed="${cfg.game===k}">${g.n}</button>`).join('')}</div></div>`:`<h2>${GAMES[cfg.game].n}</h2>`}
+  ${host?`<div><label>Game</label><div class="seg g4">${Object.entries(GAMES).map(([k,g])=>`<button data-a="game" data-k="${k}" class="${cfg.game===k?'on':''}" aria-pressed="${cfg.game===k}">${g.n}</button>`).join('')}</div></div>`:`<h2>${GAMES[cfg.game].n}</h2>`}
   <label style="margin:0">Players (${n})</label>
-  ${lobby.map((p,i)=>`<div class="lseat"><span class="num">${i+1}</span><b style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</b>
+  ${lobby.map((p,i)=>`<div class="lseat"><span class="num ${cp?i%2?'b':'a':''}">${i+1}</span><b style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</b>
     ${i===0&&!demo?'<span class="tag">Host</span>':''}${p.cid===me.cid?'<span class="tag" style="background:var(--okBg);color:var(--okInk)">You</span>':''}
     ${p.bot?(host?`<button class="lvl" data-a="botlvl" data-i="${i}" aria-label="Change difficulty">🤖 ${LVL[p.bot]}</button><button class="mv" data-a="botrm" data-i="${i}" aria-label="Remove ${esc(p.name)}">✕</button>`:`<span class="tag">🤖 ${LVL[p.bot]}</span>`):''}
     ${p.connected===false&&!p.bot?'<span class="dot off">● Away</span>':''}
     ${host&&i>0?`<button class="mv" data-a="up" data-i="${i}" ${i<2?'disabled':''} aria-label="Move ${esc(p.name)} up">↑</button><button class="mv" data-a="down" data-i="${i}" ${i===n-1?'disabled':''} aria-label="Move ${esc(p.name)} down">↓</button>`:''}</div>`).join('')}
-  ${host&&n<maxP?`<div><label>Add a bot</label><div class="addbots">${JE.BOT_LEVELS.map(k=>`<button class="btn ghost small" data-a="addbot" data-k="${k}">+ ${LVL[k]}</button>`).join('')}</div></div>`:''}
-  ${tp?`<p class="mute">${n<minP?'Teen Patti needs 3 or more players.'+(host?' You can add a bot.':''):n>maxP?'Teen Patti takes up to 7 players. '+(n-maxP)+' too many at the table.':`${n} players · ${cash(tc.stack,tc.cur)} each · boot ${cash(tc.boot/2,tc.cur)} and ${cash(tc.boot,tc.cur)} · pot limit ${cash(tc.limit,tc.cur)} · ${tc.rounds} rounds · virtual money, for score only`}</p>`:sv&&n>=minP?`<p class="mute">${n} players · ${Math.floor(52/n)}${52%n?' or '+(Math.floor(52/n)+1):''} cards each · ${endText(SE.endCfg(cfg.sv,n))} · ${cfg.theme==='night'?'Late night':'Card table'} look</p>`:sv?`<p class="mute">Sevens needs 3 or more players.${host?' You can add a bot.':''}</p>`:n>=2?`<p class="mute">${n} players · up to ${pk} cards · ${seq.length} rounds (${seq.length>1?'1→'+pk+(cfg.down!==false?'→1':''):'1 card'})${rem.length?` · remove ${rem.map(c=>RN(+c.slice(1))+SYM[c[0]]).join(' ')}`:''} · ${cfg.theme==='night'?'Late night':'Card table'} look</p>`:'<p class="mute">Waiting for at least one more player…</p>'}
-  ${host&&tp?tpBox():''}${host&&sv?endBox(n):''}${host&&!sv&&!tp&&n>=2?`<div><label>Highest round</label><div class="row"><button class="mv" data-a="pk-" ${pk<=1?'disabled':''} aria-label="Fewer cards">−</button><b style="flex:1;text-align:center;font-size:18px">${pk} card${pk>1?'s':''}${pk===m?' (max)':''}</b><button class="mv" data-a="pk+" ${pk>=m?'disabled':''} aria-label="More cards">+</button></div>
+  ${cp?teamBox(n,host):''}${host&&n<maxP?`<div><label>Add a bot</label><div class="addbots">${JE.BOT_LEVELS.map(k=>`<button class="btn ghost small" data-a="addbot" data-k="${k}">+ ${LVL[k]}</button>`).join('')}</div></div>`:''}
+  ${cp?`<p class="mute">${n===4?`13 cards each · ${endTextC(CE.endCfg(cfg.cp))} · ${cfg.theme==='night'?'Late night':'Card table'} look`:n<4?`Court Piece needs exactly 4 players. ${4-n} more to go.${host?' You can add a bot.':''}`:`Court Piece is for exactly 4 players, and there are ${n} here.${host?' Pick another game, or ask someone to sit out.':''}`}</p>`:tp?`<p class="mute">${n<minP?'Teen Patti needs 3 or more players.'+(host?' You can add a bot.':''):n>maxP?'Teen Patti takes up to 7 players. '+(n-maxP)+' too many at the table.':`${n} players · ${cash(tc.stack,tc.cur)} each · boot ${cash(tc.boot/2,tc.cur)} and ${cash(tc.boot,tc.cur)} · pot limit ${cash(tc.limit,tc.cur)} · ${tc.rounds} rounds · virtual money, for score only`}</p>`:sv&&n>=minP?`<p class="mute">${n} players · ${Math.floor(52/n)}${52%n?' or '+(Math.floor(52/n)+1):''} cards each · ${endText(SE.endCfg(cfg.sv,n))} · ${cfg.theme==='night'?'Late night':'Card table'} look</p>`:sv?`<p class="mute">Sevens needs 3 or more players.${host?' You can add a bot.':''}</p>`:n>=2?`<p class="mute">${n} players · up to ${pk} cards · ${seq.length} rounds (${seq.length>1?'1→'+pk+(cfg.down!==false?'→1':''):'1 card'})${rem.length?` · remove ${rem.map(c=>RN(+c.slice(1))+SYM[c[0]]).join(' ')}`:''} · ${cfg.theme==='night'?'Late night':'Card table'} look</p>`:'<p class="mute">Waiting for at least one more player…</p>'}
+  ${host&&tp?tpBox():''}${host&&sv?endBox(n):''}${host&&cp?endBoxC():''}${host&&!sv&&!tp&&!cp&&n>=2?`<div><label>Highest round</label><div class="row"><button class="mv" data-a="pk-" ${pk<=1?'disabled':''} aria-label="Fewer cards">−</button><b style="flex:1;text-align:center;font-size:18px">${pk} card${pk>1?'s':''}${pk===m?' (max)':''}</b><button class="mv" data-a="pk+" ${pk>=m?'disabled':''} aria-label="More cards">+</button></div>
   <label style="display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:600"><input type="checkbox" id="down" ${cfg.down!==false?'checked':''} style="width:22px;height:22px">Come back down to 1 card</label></div>`:''}
   ${host?`<div><label>Look</label><div class="themes">${T.map(([k,l,a,b])=>`<button class="th ${cfg.theme===k?'on':''}" data-a="theme" data-k="${k}" aria-pressed="${cfg.theme===k}"><span class="sw" style="background:${a};border-color:${b}"></span><b>${l}</b></button>`).join('')}</div></div>
-  <div><label for="fd">First dealer</label><select id="fd" style="font:16px var(--body);width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:0 10px;background:#fff;color:#14201b">${lobby.map((p,i)=>`<option value="${i}" ${i===firstDealer?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+  <div><label for="fd">First dealer</label><select id="fd" style="font:16px var(--body);width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:0 10px;background:#fff;color:#14201b">${lobby.map((p,i)=>`<option value="${i}" ${i===firstDealer?'selected':''}>${esc(p.name)}</option>`).join('')}</select>${cp&&n===4?`<p class="mute" style="margin:6px 0 0">${esc(lobby[(firstDealer+1)%4].name)} sits next to the dealer, so calls trump first.</p>`:''}</div>
   ${demo?'':'<button class="btn ghost" data-a="share" style="margin-top:auto">Share invite</button>'}
   <button class="btn" data-a="start" ${n<minP||n>maxP?'disabled':''}>Start ${GAMES[cfg.game].n}</button>`:`<p class="mute" style="margin-top:auto">The host picks the game, when it ends and the look.</p>`}
   <div class="row" style="justify-content:center"><button class="btn ghost small" data-a="guide">How to play</button><button class="btn ghost small" data-a="leave">Leave</button></div>
@@ -876,6 +1033,12 @@ function endBox(n){const e=SE.endCfg(cfg.sv,n),q=e.rounds%n===0?(e.rounds===n?'E
   const st=(k,t,d,v,lo,hi)=>`<div class="step"><div><b>${t}</b><div class="mute">${d}</div></div><button class="mv" data-a="${k}" data-d="-1" ${v<=lo?'disabled':''} aria-label="Lower ${t}">−</button><b>${v}</b><button class="mv" data-a="${k}" data-d="1" ${v>=hi?'disabled':''} aria-label="Raise ${t}">+</button></div>`;
   return `<div style="display:grid;gap:12px"><div><label>Game ends after</label><div class="seg">${[['rounds','Rounds'],['score','Score limit'],['both','First of both']].map(([k,l])=>`<button data-a="svend" data-k="${k}" class="${e.end===k?'on':''}" aria-pressed="${e.end===k}">${l}</button>`).join('')}</div></div>
   ${e.end!=='score'?st('svr','Rounds',n>=3?q:'',e.rounds,1,40):''}${e.end!=='rounds'?st('svt','Score limit','Ends when anyone reaches it',e.target,25,500):''}</div>`}
+const endTextC=e=>{const R=e.rounds+' round'+(e.rounds>1?'s':''),C=e.courts===1?'the first court':'first to '+e.courts+' courts';return e.end==='rounds'?R:e.end==='courts'?C:R+', or '+C};
+function endBoxC(){const e=CE.endCfg(cfg.cp);
+  const st=(k,t,d,v,lo,hi)=>`<div class="step"><div><b>${t}</b><div class="mute">${d}</div></div><button class="mv" data-a="${k}" data-d="-1" ${v<=lo?'disabled':''} aria-label="Lower ${t}">−</button><b>${v}</b><button class="mv" data-a="${k}" data-d="1" ${v>=hi?'disabled':''} aria-label="Raise ${t}">+</button></div>`;
+  return `<div style="display:grid;gap:12px"><div><label>Game ends after</label><div class="seg">${[['rounds','Rounds'],['courts','Courts'],['both','First of both']].map(([k,l])=>`<button data-a="cpend" data-k="${k}" class="${e.end===k?'on':''}" aria-pressed="${e.end===k}">${l}</button>`).join('')}</div></div>
+  ${e.end!=='courts'?st('cpr','Rounds','Most points wins',e.rounds,1,40):''}${e.end!=='rounds'?st('cpc','Courts',e.end==='courts'?'Courts are rare, so this can be a long game':'First team to this many wins',e.courts,1,10):''}</div>`}
+const teamBox=(n,host)=>n<2||n>4?'':`<div><label>Teams</label><div class="vs"><span>${esc(lobby[0].name)} &amp; ${esc(lobby[2]?lobby[2].name:'…')}</span>v<span>${esc(lobby[1].name)} &amp; ${esc(lobby[3]?lobby[3].name:'…')}</span></div>${host?'<p class="mute" style="margin:6px 0 0">Partners sit opposite each other. Use the arrows to swap seats.</p>':''}</div>`;
 // card size is each player's own choice, kept on their phone. w/h = hand card, ix = corner text, pip = big suit, one = most cards in a single row
 const SIZES={s:{n:'Small',w:60,h:88,ix:20,pip:28,one:10},m:{n:'Medium',w:78,h:114,ix:26,pip:38,one:8},l:{n:'Large',w:94,h:136,ix:33,pip:46,one:6}};
 const cardSize=()=>SIZES[prefs.size]||SIZES.m;
@@ -894,9 +1057,9 @@ function handParts(choosing){
 const handBox=(h)=>`<div class="hand" id="hand" style="--ix:${h.ix}px;--ixp:${h.ixp}px;--cw:${h.Z.w}px;--ch:${h.Z.h}px;--pip:${h.Z.pip}px;--lap:${Math.round(h.ix*2.15+14-h.Z.h)}px">${h.hand||'<p class="mute">No cards left</p>'}</div>`;
 const cols7=n=>n<=7?n:Math.ceil(n/2);
 const cname=c=>RN(+c.slice(1))+SYM[c[0]];
-function gameTop(){ // demo, nudge and slow-player banners, shared by both games
-  const P=V.players,my=V.seat,idle=(V.phase==='bid'||V.phase==='play')&&V.turn>=0&&V.turn!==my&&Date.now()-turnSince>30000,off=V.turn>=0&&!P[V.turn].connected;
-  if(demo&&(V.phase==='bid'||V.phase==='play'))return `<div class="banner warn">Demo · now playing as ${esc(P[my].cid===me.cid?'you ('+P[my].name+')':P[my].name)}</div>`;
+function gameTop(){ // demo, nudge and slow-player banners, shared by the games
+  const P=V.players,my=V.seat,idle=ACT(V.phase)&&V.turn>=0&&V.turn!==my&&Date.now()-turnSince>30000,off=V.turn>=0&&!P[V.turn].connected;
+  if(demo&&P.filter(p=>!p.bot).length>1&&ACT(V.phase))return `<div class="banner warn">Demo · now playing as ${esc(P[my].cid===me.cid?'you ('+P[my].name+')':P[my].name)}</div>`;
   if(nudgedMsg)return `<div class="banner warn">${esc(nudgedMsg)}</div>`;
   if(off||idle)return `<div class="banner warn" id="slow"><span>${esc(P[V.turn].name)} ${off?'has dropped out':'is taking a while'}</span>${!off?'<button data-a="nudge">Nudge</button>':''}${G&&(off||Date.now()-turnSince>60000)?`<button data-a="autoplay">${V.game==='teenpatti'&&!V.ask?'Pack':'Play'} for ${esc(P[V.turn].name)}</button>`:''}</div>`;
   return '';
@@ -931,9 +1094,43 @@ function end7HTML(){
   <div class="sheet">${over?`${host?'<button class="btn" data-a="again">Play again, same table</button><button class="btn ghost" data-a="newyes">Change game or settings</button>':'<p class="mute">The host can start another game.</p>'}<div class="row"><button class="btn ghost small" style="flex:1" data-a="sheet">Score sheet</button><button class="btn ghost small" style="flex:1" data-a="copy">Copy results</button></div>${reactsHTML()}<button class="btn ghost small" data-a="leave" style="align-self:center">Leave</button>`
     :`<p class="mute" style="background:var(--chip);border-radius:12px;padding:10px 12px;margin:0;color:var(--panelInk)">Next: round ${V.r+2} · ${who(nd)} deal${nd===my?'':'s'}${e.end!=='rounds'?` · highest so far ${max}, game ends at ${e.target}`:''}</p>${reactsHTML()}<p class="mute" style="margin:auto 0 0;text-align:center" id="dealin">${dealIn?`Next round deals in ${dealIn}s`:'Dealing…'}</p>${host?'<button class="btn" data-a="next">Deal now</button>':''}`}</div>`;
 }
+const side=i=>i%2===V.seat%2?'us':'op',pairName=t=>{const a=t===V.seat%2?[V.seat,(V.seat+2)%4]:[t,t+2];return a.map(i=>i===V.seat?'You':V.players[i].name)};
+function gameCHTML(){
+  if(V.phase==='roundEnd'||V.phase==='over')return endCHTML();
+  const P=V.players,my=V.seat,us=my%2,calling=V.phase==='call',mine=V.turn===my&&ACT(V.phase),e=V.end,who=i=>i===my?'You':esc(P[i].name),tn=V.turn>=0?who(V.turn):'';
+  const seats=P.map((p,i)=>{const s=seatPos(i);return `<div class="seat ${side(i)} ${i===V.turn?'turn':''} ${p.connected?'':'off'}" data-seat="${i}" style="left:${s.x}%;top:${s.y}%"><div class="av">${i===my?'You':p.bot?'🤖':esc(initials(p.name))}${i===V.dealer?'<span class="dl">D</span>':''}</div>${i===my?'':`<span class="snm">${esc(p.name)}</span>`}${i===(my+2)%4?'<span class="snm pt">Your partner</span>':''}</div>`}).join('');
+  const done=V.phase==='trickEnd'&&V.lastTrick,t=done?V.lastTrick.trick:V.trick,w=done?V.lastTrick.winner:-1;
+  const tcs=t.map(x=>{const c=cardPos(x.seat);return `<div class="tc ${x.seat===w?'win':''}" data-tc="${x.card}" data-from="${x.seat}" style="left:${c.x}%;top:${c.y}%">${cardHTML(x.card)}</div>`}).join('');
+  const center=calling?`<div class="deckp" aria-hidden="true">♠</div><div class="wintxt">${mine?'You call':tn+' calls'} trump</div><p class="cap">Then 8 more cards each</p>`:done?`<div class="wintxt">${w===my?'You win':who(w)+' wins'}<br>the trick</div>`:!t.length?`<p class="cap" style="font-size:13px">${mine?'You lead':tn+' leads'}</p>`:'';
+  const a=V.won[us],b=V.won[1-us],slots=(n,l)=>`<div class="slots" role="img" aria-label="${l} won ${n} of 7 tricks">${Array.from({length:7},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</div>`;
+  const on='<small>Court still possible</small>';
+  const tally=calling?'':`<div class="tk op"><span>Them <b>${b}</b></span>${slots(b,'They have')}${b&&!a?on:''}</div><div class="tk us"><span>Us <b>${a}</b></span>${slots(a,'We have')}${a&&!b?on:''}</div>
+    <div class="trp"><span class="tcd ${RED[V.trump]?'r':''}" role="img" aria-label="Trump is ${SNAME[V.trump]}">${SYM[V.trump]}</span><span>Trump<br><em class="${side(V.caller)}">${who(V.caller)} called</em></span></div>`;
+  const led=V.trick.length?SNAME[V.trick[0].card[0]]+' led':'';
+  const top=calling&&mine?`<b>Choose trump from your first 5 cards</b><div class="suits">${['S','H','C','D'].map(k=>`<button data-a="picktrump" data-k="${k}" class="${RED[k]?'r':''} ${callSel===k?'on':''}" aria-pressed="${callSel===k}"><span>${SYM[k]}</span>${SNAME[k]}</button>`).join('')}</div><button class="btn" data-a="calltrump" ${callSel?'':'disabled'}>${callSel?'Call '+SNAME[callSel]:'Pick a suit'}</button>`
+    :`<div class="pline"><b>${calling?tn+' is choosing trump…':done?'':mine?'Your turn':tn+' to play…'}</b><span class="mute">${led}</span></div>`;
+  const h=handParts(mine&&!calling);
+  return `${gameTop()}<div class="bar"><div class="rdl"><b>Round ${V.r+1}${e.end!=='courts'?' of '+e.rounds:''}</b><small>Points: us ${V.totals[us]}, them ${V.totals[1-us]}${e.end!=='rounds'?` · courts ${V.courts[us]}–${V.courts[1-us]}, ends at ${e.courts}`:''}</small></div><button class="iconbtn" data-a="menu" aria-label="Menu">≡</button></div>
+  <div class="table courtT ${calling&&mine?'short':''} ${prefs.size==='l'?'bigc':''}" id="table"><div class="felt"></div>${seats}<div class="center">${center}</div>${tally}${tcs}${reactBubbles()}</div>
+  <div class="panel">${top}${handBox(h)}${calling&&mine?'':reactsHTML()}</div>`;
+}
+function endCHTML(){
+  const h=V.history[V.history.length-1],my=V.seat,us=my%2,over=V.phase==='over',host=!!G,won=h.team===us,e=V.end,P=V.players,who=i=>i===my?'You':esc(P[i].name);
+  const pair=t=>pairName(t).map(esc).join(' &amp; '),title=over?(V.winner<0?"It's a draw":V.winner===us?'Your team wins!':pair(V.winner)+' win'):h.court?'Court!':won?'Round to your team':'Round to them';
+  const line=h.court?`${pair(h.team)} took the first 7 in a row`:`${pair(h.team)} won ${h.won[h.team]}–${h.won[1-h.team]}`;
+  const row=t=>`<div class="trow"><span class="tdot ${t===us?'':'op'}"></span><b>${pair(t)}</b><span>${h.pts[t]?`<span class="plus" style="padding:3px 9px">+${h.pts[t]}</span>`:'0'}</span><b>${V.courts[t]}</b><b class="t" data-count="${V.totals[t]}" data-from="${V.totals[t]-h.pts[t]}">${V.totals[t]}</b></div>`;
+  const fan=h.court?`<div class="fan ${won?'':'op'}" aria-hidden="true">${[1,2,3,4,5,6,7].map(n=>`<i style="transform:rotate(${(n-4)*11}deg)">${n}</i>`).join('')}</div>`:'';
+  const dealIn=V.dealAt?Math.max(0,Math.ceil((V.dealAt-Date.now())/1000)):(G&&G.dealAt?Math.max(0,Math.ceil((G.dealAt-Date.now())/1000)):0);
+  const nc=V.nextCaller,stay=nc===h.caller,cs=nc%2===us;
+  const next=over?'':`<div class="mute" style="background:var(--chip);border-radius:12px;padding:12px 14px;color:var(--panelInk);font-size:15px"><b>${who(nc)} call${nc===my?'':'s'} trump ${stay?'again':'next'}.</b> ${stay?(cs?'Your':'Their')+' team won, so the call stays put.':(cs?'The other':'Your')+' team lost the round, so the call moves on.'}</div>`;
+  return `<div class="top" style="text-align:center"><p class="cap">${over?`Game over · ${V.history.length} round${V.history.length>1?'s':''}`:`Round ${V.r+1}${e.end!=='courts'?' of '+e.rounds:''} · done`}</p>${fan}<h1 style="margin-top:6px;${h.court&&!over?`font-size:60px;color:var(${won?'--acc':'--t2'})`:'font-size:34px'}">${title}</h1><p style="margin:8px 0 0;font-weight:600">${over&&h.court?'Finished with a court! ':over?'Last round: ':''}${line}</p></div>
+  <div class="rows" style="padding:4px 14px 18px"><div class="trow h"><span></span><span></span><span>Round</span><span>Courts</span><span>Points</span></div>${row(us)}${row(1-us)}</div>
+  <div class="sheet">${next}${over?`${host?'<button class="btn" data-a="again">Play again, same table</button><button class="btn ghost" data-a="newyes">Change game or settings</button>':'<p class="mute">The host can start another game.</p>'}<div class="row"><button class="btn ghost small" style="flex:1" data-a="sheet">Score sheet</button><button class="btn ghost small" style="flex:1" data-a="copy">Copy results</button></div>${reactsHTML()}<button class="btn ghost small" data-a="leave" style="align-self:center">Leave</button>`
+    :`${reactsHTML()}<p class="mute" style="margin:auto 0 0;text-align:center" id="dealin">${dealIn?`Next round deals in ${dealIn}s`:'Dealing…'}</p>${host?'<button class="btn" data-a="next">Deal now</button>':''}`}</div>`;
+}
 function gameHTML(){
   if(V.game==='teenpatti')return tpHTML();
-  if(V.game==='sevens')return game7HTML();
+  if(V.game==='sevens')return game7HTML();if(V.game==='court')return gameCHTML();
   const P=V.players,my=V.seat,nm=i=>i===my?'You':esc(P[i].name);
   if(V.phase==='roundEnd'||V.phase==='over')return endHTML();
   const turnName=V.turn>=0?(V.turn===my?'You':P[V.turn].name):'';
@@ -1079,6 +1276,8 @@ function sheetModal(){
   const P=V.players;if(V.game==='teenpatti')return tpSheet();
   if(V.game==='sevens')return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Score sheet</h2><button class="btn ghost small" data-a="closesheet">Close</button></div><p class="mute" style="margin:0">Penalty points. Lowest total wins.</p>
   <div class="scroll"><table><thead><tr><th>Rnd</th>${P.map((p,i)=>`<th>${esc(i===V.seat?'You':p.name)}</th>`).join('')}</tr></thead><tbody>${V.history.map((h,r)=>`<tr><td>${r+1}</td>${h.pts.map(x=>`<td>${x?x:'<b class="plus">0</b>'}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${P.length+1}" class="mute">No rounds finished yet</td></tr>`}</tbody><tfoot><tr><td><b>Total</b></td>${P.map(p=>`<td><b>${p.total}</b></td>`).join('')}</tr></tfoot></table></div></div></div>`;
+  if(V.game==='court'){const u=V.seat%2,T=[u,1-u];return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Score sheet</h2><button class="btn ghost small" data-a="closesheet">Close</button></div><p class="mute" style="margin:0">1 point for a round, 2 for a court. ★ marks a court.</p>
+  <div class="scroll"><table><thead><tr><th>Rnd</th><th>Called</th><th>Tricks</th>${T.map(t=>`<th style="white-space:normal">${pairName(t).map(esc).join(' &amp; ')}</th>`).join('')}</tr></thead><tbody>${V.history.map((h,r)=>`<tr><td>${r+1}</td><td>${esc(h.caller===V.seat?'You':P[h.caller].name)} ${SYM[h.trump]}</td><td>${h.won[u]}–${h.won[1-u]}</td>${T.map(t=>`<td>${h.pts[t]?`<b class="plus">${h.pts[t]}${h.court?' ★':''}</b>`:'0'}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="5" class="mute">No rounds finished yet</td></tr>'}</tbody><tfoot><tr><td><b>Total</b></td><td></td><td></td>${T.map(t=>`<td><b>${V.totals[t]}</b></td>`).join('')}</tr></tfoot></table></div></div></div>`}
   return `<div class="modal" data-a="closesheet"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><h2>Score sheet</h2><button class="btn ghost small" data-a="closesheet">Close</button></div>
   <div class="scroll"><table><thead><tr><th>Rnd</th>${P.map((p,i)=>`<th>${esc(i===V.seat?'You':p.name)}</th>`).join('')}</tr></thead><tbody>
   ${V.history.map((h,r)=>`<tr><td>${r+1} · ${h.cards}${SYM[h.trump]}</td>${P.map((p,i)=>`<td>${h.bids[i]}/${h.won[i]} <b class="${h.pts[i]?'plus':'zero'}">${h.pts[i]}</b></td>`).join('')}</tr>`).join('')||`<tr><td colspan="${P.length+1}" class="mute">No rounds finished yet</td></tr>`}
@@ -1118,12 +1317,20 @@ const GUIDET=[
  ['Running out',()=>`<div class="gsc"><small>Started</small><small>Finished</small><small>Up or down</small><span>100</span><span>168</span><span class="plus">+68</span><span>200</span><span>36</span><span class="no">−164</span></div>`,['If you can\'t cover your turn, go <b>all in</b> with what you have. Everyone still in shows, and the best hand takes the whole pot.','Out of chips? Take another stack between rounds, or sit out. Extra stacks count against you at the end.']],
  ['Using the screen',()=>`<span class="bd sn" style="font-size:16px;padding:4px 12px">Seen ${'4'}</span><span class="bd" style="font-size:16px;padding:4px 12px">Blind 2</span><p class="gl">What each player last paid</p>`,['Tap <b>Hands</b> at any time to check which hand beats which.','Tap <b>💬</b> to react or say something. <b>D</b> marks the dealer.','Tap <b>≡</b> for the score sheet and this guide.']]
 ];
-const guideSet=()=>({sevens:GUIDE7,teenpatti:GUIDET})[mode==='game'&&V?V.game:cfg.game]||GUIDE;
+const GUIDEC=[
+ ['The idea',()=>`<div class="vs" style="width:100%"><span>You &amp; your partner</span>v<span>The other two</span></div><p class="gl">Partners sit opposite each other</p>`,['Four players, two teams. Be the first team to win <b>7 tricks</b>.','A trick is one card from each player. The best card wins it, and it counts for the whole team.']],
+ ['1. Call trump',()=>`<div class="gcs">${gCard('H13')}${gCard('H11')}${gCard('H7')}${gCard('S14')}${gCard('C4')}</div><p class="gl">First 5 cards, then pick a suit</p>`,['The <b>caller</b> sits next to the dealer. They see 5 cards and choose trump for everyone to see.','Then everyone gets 8 more cards, making 13, and the caller leads.']],
+ ['2. Play a card',()=>`<div class="gcs">${gCard('C10','Led')}<span style="width:14px"></span>${gCard('C13','OK')}${gCard('C4','OK')}${gCard('H13','No','dim')}</div><p class="gl">Clubs were led, so you must play a club</p>`,['You must play the <b>same suit</b> as the first card if you have it. If you don\'t, play anything.','Whoever wins a trick leads the next one.']],
+ ['3. Who wins the trick',()=>`<div class="gcs">${gCard('C10','Led')}${gCard('C12','&nbsp;')}${gCard('H2','Wins','win')}${gCard('C14','&nbsp;')}</div><p class="gl">Trump is ♥, so even the 2♥ beats the A♣</p>`,['The <b>highest trump</b> wins. If nobody played one, the highest card of the suit that was led wins.','Aces are high.']],
+ ['4. Score',()=>`<div class="gsc" style="grid-template-columns:auto auto"><small>Tricks</small><small>Points</small><span>7–4</span><span class="plus">1</span><span>7–0, a court</span><span class="plus">2</span></div>`,['Winning a round scores <b>1 point</b>. Taking the first 7 tricks in a row is a <b>court</b> and scores <b>2</b>.','If the caller\'s team wins, the same player calls again. If they lose, the call passes to the next player.','The game ends after a set number of rounds, a set number of courts, or whichever comes first. The host picks.']],
+ ['Using the screen',()=>`<div class="tk us" style="position:static;align-items:center"><span>Us <b>4</b></span><div class="slots">${[1,1,1,1,0,0,0].map(x=>`<i class="${x?'f':''}"></i>`).join('')}</div></div><p class="gl">Tricks won, out of the 7 you need</p>`,['<b>Tap</b> a card to lift it, then tap again to play it. Or drag it up.','Your team has one colour and the other team is blue. <b>D</b> marks the dealer.','Trump and who called it are at the bottom left.','Tap <b>≡</b> for card size, the score sheet and this guide.']]
+];
+const guideGame=()=>mode==='game'&&V?V.game||'judgment':cfg.game,guideSet=()=>({judgment:GUIDE,sevens:GUIDE7,teenpatti:GUIDET,court:GUIDEC})[guideGame()];
 let gPage=-1;const guideEl=document.getElementById('guide');
 function drawGuide(){
   if(gPage<0){guideEl.innerHTML='';return}
   const GD=guideSet(),[t,pic,pts]=GD[gPage],last=gPage===GD.length-1;
-  guideEl.innerHTML=`<div class="modal guide" data-g="close"><div class="sheet" role="dialog" aria-modal="true" aria-label="How to play"><div class="row" style="justify-content:space-between"><div><p class="mute" style="margin:0">How to play ${GD===GUIDET?'Teen Patti':GD===GUIDE7?'Sevens':'Judgment'}</p><h2>${t}</h2></div><button class="btn ghost small" data-g="close">Close</button></div>
+  guideEl.innerHTML=`<div class="modal guide" data-g="close"><div class="sheet" role="dialog" aria-modal="true" aria-label="How to play"><div class="row" style="justify-content:space-between"><div><p class="mute" style="margin:0">How to play ${GAMES[guideGame()].n}</p><h2>${t}</h2></div><button class="btn ghost small" data-g="close">Close</button></div>
   <div class="gpic">${pic()}</div><ul>${pts.map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="gdots" aria-label="Page ${gPage+1} of ${GD.length}">${GD.map((_,i)=>`<i class="${i===gPage?'on':''}"></i>`).join('')}</div>
   <div class="row">${gPage?'<button class="btn ghost" data-g="back">Back</button>':''}<button class="btn" data-g="${last?'close':'next'}">${last?'Got it':'Next'}</button></div></div></div>`;
@@ -1162,7 +1369,7 @@ function animate(){
       setTimeout(()=>{const t2=document.getElementById('table');if(!t2)return;const seat=t2.querySelector(`.seat[data-seat="${V.lastTrick.winner}"]`);if(!seat)return;const a=centerOf(seat);
         t2.querySelectorAll('.tc').forEach((el,j)=>{const b=centerOf(el);el.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(-50%,-50%) translate(${a.x-b.x}px,${a.y-b.y}px) scale(.4)`,opacity:0}],{duration:380,delay:j*30,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'})});
         seat.querySelector('.av').animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:420,delay:300})},1050)}}
-    const hk=roundKey;if(dealtKey!==hk&&V.phase==='bid'){dealtKey=hk;const hand=document.getElementById('hand');if(hand){const from=centerOf(tbl);
+    const hk=roundKey+(isC(V)&&V.phase!=='call'?':2':'');if(dealtKey!==hk&&(V.phase==='bid'||V.phase==='call'||isC(V)&&V.phase==='play'&&V.hand.length===13)){dealtKey=hk;const hand=document.getElementById('hand');if(hand){const from=centerOf(tbl);
       hand.querySelectorAll('.card').forEach((el,j)=>{const b=centerOf(el);el.animate([{translate:`${from.x-b.x}px ${from.y-b.y}px`,scale:.4,opacity:0},{translate:'0 0',scale:1,opacity:1}],{duration:320,delay:j*45,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})}}
   }
   const ck=V.startedAt+':'+V.r+':'+V.phase;
@@ -1199,8 +1406,10 @@ app.addEventListener('pointercancel',()=>{if(drag){drag.el.style.transform=drag.
 /* ---------- actions ---------- */
 function needName(){const el=document.getElementById('nm');const v=(el?el.value:me.name).trim().slice(0,16);if(!v){err='Enter your name first.';render();setTimeout(()=>document.getElementById('nm')?.focus());return false}me.name=v;LS.set('jl-me',me);err='';return true}
 function resetNet(){netClose();clearTimeout(trickTimer);clearTimeout(dealTimer);clearTimeout(botTimer);botKey='';showPhrases=false;showHands=false;amHost=false;demo=false;demoSeat=0}
+// Judgment and Sevens demos hand you every seat; Court Piece gives you three bots, since you have a partner
+function demoSeats(){const you={cid:me.cid,name:me.name,connected:true};lobby=cfg.game==='court'?[you].concat([1,2,3].map(k=>({cid:'demo-b'+k,name:'Bot '+k,bot:'medium',connected:true}))):[you].concat([1,2].map(k=>({cid:'demo-'+k,name:'Demo '+k,connected:true})));firstDealer=cfg.game==='court'?3:0}
 function startGameHost(){
-  const E=ENG[cfg.game]||JE;if(lobby.length<GAMES[cfg.game].min||lobby.length>(GAMES[cfg.game].max||13))return;sel=null;bidSel=null;G=E.newGame(code,lobby,firstDealer,Math.random,cfg);if(demo)G.autoBuy=true;G.startedAt=Date.now();G.players.forEach(p=>p.connected=demo||!!p.bot||p.cid===me.cid||Date.now()-(lastSeen[p.cid]||0)<25000);E.startRound(G);mode='game';afterMove();
+  const E=ENG[cfg.game]||JE;if(lobby.length<GAMES[cfg.game].min||lobby.length>(GAMES[cfg.game].max||13))return;sel=null;bidSel=null;callSel=null;G=E.newGame(code,lobby,firstDealer,Math.random,cfg);if(demo)G.autoBuy=true;G.startedAt=Date.now();G.players.forEach(p=>p.connected=demo||!!p.bot||p.cid===me.cid||Date.now()-(lastSeen[p.cid]||0)<25000);E.startRound(G);mode='game';afterMove();
 }
 app.addEventListener('input',e=>{if(e.target.id==='nm')me.name=e.target.value;if(e.target.id==='jc')jcVal=e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
 app.addEventListener('change',e=>{if(e.target.id==='fd'){firstDealer=+e.target.value;hostSave();hostBroadcast()}if(e.target.id==='down'){cfg.down=e.target.checked;hostSave();hostBroadcast();render()}});
@@ -1210,7 +1419,7 @@ app.addEventListener('click',async e=>{
   if(b.classList.contains('modal')&&e.target.closest('[data-stop]'))return;
   const a=b.dataset.a;
   if(a==='host'){if(!needName())return;LS.del('jl-host');LS.del('jl-join');resetNet();hostStart(null);return}
-  if(a==='demo'){if(!needName())return;resetNet();demo=true;amHost=true;code='DEMO';G=null;V=null;lobby=[{cid:me.cid,name:me.name,connected:true},{cid:'demo-1',name:'Demo 1',connected:true},{cid:'demo-2',name:'Demo 2',connected:true}];firstDealer=0;cfg.peak=5;mode='lobby';status='';render();return}
+  if(a==='demo'){if(!needName())return;resetNet();demo=true;amHost=true;code='DEMO';G=null;V=null;demoSeats();cfg.peak=5;mode='lobby';status='';render();return}
   if(a==='resume'){if(!needName())return;const s=LS.get('jl-host');resetNet();hostStart(s);return}
   if(a==='join'||a==='rejoin'){if(!needName())return;const c=a==='rejoin'?LS.get('jl-join').code:(document.getElementById('jc').value||'').trim().toUpperCase();
     if(!/^[A-Z0-9]{5}$/.test(c)){err='Table codes are 5 letters or numbers.';render();return}resetNet();joinGame(c);return}
@@ -1222,10 +1431,13 @@ app.addEventListener('click',async e=>{
   if(a==='pk-'||a==='pk+'){const m=JE.maxCards(lobby.length);const cur=Math.min(m,cfg.peak||m);cfg.peak=Math.max(1,Math.min(m,cur+(a==='pk+'?1:-1)));if(cfg.peak===m)cfg.peak=0;hostSave();hostBroadcast();render();return}
   if(a==='share'){const link=location.origin+location.pathname+'#join='+code,text=`Join my ${GAMES[cfg.game].n} table: code ${code}\n${link}`;
     try{await navigator.clipboard.writeText(text);status='Invite copied. Paste it in your family chat, then come straight back here.';render();setTimeout(()=>{if(/Invite copied/.test(status)){status='';render()}},4000)}catch(x){status='Table code: '+code;render()}return}
-  if(a==='game'){const k=b.dataset.k;if(!GAMES[k]||(mode==='lobby'&&(!amHost||G)))return;cfg.game=k;LS.set('jl-game',k);if(mode==='lobby'){hostSave();hostBroadcast()}render();return}
+  if(a==='game'){const k=b.dataset.k;if(!GAMES[k]||(mode==='lobby'&&(!amHost||G)))return;cfg.game=k;LS.set('jl-game',k);if(demo&&mode==='lobby')demoSeats();if(mode==='lobby'){hostSave();hostBroadcast()}render();return}
   if(a==='hub'){hashCode='';err='';history.replaceState(null,'',location.pathname+location.search);render();return}
   if((a==='svend'||a==='svr'||a==='svt')&&amHost&&!G){const e7=SE.endCfg(cfg.sv,lobby.length),d=+b.dataset.d,sv=Object.assign({},cfg.sv);
     if(a==='svend')sv.end=b.dataset.k;else if(a==='svr')sv.rounds=Math.max(1,Math.min(40,e7.rounds+d));else sv.target=Math.max(25,Math.min(500,e7.target+25*d));cfg.sv=sv;hostSave();hostBroadcast();render();return}
+  if((a==='cpend'||a==='cpr'||a==='cpc')&&amHost&&!G){const o=CE.endCfg(cfg.cp),d=+b.dataset.d;if(a==='cpend')o.end=b.dataset.k;else if(a==='cpr')o.rounds+=d;else o.courts+=d;cfg.cp=CE.endCfg(o);hostSave();hostBroadcast();render();return}
+  if(a==='picktrump'){callSel=b.dataset.k;render();return}
+  if(a==='calltrump'){if(callSel)move('call',callSel);return}
   if(a==='play7'){if(sel)move('play',sel);return}
   if(a==='pass'){move('pass');return}
   if(a==='start'){startGameHost();return}
@@ -1240,7 +1452,7 @@ app.addEventListener('click',async e=>{
   if(a==='react'){const was=showPhrases;showPhrases=false;sendReact(b.dataset.e);if(was)render();return}
   if(a==='phrases'){showPhrases=true;render();return}
   if(a==='closephr'){showPhrases=false;render();return}
-  if(a==='addbot'&&amHost&&!G&&lobby.length<13){const used=new Set(lobby.filter(p=>p.bot).map(p=>p.name));let k=1;while(used.has('Bot '+k))k++;lobby.push({cid:'bot-'+Math.random().toString(36).slice(2,9),name:'Bot '+k,bot:b.dataset.k,connected:true});hostSave();hostBroadcast();render();return}
+  if(a==='addbot'&&amHost&&!G&&lobby.length<gmax()){const used=new Set(lobby.filter(p=>p.bot).map(p=>p.name));let k=1;while(used.has('Bot '+k))k++;lobby.push({cid:'bot-'+Math.random().toString(36).slice(2,9),name:'Bot '+k,bot:b.dataset.k,connected:true});hostSave();hostBroadcast();render();return}
   if(a==='botlvl'&&amHost&&!G){const p=lobby[+b.dataset.i];if(p&&p.bot){const L=JE.BOT_LEVELS;p.bot=L[(L.indexOf(p.bot)+1)%L.length];hostSave();hostBroadcast();render()}return}
   if(a==='botrm'&&amHost&&!G){const i=+b.dataset.i;if(lobby[i]&&lobby[i].bot){lobby.splice(i,1);if(firstDealer>=lobby.length)firstDealer=0;hostSave();hostBroadcast();render()}return}
   if(a==='nudge'){sendNudge();return}
@@ -1260,6 +1472,8 @@ app.addEventListener('click',async e=>{
   if(a==='copy'&&V&&V.game==='teenpatti'){const P=V.players,net=i=>P[i].stack-P[i].bought,t=[`Teen Patti ${new Date().toLocaleDateString()} · ${V.history.length} rounds · virtual money`].concat(P.map((p,i)=>i).sort((x,y)=>net(y)-net(x)).map((i,k)=>`${k+1}. ${P[i].name}${P[i].bot?' (bot)':''} ${upDown(net(i))}`)).join('\n');
     try{await navigator.clipboard.writeText(t);status='Results copied.'}catch(x){status='Copy did not work on this phone.'}render();setTimeout(()=>{status='';render()},2500);return}
   if(a==='copy'&&V&&V.game==='sevens'){const P=V.players,t=[`Sevens ${new Date().toLocaleDateString()} · ${P.length} players · lowest wins`].concat(P.map((p,i)=>i).sort((x,y)=>P[x].total-P[y].total).map(i=>`${1+P.filter(p=>p.total<P[i].total).length}. ${P[i].name}${P[i].bot?' (bot)':''} ${P[i].total}`)).join('\n');
+    try{await navigator.clipboard.writeText(t);status='Results copied.'}catch(x){status='Copy did not work on this phone.'}render();setTimeout(()=>{status='';render()},2500);return}
+  if(a==='copy'&&isC(V)){const nm=t=>[t,t+2].map(i=>V.players[i].name+(V.players[i].bot?' (bot)':'')).join(' & '),c=V.courts,t=[`Court Piece ${new Date().toLocaleDateString()} · ${V.history.length} round${V.history.length===1?'':'s'}`].concat([0,1].sort((x,y)=>(y===V.winner)-(x===V.winner)||V.totals[y]-V.totals[x]).map(t=>`${V.phase==='over'&&t===V.winner?'🏆 ':''}${nm(t)}: ${V.totals[t]} point${V.totals[t]===1?'':'s'}, ${c[t]} court${c[t]===1?'':'s'}`)).join('\n');
     try{await navigator.clipboard.writeText(t);status='Results copied.'}catch(x){status='Copy did not work on this phone.'}render();setTimeout(()=>{status='';render()},2500);return}
   if(a==='copy'&&V){const P=V.players,lines=[`Judgment ${new Date().toLocaleDateString()} · ${P.length} players`].concat(P.map((p,i)=>i).sort((x,y)=>P[y].total-P[x].total).map((i,k)=>`${k+1}. ${P[i].name}${P[i].bot?' (bot)':''} ${P[i].total}`));
     lines.push('','DATA '+JSON.stringify({players:P.map(p=>p.name),bots:P.map(p=>!!p.bot),scores:P.map(p=>p.total),detail:V.history.map(h=>({c:h.cards,t:h.trump,b:h.bids,w:h.won}))}));
