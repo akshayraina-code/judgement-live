@@ -1792,6 +1792,7 @@ function animateEnd(){const box=document.getElementById('endb');if(!box||endAt.o
 const cnt=(to,from,f='')=>`<span data-cnt="${to}" data-from="${from}" data-f="${f}">${f==='cash'?cash(to):f==='sg'?sgn(to):String(to).replace('-','−')}</span>`;
 const d3=(who,d,cls,from,to,f='')=>`<div class="d3">${who}<b class="dlt ${cls}">${d}</b>${to===undefined?'':`<span class="fromto"><i>${f==='cash'?cash(from):String(from).replace('-','−')}</i>${ARW}${cnt(to,from,f)}</span>`}</div>`;
 const prow=(i,pic,d,dc,tot)=>`<div class="pr ${i===V.seat?'me':''}">${avS(i).replace(/<span class="dl".*?<\/span>/,'')}<span class="pn">${whoV(i)}</span>${i===V.seat?'':runChip(i)}<span class="pp">${pic}</span><span class="pd ${dc}">${d}</span>${tot===''?'':`<span class="pt">${tot}</span>`}</div>`;
+const once=h=>`<div class="once">${h}</div>`; // the middle of the screen is your round, so your row in the list only needs your total
 const prs=(rows,head='')=>`<div class="prs ${rows.length>4?'lots':''}">${head?`<div class="pr tt">${head}</div>`:''}${rows.join('')}</div>`;
 const tick=(c='')=>`<span class="tick ${c}" role="img" aria-label="No cards left"><svg viewBox="0 0 24 24"><path d="M5 12.500l5 5L19 7"/></svg></span>`;
 const cds=h=>`<div class="cds">${h.map(c=>cardHTML(c)).join('')}</div>`,tr3=h=>`<div class="tr3">${h.map(c=>cardHTML(c)).join('')}</div>`;
@@ -1906,7 +1907,7 @@ function endHTML(){
   const h=V.history[V.history.length-1],P=V.players,my=V.seat,over=V.phase==='over',order=P.map((p,i)=>i).sort((a,b)=>P[b].total-P[a].total),best=P[order[0]].total,top=order.filter(i=>P[i].total===best),hit=h.pts[my]>0;
   const tone=over?top.includes(my)?'win':'flat':hit?'win':'flat',word=over?top.length>1?top.includes(my)?'You share it':'A tie':top[0]===my?'You win!':P[top[0]].name+' wins':hit?'Won':'Missed';
   return endScreen({t:'Judgment',v:over?'Game over':roundV(V.rounds.length),l:over?V.rounds.length+' rounds':'Round',tone,word,s2:h.bids[my]||h.won[my]?ppsHTML(h.won[my],h.bids[my],'bigp'):'<div class="d3"><b class="dlt up" style="font-size:30px">0 bid, 0 won</b></div>',
-    s3:d3('',h.pts[my]?'+'+h.pts[my]:'0',hit?'up':'',P[my].total-h.pts[my],P[my].total),rest:prs(order.map(i=>prow(i,h.bids[i]||h.won[i]?ppsHTML(h.won[i],h.bids[i]):'<span class="why">0 bid</span>',h.pts[i]?'+'+h.pts[i]:'0',h.pts[i]?'up':'',P[i].total))),
+    s3:once(d3('',h.pts[my]?'+'+h.pts[my]:'0',hit?'up':'',P[my].total-h.pts[my],P[my].total)),rest:prs(order.map(i=>i===my?prow(i,'','','',P[i].total):prow(i,h.bids[i]||h.won[i]?ppsHTML(h.won[i],h.bids[i]):'<span class="why">0 bid</span>',h.pts[i]?'+'+h.pts[i]:'0',h.pts[i]?'up':'',P[i].total))),
     ...feet(over,over?'':`${(V.dealer+1)%V.n===my?'You deal':esc(P[(V.dealer+1)%V.n].name)+' deals'} ${V.rounds[V.r+1]} card${V.rounds[V.r+1]===1?'':'s'}`)});
 }
 /* ---------- Sevens ---------- */
@@ -1930,7 +1931,7 @@ function end7HTML(){
   const w=over?top.includes(my):h.winner===my,word=over?top.length>1?w?'You share it':'A tie':w?'You win!':P[top[0]].name+' wins':w?'Won':P[h.winner].name+' won',L=h.left[my],nd=(V.dealer+1)%V.n;
   return endScreen({t:'Sevens',v:over?'Game over':roundV(e.end==='score'?0:e.rounds),l:over?V.history.length+' rounds':'Round',tone:w?'win':'flat',word,s2:L.length?cds(L):tick(),
     pre:x2?`<div class="mw">${[0,1].map(()=>'<span class="mr"></span>').join('')}<div class="ms">${Array.from({length:12},(_,i)=>`<i class="${rc('SHCD'[i%4])}">${sy('SHCD'[i%4])}</i>`).join('')}</div><div class="mc">${cardHTML(x2)}</div><b class="mx">×2</b></div><p class="mt">Out on a 7!<small>Double points for everyone</small></p>`:'',
-    s3:d3(x2&&h.pts[my]?`<span class="x2s">${h.pts[my]/2}<b>×2</b></span>`:'',h.pts[my]?'+'+h.pts[my]:'0',h.pts[my]?'dn':'up',P[my].total-h.pts[my],P[my].total),rest:prs(order.map(i=>prow(i,h.left[i].length?h.left[i].length>5?`<span class="why">${h.left[i].length} cards left</span>`:cds(h.left[i]):tick('sm'),h.pts[i]?'+'+h.pts[i]:'0',h.pts[i]?'dn':'up',P[i].total)),`<span>Lowest ${over?'wins':'leads'}</span><span style="margin-left:auto;display:flex;align-items:center;gap:8px">${e.end!=='rounds'?'Ends at '+e.target:''}${x2?`<b class="x2b">Out on ${cname(x2)} ×2</b>`:''}</span>`),
+    s3:once(d3(x2&&h.pts[my]?`<span class="x2s">${h.pts[my]/2}<b>×2</b></span>`:'',h.pts[my]?'+'+h.pts[my]:'0',h.pts[my]?'dn':'up',P[my].total-h.pts[my],P[my].total)),rest:prs(order.map(i=>i===my?prow(i,'','','',P[i].total):prow(i,h.left[i].length?h.left[i].length>5?`<span class="why">${h.left[i].length} cards left</span>`:cds(h.left[i]):tick('sm'),h.pts[i]?'+'+h.pts[i]:'0',h.pts[i]?'dn':'up',P[i].total)),`<span>Lowest ${over?'wins':'leads'}</span><span style="margin-left:auto;display:flex;align-items:center;gap:8px">${e.end!=='rounds'?'Ends at '+e.target:''}${x2?`<b class="x2b">Out on ${cname(x2)} ×2</b>`:''}</span>`),
     ...feet(over)});
 }
 /* ---------- 28 ---------- */
@@ -2019,13 +2020,13 @@ function tpEndHTML(){
   const P=V.players,my=V.seat,over=V.phase==='over',h=V.history[V.history.length-1],E=V.end,net=P.map(p=>p.stack-p.bought),W=h.winners,live=E&&E.live||[],show=E&&E.how!=='fold',o=V.opts;
   if(over&&tpFinal){const ord=P.map((_,i)=>i).sort((a,b)=>net[b]-net[a]),top=ord.filter(i=>net[i]===net[ord[0]]),w=top.includes(my);
     return endScreen({key:'final',t:'Teen Patti',v:'Game over',l:V.history.length+' rounds',tone:w?'win':'flat',word:top.length>1?w?'You share it':'A tie':w?'You win!':P[top[0]].name+' wins',s3:d3('',upDown(net[my]),udc(net[my])),
-      rest:prs(ord.map(i=>prow(i,'',upDown(net[i]),udc(net[i]),cash(P[i].stack))),'<span>Up or down</span><span style="margin-left:auto">Finished with</span>'),...feet(true)})}
+      rest:prs(ord.map(i=>prow(i,'',i===my?'':upDown(net[i]),udc(net[i]),cash(P[i].stack))),'<span>Up or down</span><span style="margin-left:auto">Finished with</span>'),...feet(true)})}
   const w=W.includes(my),lost=!w&&live.includes(my)&&show,others=live.filter(i=>!W.includes(i)),vs=others.includes(my)?my:others.length===1?others[0]:-1,d=h.net[my],ord=P.map((_,i)=>i).sort((a,b)=>W.includes(b)-W.includes(a)||live.includes(b)-live.includes(a)||P[b].stack-P[a].stack);
   const hand=(i,c)=>`<div class="${c}">${tr3(P[i].cards)}${whoV(i)}, ${esc(P[i].hand).toLowerCase()}</div>`,s2=show&&P[W[0]].cards?`<div class="hands2 ${vs<0?'one':''}">${hand(W[0],'w')}${vs>=0?hand(vs,''):''}</div>`:'';
   const f=feet(false,!V.canDeal&&!over?'Waiting for a new stack':'',over?Bt('Final standings','data-a="tpfinal"','m'):'rebuy' in o?Bt('Take another '+cash(o.rebuy),`data-a="tp" data-k="rebuy" data-v="${o.rebuy}"`,'m')+(G?Bt(V.canDeal?'Deal':'Finish','data-a="next"'):''):G?Bt(V.canDeal?'Deal now':'Finish the game','data-a="next"','m'):'');
   if(over)f.foot='<b>That was the last round</b>';else if(!V.canDeal)f.foot='<b>Waiting for a new stack</b>';
-  return endScreen({t:'Teen Patti',v:roundV(V.cfg.rounds),tone:w?'win':lost?'lose':'flat',word:w?W.length>1?'Split':'Won':lost?'Lost':P[W[0]].name+' won',s2,s3:P[my].dealt?d3('',upDown(d),udc(d),P[my].stack-d,P[my].stack,'cash'):'',
-    rest:prs(ord.map(i=>prow(i,P[i].cards&&i!==W[0]&&i!==vs?tr3(P[i].cards):P[i].broke?'<span class="why">Out of chips</span>':'',h.net[i]?upDown(h.net[i]):'',udc(h.net[i]),cash(P[i].stack)))),...f});
+  return endScreen({t:'Teen Patti',v:roundV(V.cfg.rounds),tone:w?'win':lost?'lose':'flat',word:w?W.length>1?'Split':'Won':lost?'Lost':P[W[0]].name+' won',s2,s3:P[my].dealt?once(d3('',upDown(d),udc(d),P[my].stack-d,P[my].stack,'cash')):'',
+    rest:prs(ord.map(i=>prow(i,P[i].cards&&i!==W[0]&&i!==vs?tr3(P[i].cards):P[i].broke?'<span class="why">Out of chips</span>':'',h.net[i]&&i!==my?upDown(h.net[i]):'',udc(h.net[i]),cash(P[i].stack)))),...f});
 }
 const HANDS=[['Trail','Three of the same card','S14 H14 C14'],['Pure sequence','In a row, same suit. A-K-Q, then A-2-3, then K-Q-J','D14 D13 D12'],['Sequence','In a row, mixed suits','S14 H13 D12'],['Colour','Same suit, not in a row','C14 C13 C10'],['Pair','Two of the same card','C14 D14 S13'],['High card','None of these, so your top card counts','S14 C13 H11']];
 /* ---------- Literature screens. No reactions, phrases or nudges here, so nobody can pass a hint ---------- */
