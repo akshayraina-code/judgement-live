@@ -316,6 +316,8 @@ button.card.no:after,button.card:disabled:after{content:"";position:absolute;ins
 .kval{display:grid;grid-template-columns:auto 1fr auto;gap:12px 14px;align-items:center;width:100%;padding:0 4px;text-align:left}.kval>span{font-size:15px;font-weight:600;line-height:1.25}.kval small{display:block;font-size:13px;font-weight:500;color:var(--m)}.kval>b{font:700 26px/1 Besley,Georgia,serif;text-align:right;color:var(--a)}.kval .kmi{display:flex;min-width:96px}.kval .kmi .card{--w:36px;margin:0}.kval .kmi .card+.card{margin-left:-20px}@media (max-height:700px){.kval{gap:7px 10px}.kval .kmi .card{--w:30px}.kval .kmi{min-width:86px}.kval .kt{padding-top:6px}}.kval .kt{grid-column:1/3;border-top:1px solid var(--l);padding-top:10px}.kval b.kt{grid-column:3}
 /* the old and new total show while the score is counting, then the list below carries it */
 .once{position:relative}.once .d3{justify-content:center}.once .fromto{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:8px;opacity:0;pointer-events:none}
+.tph{display:flex;align-items:center;justify-content:space-between;height:100%;margin:0 20px}.myst{width:104px;display:grid;justify-items:center;gap:4px}.myst svg{width:84px;height:auto}.myst b{font:700 25px/1 Besley,Georgia,serif;color:var(--a);white-space:nowrap}.h3c{position:relative;flex:1;display:flex;justify-content:center}.h3c .my3{gap:0;padding-top:0}.h3c .my3>*+*{margin-left:var(--ov)}
+.rvb{display:block;margin:12px auto 0;height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--iv);color:var(--k);font:700 15px/1 var(--body);white-space:nowrap}.pr .rvb{margin:0;height:36px;padding:0 12px;font-size:13px}.pr .pp:has(.rvb){display:flex;flex-wrap:nowrap;align-items:center;gap:8px}.rvd{display:block;margin-top:12px;line-height:44px;font-size:14px;color:var(--m);font-weight:500}.myst.bigst b{font-size:21px}
 /* teen patti */
 .my3{display:flex;justify-content:center;gap:6px;padding-top:16px;position:relative}.my3>:nth-child(1){rotate:-3deg;translate:0 4px}.my3>:nth-child(3){rotate:3deg;translate:0 4px}.see{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:44px;padding:0 20px;border-radius:99px;background:#fdfaf1;color:#1b1f1c;font-weight:700;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.5);z-index:3;white-space:nowrap}
 .stk{background:var(--g);border-radius:6px;padding:1px 6px;font-size:12px;font-weight:600;color:var(--m);line-height:1}.pot3{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);width:150px}.ctr.tp{top:auto;bottom:27%;transform:translateX(-50%)}.pk3{display:flex;justify-content:center;gap:5px;margin-top:6px}.pk3 .card{--w:38px}
@@ -389,6 +391,8 @@ input[type=text],input:not([type]),select{background:var(--w0)!important;color:#
 @media (max-width:375px){.g-s:has(.scw) .mn2{display:none}}
 @media (min-height:701px) and (max-height:810px){.ctr.ask1{display:flex;align-items:center;gap:8px}.av2{--av:36px;gap:2px}.av2>div{width:48px;font-size:12px}.av2>div>span{max-width:48px}.av2 .av{font-size:12px}.av2>svg{width:22px;margin-top:13px}.ask1 .askc,.ask1.ev .askc{margin:0}.ask1 .askc .card,.ask1.ev .askc .card{--w:52px}}
 @media (max-height:700px){.pullT{padding-bottom:72px}}
+@media (max-height:700px){.fw .stk{display:block}.myst svg{width:70px}}
+@media (max-height:700px){.hands2.one:has(.rvb,.rvd) .card{--w:66px}.rvb.rvl{margin-top:8px;height:40px}.rvd{margin-top:8px;line-height:40px}}
 </style>
 </head>
 <body>
@@ -688,7 +692,7 @@ function startRound(G,rnd=Math.random){
   const n=G.players.length;G.r++;
   for(let i=0;i<n;i++)if(G.stacks[i]<=0&&autoBuys(G,i))buy(G,i);
   G.inn=G.stacks.map(s=>s>0);G.dealt=G.inn.slice();G.seen=Array(n).fill(false);G.put=Array(n).fill(0);G.did=Array(n).fill(null);
-  G.pot=0;G.stake=G.cfg.boot;G.ask=null;G.ss=null;G.end=null;G.laps=Array(n).fill(0);
+  G.pot=0;G.stake=G.cfg.boot;G.ask=null;G.ss=null;G.end=null;G.shown=[];G.laps=Array(n).fill(0);
   G.dealer=nextIn(G,G.r===0?(G.firstDealer-1+n)%n:G.dealer);
   const d=shuffle(deck(),rnd);G.hands={};let o=0;for(let i=0;i<n;i++)G.hands[i]=G.inn[i]?d.slice(o,o+=3).sort((a,b)=>rk(b)-rk(a)):[];
   const big=nextIn(G,G.dealer);
@@ -697,7 +701,8 @@ function startRound(G,rnd=Math.random){
 }
 /* everything this seat may do now, with what it costs */
 function options(G,i){
-  const o={};if(G.phase==='lobby'||G.phase==='over')return o;
+  const o={};if((G.phase==='roundEnd'||G.phase==='over')&&G.dealt[i]&&G.end&&!(G.end.how!=='fold'&&G.end.live.includes(i))&&!(G.shown||[]).includes(i))o.reveal=0;
+  if(G.phase==='lobby'||G.phase==='over')return o;
   if(G.stacks[i]<=0&&!autoBuys(G,i)&&(G.phase==='roundEnd'||!G.dealt[i]))o.rebuy=G.cfg.stack;
   if(G.phase!=='play'||!G.inn[i])return o;
   if(!G.seen[i])o.see=0;
@@ -725,6 +730,7 @@ function act(G,i,a,cost){
   const o=options(G,i);if(!Object.prototype.hasOwnProperty.call(o,a))return false;
   if(cost!==undefined&&cost!==null&&+cost!==o[a])return false;
   if(a==='rebuy')buy(G,i);
+  else if(a==='reveal')G.shown=(G.shown||[]).concat(i);
   else if(a==='see')G.seen[i]=true;
   else if(a==='pack'){G.inn[i]=false;G.did[i]={t:'pack'};if(active(G)===1)finish(G,'fold',i);else G.turn=nextIn(G,i)}
   else if(a==='yes'||a==='no'){
@@ -782,13 +788,13 @@ function botAct(G,i,level,rnd=Math.random){
   if(p>=odds*(level==='hard'?1.25:level==='medium'?1.05:0.6))return 'play';
   return level==='hard'&&has('raise')&&rnd()<0.04?'raise':'pack';
 }
-/* what one seat may know. Unseen cards never leave the host's phone, not even to their owner */
+/* what one seat may know. Unseen cards never leave the host's phone during a round, not even to their owner */
 function view(G,seat){
-  const done=G.phase==='roundEnd'||G.phase==='over',open=done&&G.end&&G.end.how!=='fold'?G.end.live:[],h=G.hands[seat]||[],mine=h.length===3&&(G.seen[seat]||open.includes(seat));
+  const done=G.phase==='roundEnd'||G.phase==='over',open=done&&G.end&&G.end.how!=='fold'?G.end.live:[],face=done?open.concat(G.shown||[]):[],h=G.hands[seat]||[],mine=h.length===3&&(G.seen[seat]||done&&G.dealt[seat]);
   const s=G.ss,pal=s&&s.loser>=0&&(s.from===seat?s.to:s.to===seat?s.from:-1);
   return {game:'teenpatti',code:G.code,phase:G.phase,seat,n:G.players.length,cfg:G.cfg,r:G.r,dealer:G.dealer,turn:G.turn,pot:G.pot,stake:G.stake,ask:G.ask,ss:s,
     players:G.players.map((p,i)=>({name:p.name,cid:p.cid,connected:p.connected!==false,bot:p.bot||null,stack:G.stacks[i],bought:G.bought[i],inn:G.inn[i],dealt:G.dealt[i],seen:G.seen[i],did:G.did[i],broke:G.stacks[i]<=0&&!autoBuys(G,i),
-      cards:open.includes(i)?G.hands[i]:null,hand:open.includes(i)?handName(G.hands[i]):''})),
+      cards:face.includes(i)?G.hands[i]:null,hand:face.includes(i)?handName(G.hands[i]):''})),
     peek:s&&pal>=0&&pal!==false?{seat:pal,cards:G.hands[pal]}:null,
     hand:mine?h:[],handName:mine?handName(h):'',cat:mine?rate(h).cat:-1,opts:options(G,seat),
     end:G.end?(done?G.end:{how:G.end.how,by:G.end.by,live:G.end.live,winners:G.end.how==='fold'?G.end.winners:[]}):null,canDeal:canDeal(G),history:G.history,seq:G.seq,startedAt:G.startedAt||0};
@@ -2005,16 +2011,16 @@ function tpHTML(){
   const ss=V.ss,ssTxt=ss&&!V.ask?ss.loser<0?`${whoV(ss.to)} said no to the sideshow`:`Sideshow: ${whoV(ss.loser)} packed`:'';
   const note=E?E.how==='fold'?'':E.how==='limit'?'Pot limit. Everyone shows':E.how==='allin'?`${whoV(E.by)} ${E.by===my?'are':'is'} all in`:`${whoV(E.by)} ${E.by===my?'call':'calls'} a show`:V.ask?`${whoV(V.ask.from)} ${V.ask.from===my?'ask':'asks'} ${V.ask.to===my?'you':whoV(V.ask.to)} for a sideshow`:ssTxt;
   const pk=V.peek?`<div class="pk3">${V.peek.cards.map(c=>cardHTML(c)).join('')}</div><p>${whoV(V.peek.seat)} had this</p>`:'';
-  const col=(a,l,c)=>`<b>${a}</b>`,score=sc(cash(m.stack),'')+`<div class="sc2">Your stack</div><div class="sc iv" style="left:0;right:0;justify-content:center"><b id="pot">${cash(V.pot)}</b></div><div class="sc2 md">Pot</div>`+sc(`<span style="font-size:24px">${cash(V.cfg.limit)}</span>`,'','rt iv')+'<div class="sc2 rt">Limit</div>';
+  const col=(a,l,c)=>`<b>${a}</b>`,score=sc(`<span id="pot">${cash(V.pot)}</span>`,'','iv')+'<div class="sc2">Pot</div>'+sc(`<span style="font-size:24px">${cash(V.cfg.limit)}</span>`,'','rt iv')+'<div class="sc2 rt">Limit</div>';
   const B=(a,l,c='')=>Bt(`${l}${o[a]&&a!=='yes'&&a!=='no'?`<span>${cash(o[a])}</span>`:''}`,`data-a="tp" data-k="${a}" data-v="${o[a]}"`,(o[a]&&a!=='yes'&&a!=='no'?'two ':'')+c);
   let btns='';
   if(has('rebuy'))btns=B('rebuy','Take another','m');
   else if(has('yes'))btns=B('no','Decline')+B('yes','Accept','m');
   else if(mine)btns=B('pack','Pack')+(has('show')?B('show','Show'):'')+(has('side')?B('side','Sideshow'):'')+(has('raise')?B('raise','Raise'):'')+(has('allin')?B('allin',o.allin?'All in':'Show','m'):B('play',m.seen?'Play':'Blind','m'));
-  const cards=!m.dealt?'':V.hand.length?V.hand.map(c=>cardHTML(c)).join(''):BACK.repeat(3),w=Math.min(SIZES[prefs.size]?.w||86,(handH()-30)/1.465,(SW()-60)/3);
+  const cards=!m.dealt?'':V.hand.length?V.hand.map(c=>cardHTML(c)).join(''):BACK.repeat(3),w=Math.min(SIZES[prefs.size]?.w||86,(handH()-30)/1.465,(SW()-40-112)/2.5);
   const msg=!m.dealt?'Sitting out':!m.inn?'You packed':turnMsg(V.ask?'is deciding':'to play')||'Showing cards';
-  return frame({t:'Teen Patti',v:roundV(V.cfg.rounds),score,table:seats+`<div class="pot3">${CHIPS}</div>${note||pk?`<div class="ctr tp">${note?`<p>${note}</p>`:''}${pk}</div>`:''}`,msg,info:`<button class="lnk" data-a="hands">${m.seen&&V.handName?esc(V.handName):'Hands'}</button>`,
-    hand:`<div class="my3" id="my3" style="width:${SW()-40}px;${m.dealt&&!m.inn?'opacity:.45':''}">${cards.replace(/class="(card|back)/g,`style="--w:${Math.floor(w)}px" class="$1`)}</div>${has('see')?Bt('See cards',`data-a="tp" data-k="see" data-v="${o.see}"`,'').replace('class="bt ','class="see '):''}`,btns});
+  return frame({t:'Teen Patti',v:roundV(V.cfg.rounds),score,table:(P.length<5?'<div class="fw">'+seats+'</div>':seats)+`<div class="pot3">${CHIPS}</div>${note||pk?`<div class="ctr tp">${note?`<p>${note}</p>`:''}${pk}</div>`:''}`,msg,info:`<button class="lnk" data-a="hands">${m.seen&&V.handName?esc(V.handName):'Hands'}</button>`,
+    hand:`<div class="tph"><div class="myst ${cash(m.stack).length>6?'bigst':''}" aria-label="Your stack, ${cash(m.stack)}">${m.stack?CHIPS:''}<b>${cash(m.stack)}</b></div><div class="h3c"><div class="my3" id="my3" style="--ov:${Math.floor(w*-.25)}px;${m.dealt&&!m.inn?'opacity:.45':''}">${cards.replace(/class="(card|back)/g,`style="--w:${Math.floor(w)}px" class="$1`)}</div>${has('see')?Bt('See cards',`data-a="tp" data-k="see" data-v="${o.see}"`,'').replace('class="bt ','class="see '):''}</div></div>`,btns});
 }
 const andList=a=>a.length>1?a.slice(0,-1).join(', ')+' & '+a[a.length-1]:a[0];
 function tpEndHTML(){
@@ -2023,11 +2029,12 @@ function tpEndHTML(){
     return endScreen({key:'final',t:'Teen Patti',v:'Game over',l:V.history.length+' rounds',tone:w?'win':'flat',word:top.length>1?w?'You share it':'A tie':w?'You win!':P[top[0]].name+' wins',s3:d3('',upDown(net[my]),udc(net[my])),
       rest:prs(ord.map(i=>prow(i,'',i===my?'':upDown(net[i]),udc(net[i]),cash(P[i].stack))),'<span>Up or down</span><span style="margin-left:auto">Finished with</span>'),...feet(true)})}
   const w=W.includes(my),lost=!w&&live.includes(my)&&show,others=live.filter(i=>!W.includes(i)),vs=others.includes(my)?my:others.length===1?others[0]:-1,d=h.net[my],ord=P.map((_,i)=>i).sort((a,b)=>W.includes(b)-W.includes(a)||live.includes(b)-live.includes(a)||P[b].stack-P[a].stack);
-  const hand=(i,c)=>`<div class="${c}">${tr3(P[i].cards)}${whoV(i)}, ${esc(P[i].hand).toLowerCase()}</div>`,s2=show&&P[W[0]].cards?`<div class="hands2 ${vs<0?'one':''}">${hand(W[0],'w')}${vs>=0?hand(vs,''):''}</div>`:'';
+  const rv=c=>'reveal' in o?`<button class="rvb ${c}" data-a="tp" data-k="reveal" data-v="0" aria-label="Show everyone your cards">${c?'Show everyone':'Show'}</button>`:P[my].cards?`<span class="rvd">Everyone can see these</span>`:'';
+  const hand=(i,c)=>`<div class="${c}">${tr3(P[i].cards)}${whoV(i)}, ${esc(P[i].hand).toLowerCase()}</div>`,s2=show&&P[W[0]].cards?`<div class="hands2 ${vs<0?'one':''}">${hand(W[0],'w')}${vs>=0?hand(vs,''):''}</div>`:!show&&P[my].dealt&&V.hand.length?`<div class="hands2 one"><div>${tr3(V.hand)}You had ${esc(V.handName).toLowerCase().replace(/^(pair|trail)/,'a $1').replace(/^((pure )?sequence)/,'a $1')}${rv('rvl')}</div></div>`:'';
   const f=feet(false,!V.canDeal&&!over?'Waiting for a new stack':'',over?Bt('Final standings','data-a="tpfinal"','m'):'rebuy' in o?Bt('Take another '+cash(o.rebuy),`data-a="tp" data-k="rebuy" data-v="${o.rebuy}"`,'m')+(G?Bt(V.canDeal?'Deal':'Finish','data-a="next"'):''):G?Bt(V.canDeal?'Deal now':'Finish the game','data-a="next"','m'):'');
   if(over)f.foot='<b>That was the last round</b>';else if(!V.canDeal)f.foot='<b>Waiting for a new stack</b>';
   return endScreen({t:'Teen Patti',v:roundV(V.cfg.rounds),tone:w?'win':lost?'lose':'flat',word:w?W.length>1?'Split':'Won':lost?'Lost':P[W[0]].name+' won',s2,s3:P[my].dealt?once(d3('',upDown(d),udc(d),P[my].stack-d,P[my].stack,'cash')):'',
-    rest:prs(ord.map(i=>prow(i,P[i].cards&&i!==W[0]&&i!==vs?tr3(P[i].cards):P[i].broke?'<span class="why">Out of chips</span>':'',h.net[i]&&i!==my?upDown(h.net[i]):'',udc(h.net[i]),cash(P[i].stack)))),...f});
+    rest:prs(ord.map(i=>prow(i,i===my&&show&&!live.includes(my)&&P[my].dealt&&V.hand.length?tr3(V.hand)+('reveal' in o?rv(''):''):P[i].cards&&(show?i!==W[0]&&i!==vs:i!==my)?tr3(P[i].cards):P[i].broke?'<span class="why">Out of chips</span>':'',h.net[i]&&i!==my?upDown(h.net[i]):'',udc(h.net[i]),cash(P[i].stack)))),...f});
 }
 const HANDS=[['Trail','Three of the same card','S14 H14 C14'],['Pure sequence','In a row, same suit. A-K-Q, then A-2-3, then K-Q-J','D14 D13 D12'],['Sequence','In a row, mixed suits','S14 H13 D12'],['Colour','Same suit, not in a row','C14 C13 C10'],['Pair','Two of the same card','C14 D14 S13'],['High card','None of these, so your top card counts','S14 C13 H11']];
 /* ---------- Literature screens. No reactions, phrases or nudges here, so nobody can pass a hint ---------- */
@@ -2191,7 +2198,7 @@ const GUIDET=[
  ['The idea',()=>`<div class="c3" style="gap:8px">${BACK.repeat(3).replace(/class="back"/g,'class="back sm"')}</div><p class="gl">Three cards each, one pot</p>`,['Everyone gets <b>3 cards</b>, face down. Stay in by paying your turn, or <b>pack</b> and drop out.','Take the pot by being the last one in, or by having the best hand at a <b>show</b>.','All money is virtual and only keeps score.']],
  ['1. The boot',()=>`<div class="gbid"><div>Dealer<b>1</b></div><div class="d">On the left<b>2</b></div></div><p class="gl">Small boot and big boot</p>`,['Before the cards, the <b>dealer</b> pays the small boot and the player on their left pays the <b>big boot</b>.','The next player goes first. The deal moves round every round.']],
  ['2. Blind or seen',()=>`<div class="gbid"><div>Blind<b>2</b></div><div class="d">Seen<b>4</b></div></div><p class="gl">Once you look, every turn costs double</p>`,['Play <b>blind</b> and pay the stake, which starts at the big boot. Look at your cards and you are <b>seen</b>: you pay double.','You can look at any time, even when it isn\'t your turn. There\'s no going back.','A <b>raise</b> doubles the stake for everyone after you.']],
- ['3. Show',()=>`<div class="gbid"><div>Blind show<b>2</b></div><div class="d">Seen show<b>4</b></div></div><p class="gl">Only when two players are left</p>`,['With <b>two players left</b>, either can pay for a show on their turn. Both hands turn over and the best one wins.','If the hands are exactly equal, whoever paid for the show loses.','When the pot reaches its <b>limit</b>, everyone still in shows. Equal hands split the pot.']],
+ ['3. Show',()=>`<div class="gbid"><div>Blind show<b>2</b></div><div class="d">Seen show<b>4</b></div></div><p class="gl">Only when two players are left</p>`,['With <b>two players left</b>, either can pay for a show on their turn. Both hands turn over and the best one wins.','If the hands are exactly equal, whoever paid for the show loses.','When the pot reaches its <b>limit</b>, everyone still in shows. Equal hands split the pot.','If everyone else packs, nobody sees your cards. You do, and you can tap <b>Show everyone</b> if you want to.']],
  ['4. Sideshow',()=>`<div class="gbid"><div>Papa<b>Seen</b></div><div class="d">You<b>Seen</b></div></div><p class="gl">Compare with the player before you</p>`,['With three or more in, if you and the player before you have <b>both seen</b>, you can pay your turn and ask for a sideshow.','They can say no. If they accept, only you two see the cards and the <b>lower hand packs</b>. If equal, whoever asked packs.']],
  ['Running out',()=>`<div class="gsc"><small>Started</small><small>Finished</small><small>Up or down</small><span>100</span><span>168</span><span class="plus">+68</span><span>200</span><span>36</span><span class="no">−164</span></div>`,['If you can\'t cover your turn, go <b>all in</b> with what you have. Everyone still in shows, and the best hand takes the whole pot.','Out of chips? Take another stack between rounds, or sit out. Extra stacks count against you at the end.']],
  ['Using the screen',()=>`<span class="bd sn" style="font-size:16px;padding:4px 12px">Seen 4</span><span class="bd" style="font-size:16px;padding:4px 12px">Blind 2</span><p class="gl">What each player last paid</p>`,['The pot is in the middle at the top, your stack on the left and the pot limit on the right.','Tap <b>Hands</b> under the table at any time to check which hand beats which.','The top right has <b>chat</b>, this guide and the <b>menu</b>. The menu changes the table, the cards and their size, on your phone only.']]
