@@ -1894,13 +1894,13 @@ function gameHTML(){
   if(V.game==='teenpatti')return tpHTML();
   if(V.game==='sevens')return game7HTML();if(V.game==='court')return gameCHTML();if(is8(V))return game28HTML();
   if(V.phase==='roundEnd'||V.phase==='over')return endHTML();
-  const P=V.players,my=V.seat,m=P[my],bidding=V.phase==='bid',mine=mineAct(),tot=P.reduce((a,p)=>a+(p.bid||0),0),un=52-V.cards*V.n,place=1+P.filter(p=>p.total>m.total).length;
-  const seats=P.map((p,i)=>seatHTML(i,p.bid===null?'':bidding?p.bid:`${p.won}/${p.bid}`,p.bid===null||bidding?'':p.won>p.bid?'over':p.won===p.bid?'ok':'')).join('');
+  const P=V.players,my=V.seat,m=P[my],bidding=V.phase==='bid',mine=mineAct(),tot=P.reduce((a,p)=>a+(p.bid||0),0),un=52-V.cards*V.n,place=1+P.filter(p=>p.total>m.total).length,un1=geo().T-24>cornerLow();
+  const seats=P.map((p,i)=>seatHTML(i,p.bid===null||i===my?'':bidding?p.bid:`${p.won}/${p.bid}`,p.bid===null||bidding?'':p.won>p.bid?'over':p.won===p.bid?'ok':'')).join('');
   const score=sc(m.bid===null?'–':`${m.won}<i>/${m.bid}</i>`)+`<div class="sc iv" style="left:0;right:0;justify-content:center"><b>${m.total}</b></div><div class="sc2 md">Score${V.r?', '+nth(place):''}</div>`+sc(`${tot}<i>/${V.cards}</i>`,'','rt iv')
     +`<div class="sc2">${m.bid?ppsHTML(m.won,m.bid):'Tricks'}</div><div class="sc2 rt">Bids</div>`;
   const N=V.cards+1,cols=N<=7?N:Math.ceil(N/Math.ceil(N/7));
   const tray=bidding&&mine?`<div class="bidt">${trumpC(V.trump,'in')}<div class="bidg" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${Array.from({length:N},(_,v)=>`<button data-a="pickbid" data-v="${v}" class="${bidSel===v?'on':''}" ${V.legalBids.includes(v)?'':'disabled'} aria-pressed="${bidSel===v}">${v}</button>`).join('')}</div></div>`:'';
-  return frame({t:'Judgment',v:roundV(V.rounds.length),score,trump:tray?undefined:V.trump,table:seats+trickHTML()+(geo().T-24>cornerLow()?`<span class="unu">${un} unused</span>`:''),tray,msg:bidding?mine?'Your bid':turnMsg('is bidding'):turnMsg(),info:bidding?mine&&V.blocked>=0?`Dealer can't bid ${V.blocked}`:`${un} cards unused`:ledH()||`${un} cards unused`,hand:handBox(handParts(mine&&!bidding)),
+  return frame({t:'Judgment',v:roundV(V.rounds.length),score,trump:tray?undefined:V.trump,table:seats+trickHTML()+(un1?`<span class="unu">${un} unused</span>`:''),tray,msg:bidding?mine?'Your bid':turnMsg('is bidding'):turnMsg(),info:bidding?mine&&V.blocked>=0?`Dealer can't bid ${V.blocked}`:un1?'':`${un} cards unused`:ledH()||(un1?'':`${un} cards unused`),hand:handBox(handParts(mine&&!bidding)),
     btns:!mine?'':bidding?Bt(bidSel===null?'Choose a bid':'Bid '+bidSel,'data-a="bid"'+(bidSel===null?' disabled':''),'m'):playBt()});
 }
 function endHTML(){
@@ -1922,7 +1922,7 @@ function game7HTML(){
     const pc=(r,k)=>{const on=b&&r>=b[0]&&r<=b[1],to=s1===s+r,st=`top:${k*gap}px;z-index:${k+1}`;return on||to?cardHTML(s+r,to?'to':'',`${on?`data-pc="${s+r}"`:''} style="${st}"`,true):`<div class="gh" style="${st}">${b||r===7?RN(r):''}${sy(s)}</div>`};
     return `<div class="pile" role="img" aria-label="${SNAME[s]}: ${b?RN(b[0])+' to '+RN(b[1]):'not started'}">${pc(hi,0)}${pc(7,1)}${pc(lo,2)}</div>`};
   const pts=V.hand.reduce((a,c)=>a+ +c.slice(1),0);
-  const score=sc(P[my].total,'<small>You</small>')+sc(low,`<small>${lead===my?'Lowest: you':'Lowest: '+esc(P[lead].name)}</small>`,'rt iv')+`<div class="sc2">${pts} in hand</div>${e.end!=='rounds'?`<div class="sc2 rt">Ends at ${e.target}</div>`:''}`;
+  const score=sc(P[my].total,`<small>You${P[my].total===low&&V.history.length?', lowest':''}</small>`)+(P[my].total===low?'':sc(low,`<small>Lowest: ${esc(P[lead].name)}</small>`,'rt iv'))+`<div class="sc2">${pts} in hand</div>${e.end!=='rounds'?`<div class="sc2 rt">Ends at ${e.target}</div>`:''}`;
   return frame({t:'Sevens',v:roundV(e.end==='score'?0:e.rounds),score,felt:false,table:`<div class="s7" style="--av:${avh}px"><div class="seats7" style="grid-template-columns:repeat(${cols7(n)},minmax(0,1fr))">${seats}</div><div class="p4" style="--w:${w}px">${['S','H','C','D'].map(pile).join('')}</div></div>`,
     msg:V.phase==='trickEnd'?'Round over':mine&&V.mustPass?'Nothing fits':turnMsg(),info:say,hand:handBox(handParts(mine)),btns:btns7(mine)});
 }
@@ -2240,8 +2240,8 @@ const sheetBox=(note,body)=>`<div class="modal" data-a="closesheet"><div class="
 const pipsN=(w,n)=>`<span class="pips" aria-hidden="true">${Array.from({length:Math.max(w,n)},(_,i)=>`<i class="${i<w?i<n?'f':'f x':''}"></i>`).join('')}</span>`;
 function game325HTML(){
   if(V.phase==='roundEnd')return end325HTML();
-  const P=V.players,my=V.seat,ph=V.phase,mine=mineAct(),calling=ph==='call',pulling=ph==='pull',q=V.pull,m=P[my],ot=[1,2].map(k=>(my+k)%3);
-  const score=sc(`${m.won}<i>/${m.need}</i>`,'')+`<div class="sc rt" style="gap:10px">${ot.slice().reverse().map(i=>`<span style="display:flex;align-items:center;gap:5px"><span class="mn">${esc(P[i].name.trim()[0]||'?').toUpperCase()}</span><span style="font:600 18px/1 Besley,Georgia,serif">${P[i].won}/${P[i].need}</span></span>`).join('')}</div><div class="sc2">${ppsHTML(m.won,m.need)}</div>`;
+  const P=V.players,my=V.seat,ph=V.phase,mine=mineAct(),calling=ph==='call',pulling=ph==='pull',q=V.pull,m=P[my];
+  const score=sc(`${m.won}<i>/${m.need}</i>`,'')+`<div class="sc2">${ppsHTML(m.won,m.need)}</div>`;
   const seats=P.map((p,i)=>seatHTML(i,i===my?'':`${p.won}/${p.need}`,p.won>p.need?'us':p.won===p.need?'ok':'')).join('');
   const base={t:'3-2-5',v:roundV(0),score,trump:V.trump||undefined};
   if(pulling&&mine){const f=esc(P[q.from].name),c=sel&&V.legalCards.includes(sel)?sel:null,h=V.history[V.history.length-1];
